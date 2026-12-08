@@ -194,3 +194,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-08: Store Settings section filled locally (`store/settings/general.yaml`, brand name/colors/font/logo,
   theme Arabic font note). Logo and favicon assets added under `store/brand/assets/`. Added
   `scripts/live-settings.py` and the dashboard-verify / pull-from-remote rules. Dashboard apply pending (status `ready`).
+- 2026-12-08: Store Settings applied in the dashboard and verified live (font Cairo, new logo and favicon,
+  all public fields match). `settings/general.yaml` is `synced`.

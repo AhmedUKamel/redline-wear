@@ -30,8 +30,8 @@ logo:
   master: "brand/assets/logo/redline-logo-light-master.png"  # full-res source (1107x195), not uploaded
   dark: ""               # variant for light backgrounds
   footer: ""             # optional separate footer logo
-  remote_url: ""         # URL after uploading to EO
+  remote_url: "https://files.easy-orders.net/1796760506165248157.png"   # Store Settings logo, uploaded 2026-12-08
 favicon:
-  file: "brand/assets/favicon/favicon-32.png"   # R mark on #111111; also favicon-16.png, favicon-180.png (EO documents 16x16)
-  remote_url: ""
+  file: "brand/assets/favicon/favicon-32.png"   # R mark on #111111; also favicon-16.png, favicon-180.png (EO accepts 32x32)
+  remote_url: "https://files.easy-orders.net/1796760525932068836.png"
 social_share_image: ""   # brand/assets/social/ (1200x630)
