@@ -227,3 +227,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   A first partial PATCH wiped the sweatpants name and the header flag; repaired at once with full records, all three
   verified. New 600x600 thumbnails made locally (upload pending). Theme header links still point to the old slugs
   (dashboard fix pending, `theme.yaml` `changed`).
+- 2026-12-08: Category header links re-saved in the dashboard (new slugs, order suits / hoodies / sweatpants, verified
+  desktop + mobile; `theme.yaml` `synced`). Thumbnails for `melton-tracksuits` and `melton-hoodies` uploaded and
+  verified pixel-identical (`synced`); `melton-sweatpants` thumbnail still pending.
