@@ -2,7 +2,8 @@
 # Dashboard-only. Verify after applying: python3 -I scripts/live-settings.py --raw  (themeSettings).
 # Baseline copied from the live store 2026-12-08 ("# from remote"); "# CHANGE" marks a value that differs from live.
 _sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: ready, last_synced: "" }
-# 2026-12-08: fonts + header logo applied and verified; the 31 Arabic labels (CHANGE) are still pending.
+# 2026-12-08: fonts + header logo verified. Labels: OK = live matches, FIX = live has an extra leading space,
+# PENDING = live still English (15 OK, 4 FIX, 12 PENDING).
 theme: "sharp"   # from remote 2026-12-08: custom theme (is_custom_theme: true). Built-in options: free Luxify | Trend |
                  # Default | Brutal | Sphinx | Fastly ; paid ($49) Shine | Clear
 theme_files:     # from remote 2026-12-08: the custom theme's code, served by EasyOrders (not edited here)
@@ -80,44 +81,44 @@ theme_data:
   header_logo_height_mobile: 40
   thanks_illustration_url: ""
   # Header / product cards
-  header_more_menu_label: "المزيد"                       # CHANGE (live: More)
-  sale_badge_label: "وفّر"                               # CHANGE (live: Save)
-  product_card_cta_label: "أضف"                          # CHANGE (live: Add)
-  product_card_cta_label_hover: "أضف إلى السلة"          # CHANGE (live: Add to cart)
-  out_of_stock_card_label: "نفدت الكمية"                 # CHANGE (live: Out of stock)
+  header_more_menu_label: "المزيد"                       # OK applied 2026-12-08 (was: More)
+  sale_badge_label: "وفّر"                               # PENDING (live: Save)
+  product_card_cta_label: "أضف"                          # PENDING (live: Add)
+  product_card_cta_label_hover: "أضف إلى السلة"          # PENDING (live: Add to cart)
+  out_of_stock_card_label: "نفدت الكمية"                 # PENDING (live: Out of stock)
   # Home product sections
-  list_products_header_title: "وصل حديثًا"               # CHANGE (live: New Arrivals)
-  list_products_header_subtitle: "الأكثر مبيعًا"         # CHANGE (live: Best seller product)
+  list_products_header_title: "وصل حديثًا"               # PENDING (live: New Arrivals)
+  list_products_header_subtitle: "الأكثر مبيعًا"         # PENDING (live: Best seller product)
   grid_products_header_title: ""                         # from remote
   grid_products_header_subtitle: ""                      # from remote
-  featured_products_header_subtitle: "تسوّق"             # CHANGE (live: Shop)
-  featured_products_banner_description: "اكتشف منتجات مختارة بعناية لإطلالة أنيقة وراحة كل يوم."   # CHANGE (live: Discover our handpicked products designed for everyday style and comfort.)
+  featured_products_header_subtitle: "تسوّق"             # PENDING (live: Shop)
+  featured_products_banner_description: "اكتشف منتجات مختارة بعناية لإطلالة أنيقة وراحة كل يوم."   # PENDING (live: Discover our handpicked products designed for everyday style and comfort.)
   # Footer
-  footer_quick_links: "تسوّق"                            # CHANGE (live: Shop)
-  footer_customer_support: "روابط مهمة"                  # CHANGE (live: Pages)
-  footer_contact_us: "تواصل معنا"                        # CHANGE (live: Contact us)
-  footer_email_label: "البريد الإلكتروني"                # CHANGE (live: Email)
-  footer_phone_label: "الهاتف"                           # CHANGE (live: Phone)
-  footer_address_label: "العنوان"                        # CHANGE (live: Address)
-  footer_subscribe_emails: "اشترك في نشرتنا البريدية"    # CHANGE (live: Subscribe to Our Newsletter)
-  footer_email_placeholder: "أدخل بريدك الإلكتروني"      # CHANGE (live: Enter your email address)
-  footer_subscribe_newsletter_btn: "اشترك"               # CHANGE (live: Subscribe to Newsletter)
-  footer_powered_by: "مدعوم من"                          # CHANGE (live: Powered By)
+  footer_quick_links: "تسوّق"                            # OK applied 2026-12-08 (was: Shop)
+  footer_customer_support: "روابط مهمة"                  # OK applied 2026-12-08 (was: Pages)
+  footer_contact_us: "تواصل معنا"                        # OK applied 2026-12-08 (was: Contact us)
+  footer_email_label: "البريد الإلكتروني"                # OK applied 2026-12-08 (was: Email)
+  footer_phone_label: "الهاتف"                           # OK applied 2026-12-08 (was: Phone)
+  footer_address_label: "العنوان"                        # OK applied 2026-12-08 (was: Address)
+  footer_subscribe_emails: "اشترك في نشرتنا البريدية"    # FIX leading space in live value (was: Subscribe to Our Newsletter)
+  footer_email_placeholder: "أدخل بريدك الإلكتروني"      # OK applied 2026-12-08 (was: Enter your email address)
+  footer_subscribe_newsletter_btn: "اشترك"               # FIX leading space in live value (was: Subscribe to Newsletter)
+  footer_powered_by: "مدعوم من"                          # FIX leading space in live value (was: Powered By)
   # Reviews
-  reviews_heading_fallback: "كل التقييمات"               # CHANGE (live: All Reviews)
-  reviews_count_word: "تقييمات"                          # CHANGE (live: reviews)
-  reviews_empty_message: "لا توجد تقييمات بعد."          # CHANGE (live: No reviews yet.)
-  reviews_anonymous_name: "عميل"                         # CHANGE (live: Customer)
-  reviews_load_more_label: "عرض المزيد من التقييمات"     # CHANGE (live: Load more reviews)
-  reviews_read_more_label: "اقرأ المزيد..."              # CHANGE (live: ...Read more)
-  reviews_show_less_label: "عرض أقل"                     # CHANGE (live: Show less)
-  reviews_share_cta_fallback: "شارك تقييمك"              # CHANGE (live: Share your review)
+  reviews_heading_fallback: "كل التقييمات"               # FIX leading space in live value (was: All Reviews)
+  reviews_count_word: "تقييمات"                          # OK applied 2026-12-08 (was: reviews)
+  reviews_empty_message: "لا توجد تقييمات بعد."          # OK applied 2026-12-08 (was: No reviews yet.)
+  reviews_anonymous_name: "عميل"                         # OK applied 2026-12-08 (was: Customer)
+  reviews_load_more_label: "عرض المزيد من التقييمات"     # OK applied 2026-12-08 (was: Load more reviews)
+  reviews_read_more_label: "اقرأ المزيد..."              # OK applied 2026-12-08 (was: ...Read more)
+  reviews_show_less_label: "عرض أقل"                     # OK applied 2026-12-08 (was: Show less)
+  reviews_share_cta_fallback: "شارك تقييمك"              # OK applied 2026-12-08 (was: Share your review)
   reviews_avatar_placeholder: "?"                        # from remote
   # Thank-you page fallbacks
-  thanks_title_fallback: "شكرًا لك!"                     # CHANGE (live: Thank you!)
-  thanks_subtitle_fallback: "تم تأكيد طلبك"              # CHANGE (live: Your order is confirmed)
-  thanks_confirmation_label: "تأكيد الطلب"               # CHANGE (live: Confirmation)
-  thanks_confirmation_prefix: "تم إرسال تأكيد الطلب إلى"  # CHANGE (live: The order confirmation has been sent to)
+  thanks_title_fallback: "شكرًا لك!"                     # PENDING (live: Thank you!)
+  thanks_subtitle_fallback: "تم تأكيد طلبك"              # PENDING (live: Your order is confirmed)
+  thanks_confirmation_label: "تأكيد الطلب"               # PENDING (live: Confirmation)
+  thanks_confirmation_prefix: "تم إرسال تأكيد الطلب إلى"  # PENDING (live: The order confirmation has been sent to)
 
 typography:                     # not in EO palette; applied only through custom CSS (custom-assets/css)
   heading_font: ""

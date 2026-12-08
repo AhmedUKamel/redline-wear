@@ -207,3 +207,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   `scripts/rendered-fonts.sh`. Dashboard apply pending (status `ready`).
 - 2026-12-08: Theme fonts (Cairo everywhere) and header logo applied in the dashboard and verified live
   (`rendered-fonts.sh`: only Cairo loads). The 31 Arabic theme labels are still pending; `theme.yaml` stays `ready`.
+- 2026-12-08: Theme labels checked: 15 applied, 4 applied with an extra leading space, 12 still English.
+  Status per label recorded in `theme.yaml` (OK / FIX / PENDING); file stays `ready`.
