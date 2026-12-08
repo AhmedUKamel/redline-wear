@@ -1,7 +1,51 @@
 # SEO Settings (dashboard #/seo-settings). Dashboard-only.
-_sync: { method: dashboard, route: "#/seo-settings", status: draft, last_synced: "" }
-main_site_title: ""           # <= 60 chars
-meta_description: ""          # <= 160 chars
-logo: ""                      # from brand.logo
-favicon: ""                   # from brand.favicon (16x16)
-keywords_local_only: []       # local planning list; EO has no keywords field
+# 2026-12-08: texts generated at the user's request from what the store sells today (header categories:
+# full melton suits, melton sweatpants, melton hoodies) and the live announcement bar (suit offer with free
+# shipping, inspection before delivery). Store language is Arabic (Egyptian), so texts are Arabic with the
+# Latin brand name first. Lengths are counted in characters against brand/media-specs.yaml text_limits.
+_sync: { method: dashboard, route: "#/seo-settings", status: ready, last_synced: "" }
+
+main_site_title: "RED Line | هوديز وسويت بانتس وسوتس ميلتون في مصر"   # 48/60 chars
+meta_description: "RED Line: هوديز وسويت بانتس وسوتس ميلتون بخامة تقيلة وتقفيل ممتاز. اطلب السوت الكامل بسعر أوفر وشحن مجاني، والمعاينة قبل الاستلام متاحة في كل مصر."   # 146/160 chars
+logo: "brand/assets/logo/redline-logo-light.png"   # = brand.logo.primary
+logo_remote_url: "https://files.easy-orders.net/1796760506165248157.png"   # already uploaded (Store Settings)
+favicon: "brand/assets/favicon/favicon-32.png"     # = brand.favicon.file
+favicon_remote_url: "https://files.easy-orders.net/1796760525932068836.png"
+
+# Claims in the texts that must stay true (update the texts if any of these change):
+#   - free shipping applies to the full suit offer (announcement bar), not to every order
+#   - inspection before delivery is available (announcement bar)
+#   - "في كل مصر": assumes shipping to all governorates (shipping/shipping.yaml is still draft)
+#   - "خامة تقيلة وتقفيل ممتاز": quality claim, confirm it matches the products
+
+# Alternatives (local_only, never sent): swap in if preferred.
+alternatives_local_only:
+  titles:
+    - "RED Line | ملابس ميلتون شتوي: هودي، سويت بانتس وسوت"     # 51 chars, season-focused
+    - "RED Line - سوتس ميلتون كاملة وهوديز وسويت بانتس"          # 47 chars, suit-first
+  meta_descriptions:
+    # 143 chars. Use once cash on delivery is confirmed in settings/payment-methods.yaml.
+    - "تسوّق هوديز وسويت بانتس وسوتس ميلتون من RED Line بخامة دافية وتقفيل ممتاز. الدفع عند الاستلام مع المعاينة، وشحن مجاني على السوت الكامل لكل مصر."
+
+# Keyword plan (local_only; EasyOrders has no keywords field). Use these in category/product names,
+# descriptions and slugs so each page ranks for its own terms.
+keywords_local_only:
+  brand: ["RED Line", "ريد لاين", "redline wear", "ريد لاين وير"]
+  core_ar: ["هودي ميلتون", "هوديز ميلتون", "سويت بانتس ميلتون", "بنطلون سويت ميلتون", "سوت ميلتون", "ترينج ميلتون", "طقم هودي وسويت بانتس"]
+  core_en: ["melton hoodie", "melton sweatpants", "hoodie and sweatpants set", "tracksuit egypt"]
+  intent: ["شراء هودي اونلاين", "هوديز مصر", "سويت بانتس اونلاين مصر", "ملابس شتوي اونلاين", "المعاينة قبل الاستلام", "الدفع عند الاستلام"]
+  per_category:                  # suggested SEO title / meta for each category (copy into category files when created)
+    full-melton-suits:
+      title: "سوت ميلتون كامل (هودي + سويت بانتس) | RED Line"                 # 47 chars
+      meta: "سوت ميلتون كامل من RED Line: هودي وسويت بانتس بخامة تقيلة وألوان متعددة. سعر السوت أوفر من القطع المنفصلة مع شحن مجاني ومعاينة قبل الاستلام."
+    melton-sweet-pants:
+      title: "سويت بانتس ميلتون | RED Line"                                    # 28 chars
+      meta: "سويت بانتس ميلتون مريح بخامة دافية وتقفيل ممتاز من RED Line. مقاسات متعددة، شحن لكل مصر ومعاينة قبل الاستلام."
+    melton-hoodies:
+      title: "هوديز ميلتون | RED Line"                                         # 23 chars
+      meta: "هوديز ميلتون من RED Line بخامة تقيلة دافية وتصميم بسيط. اختار لونك ومقاسك واطلب أونلاين مع المعاينة قبل الاستلام في كل مصر."
+
+# Not controllable in #/seo-settings (noted for later):
+#   - og:image currently = store logo (800x800 reported). A 1200x630 share image (brand.social_share_image)
+#     would look better on Facebook/WhatsApp; set when the dashboard or theme allows it.
+#   - Per-product SEO is set on each product (catalog/products/<slug>/product.yaml).
