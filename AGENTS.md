@@ -213,3 +213,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   Status per label recorded in `theme.yaml` (OK / FIX / PENDING); file stays `ready`.
 - 2026-12-08: Theme section synced: all 31 Arabic labels applied, every theme value matches the live store,
   only Cairo renders. `theme.yaml` is `synced`.
+- 2026-12-08: Store Info: email and phone applied in the dashboard (user-confirmed; not visible in public
+  store data). Address and policies are open points (`_open`); `store-info.yaml` stays `draft`.

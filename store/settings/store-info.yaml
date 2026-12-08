@@ -2,8 +2,8 @@
 _sync: { method: dashboard, route: "#/store-info", status: draft, last_synced: "" }
 # Open points: fields the user deferred. Remove an entry once its value is provided.
 _open: [company_address, shipping_policy, cod_policy, return_policy]
-email: "redline.wear.eg@gmail.com"   # shown on invoices and notifications
-phone: "+201021593552"        # given as +20 10 21593552
+email: "redline.wear.eg@gmail.com"   # shown on invoices and notifications. [not public] applied, user-confirmed 2026-12-08
+phone: "+201021593552"        # given as +20 10 21593552. [not public] applied, user-confirmed 2026-12-08
 company_address: ""
 shipping_policy: ""
 cod_policy:
