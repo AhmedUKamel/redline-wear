@@ -1,7 +1,7 @@
 # Theme selection, palette and theme settings (dashboard #/themes and Home Builder -> Theme settings).
 # Dashboard-only. Verify after applying: python3 -I scripts/live-settings.py --raw  (themeSettings).
 # Baseline copied from the live store 2026-12-08 ("# from remote"); "# CHANGE" marks a value that differs from live.
-_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: synced, last_synced: "2026-12-08" }
+_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: changed, last_synced: "2026-12-08" }
 # 2026-12-08: synced. All 50 theme_data keys, palette, announcement bar, header (logo + links) and footer match the
 # live store; scripts/rendered-fonts.sh shows only Cairo loaded and used.
 theme: "sharp"   # from remote 2026-12-08: custom theme (is_custom_theme: true). Built-in options: free Luxify | Trend |
@@ -45,10 +45,10 @@ header:
   is_use_config: true           # from remote 2026-12-08
   logo: "brand/assets/logo/redline-logo-light.png"   # applied + verified 2026-12-08 (pixel-identical)
   logo_remote_url: "https://files.easy-orders.net/1796761462128724255.png"   # header copy uploaded 2026-12-08
-  links:                        # from remote 2026-12-08, in this order
-    - { type: category, ref: full-melton-suits }     # سوتس ميلتون كاملة
-    - { type: category, ref: melton-sweet-pants }    # سويت بانتس ميلتون
+  links:                        # 2026-12-08: reordered suits -> hoodies -> sweatpants, slugs renamed (user request)
+    - { type: category, ref: melton-tracksuits }     # أطقم ميلتون كاملة
     - { type: category, ref: melton-hoodies }        # هوديز ميلتون
+    - { type: category, ref: melton-sweatpants }     # سويت بانتس ميلتون
 
 footer:
   is_use_config: false          # from remote 2026-12-08: theme default footer

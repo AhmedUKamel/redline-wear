@@ -36,10 +36,10 @@ keywords_local_only:
   core_en: ["melton hoodie", "melton sweatpants", "hoodie and sweatpants set", "tracksuit egypt"]
   intent: ["شراء هودي اونلاين", "هوديز مصر", "سويت بانتس اونلاين مصر", "ملابس شتوي اونلاين", "المعاينة قبل الاستلام", "الدفع عند الاستلام"]
   per_category:                  # suggested SEO title / meta for each category (copy into category files when created)
-    full-melton-suits:
+    melton-tracksuits:             # was full-melton-suits (renamed 2026-12-08)
       title: "سوت ميلتون كامل (هودي + سويت بانتس) | RED Line"                 # 46 chars
       meta: "سوت ميلتون كامل من RED Line: هودي وسويت بانتس بخامة تقيلة وألوان متعددة. سعر السوت أوفر من القطع المنفصلة مع شحن مجاني ومعاينة قبل الاستلام."
-    melton-sweet-pants:
+    melton-sweatpants:             # was melton-sweet-pants (renamed 2026-12-08)
       title: "سويت بانتس ميلتون | RED Line"                                    # 28 chars
       meta: "سويت بانتس ميلتون مريح بخامة دافية وتقفيل ممتاز من RED Line. مقاسات متعددة، شحن لكل مصر ومعاينة قبل الاستلام."
     melton-hoodies:

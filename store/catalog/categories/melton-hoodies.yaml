@@ -1,0 +1,13 @@
+# Category -> POST/PATCH /categories (API) | dashboard #/categories
+# 2026-12-08: existing live category (was slug "melton-hoodies", name "هوديز ميلتون"), renamed and reordered at the user's request.
+# 2026-12-08: name, slug, position, show_in_header synced via API and verified. Only the thumb is pending, so status stays ready.
+_sync: { method: api, route: "/categories", remote_id: "da4cf8fe-49fc-4391-bd8b-85a1499663c4", status: ready, last_synced: "" }
+name: "هوديز ميلتون"
+slug: "melton-hoodies"                      # = file name
+parent: ""                    # parent category slug, empty = top level
+thumb: "images/melton-hoodies.png"   # 600x600 PNG, master: images/melton-hoodies-master.png
+thumb_remote_url: ""          # PENDING: upload images/melton-hoodies.png in dashboard (live thumb is still the old icon)
+show_in_header: true
+hidden: false
+position: 2                   # display order: 1 suits, 2 hoodies, 3 sweatpants
+static_content_html: ""       # dashboard-only: content above products (HTML editor)

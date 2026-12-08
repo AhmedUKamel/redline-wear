@@ -144,6 +144,11 @@ rather than the CNAME target. Use the API to see real record content.
 Endpoints:
 - `GET /products`, `GET /products/:id`, `POST /products`, update product and stock (see docs)
 - `GET /categories` (**no trailing slash**: `/categories/` returns 301), `GET /categories/:id`, `POST /categories`
+- `PATCH /categories/:id` **replaces the whole record**: always send the full object (`name`, `slug`, `thumb`,
+  `position`, `show_in_header`, `hidden`, `parent_id`). Omitted fields are wiped (verified 2026-12-08: a partial PATCH
+  set `name` to null and `show_in_header` to false). `thumb` and `slug` are required (400 otherwise).
+  Renaming a slug makes the old `/collections/<old-slug>` return 410, and the theme header keeps the old link until
+  it is re-saved in the dashboard.
 - `GET /orders/:uuid`, `GET /orders/short/:short_id`, `POST /orders`, update status, add notes.
   There is **no** "list all orders" endpoint.
 - `PATCH /shipping` with body `{"is_active":true,"cities":"cairo:30,alexander:40"}`
@@ -217,3 +222,8 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   store data). Address and policies are open points (`_open`); `store-info.yaml` stays `draft`.
 - 2026-12-08: SEO generated (title, meta description, keyword plan, per-category SEO suggestions), applied in the
   dashboard and verified live (title, description, og tags, logo, favicon match). `seo.yaml` is `synced`.
+- 2026-12-08: Categories: renamed `full-melton-suits` -> `melton-tracksuits` (name أطقم ميلتون كاملة) and
+  `melton-sweet-pants` -> `melton-sweatpants`, order 1 suits / 2 hoodies / 3 sweatpants, via API with user approval.
+  A first partial PATCH wiped the sweatpants name and the header flag; repaired at once with full records, all three
+  verified. New 600x600 thumbnails made locally (upload pending). Theme header links still point to the old slugs
+  (dashboard fix pending, `theme.yaml` `changed`).
