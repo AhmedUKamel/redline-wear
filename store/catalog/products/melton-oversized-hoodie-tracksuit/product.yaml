@@ -1,7 +1,6 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "dd8bc03d-7cbb-42d3-a587-345bbf2f6460", status: ready, last_synced: "" }
-# 2026-12-09: created via API (24 variants verified live). Temporary thumb = melton-tracksuits category image; photos pending dashboard upload.
-_open: [remote_urls]
+_sync: { method: api, route: "/products", remote_id: "dd8bc03d-7cbb-42d3-a587-345bbf2f6460", status: synced, last_synced: "2026-12-09" }
+# 2026-12-09: created via API (24 variants verified live). Photos uploaded in dashboard 2026-12-09, verified pixel-identical to local.
 
 # --- basics ---
 name: "طقم هودي ميلتون أوفر سايز وبنطلون وايد ليج"
@@ -25,8 +24,14 @@ images:
   - "images/melton-oversized-hoodie-tracksuit-olive.webp"
   - "images/melton-oversized-hoodie-tracksuit-black.webp"
   - "images/melton-oversized-hoodie-tracksuit-petrol.webp"
-remote_urls: { thumb: "https://files.easy-orders.net/1796765135599074519.png",  # TEMPORARY, replace with light-grey photo
-   images: [] }   # filled after dashboard upload, same order as images
+remote_urls:   # dashboard upload 2026-12-09, same order as thumb + images
+  thumb: "https://files.easy-orders.net/1796773606513934086.webp"
+  images:
+    - "https://files.easy-orders.net/1796773612739600599.webp"
+    - "https://files.easy-orders.net/1796773620398962577.webp"
+    - "https://files.easy-orders.net/1796773625643633313.webp"
+    - "https://files.easy-orders.net/1796773633706933928.webp"
+    - "https://files.easy-orders.net/1796773638798720630.webp"
 
 # --- stock ---
 quantity: null

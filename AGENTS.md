@@ -237,4 +237,4 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-09: Product `melton-oversized-hoodie-tracksuit` created via API with user approval (id `dd8bc03d-7cbb-42d3-a587-345bbf2f6460`,
   6 colors x 4 sizes = 24 variants at 1299 EGP, no stock tracking, text size chart). `POST /products` requires `thumb`
   (400 "يجب وضع صورة للمنتج" without it), so the melton-tracksuits category image is the temporary thumb. Color props with
-  hex `value` render as swatches; `variation_prop` maps by prop name. Product photos pending dashboard upload.
+  hex `value` render as swatches; `variation_prop` maps by prop name. Photos uploaded in the dashboard and verified pixel-identical; product `synced`.
