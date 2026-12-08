@@ -1,6 +1,8 @@
 # Checkout Form (dashboard #/checkout-fields). Dashboard-only.
 # Built-in fields (full name, phone, governorate, address) always exist. Extra fields below.
 _sync: { method: dashboard, route: "#/checkout-fields", status: draft, last_synced: "" }
+# Open points: fields the user deferred. Remove an entry once its value is provided.
+_open: [all]  # which extra checkout fields to add
 fields:
   # - key: notes            # notes | detailed_address | alt_phone | email
   #   field_name: ""        # label shown to customer

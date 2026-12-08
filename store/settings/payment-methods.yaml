@@ -1,6 +1,8 @@
 # Payment Methods (dashboard #/payment-methods). Dashboard-only. Gateway credentials are NOT stored here
 # (they are secrets: enter them in the dashboard directly).
 _sync: { method: dashboard, route: "#/payment-methods", status: draft, last_synced: "" }
+# Open points: fields the user deferred. Remove an entry once its value is provided.
+_open: [all]  # which methods to enable (COD expected but unconfirmed)
 cod: null          # Cash on Delivery
 paymob: null
 kashier: null

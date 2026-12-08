@@ -1,5 +1,7 @@
 # Social Links (dashboard #/social-links). Dashboard-only. Leave url empty to keep disabled.
 _sync: { method: dashboard, route: "#/social-links", status: draft, last_synced: "" }
+# Open points: fields the user deferred. Remove an entry once its value is provided.
+_open: [all]  # every social url, plus snapchat/whatsapp for the theme footer
 facebook:  { url: "", active: false }
 instagram: { url: "", active: false }
 twitter:   { url: "", active: false }
