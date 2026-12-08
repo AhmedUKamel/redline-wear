@@ -1,9 +1,9 @@
 # Theme selection, palette and theme settings (dashboard #/themes and Home Builder -> Theme settings).
 # Dashboard-only. Verify after applying: python3 -I scripts/live-settings.py --raw  (themeSettings).
 # Baseline copied from the live store 2026-12-08 ("# from remote"); "# CHANGE" marks a value that differs from live.
-_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: ready, last_synced: "" }
-# 2026-12-08: fonts + header logo verified. Labels: OK = live matches, FIX = live has an extra leading space,
-# PENDING = live still English (15 OK, 4 FIX, 12 PENDING).
+_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: synced, last_synced: "2026-12-08" }
+# 2026-12-08: synced. All 50 theme_data keys, palette, announcement bar, header (logo + links) and footer match the
+# live store; scripts/rendered-fonts.sh shows only Cairo loaded and used.
 theme: "sharp"   # from remote 2026-12-08: custom theme (is_custom_theme: true). Built-in options: free Luxify | Trend |
                  # Default | Brutal | Sphinx | Fastly ; paid ($49) Shine | Clear
 theme_files:     # from remote 2026-12-08: the custom theme's code, served by EasyOrders (not edited here)
@@ -82,17 +82,17 @@ theme_data:
   thanks_illustration_url: ""
   # Header / product cards
   header_more_menu_label: "المزيد"                       # OK applied 2026-12-08 (was: More)
-  sale_badge_label: "وفّر"                               # PENDING (live: Save)
-  product_card_cta_label: "أضف"                          # PENDING (live: Add)
-  product_card_cta_label_hover: "أضف إلى السلة"          # PENDING (live: Add to cart)
-  out_of_stock_card_label: "نفدت الكمية"                 # PENDING (live: Out of stock)
+  sale_badge_label: "وفّر"                               # OK applied 2026-12-08 (was: Save)
+  product_card_cta_label: "أضف"                          # OK applied 2026-12-08 (was: Add)
+  product_card_cta_label_hover: "أضف إلى السلة"          # OK applied 2026-12-08 (was: Add to cart)
+  out_of_stock_card_label: "نفدت الكمية"                 # OK applied 2026-12-08 (was: Out of stock)
   # Home product sections
-  list_products_header_title: "وصل حديثًا"               # PENDING (live: New Arrivals)
-  list_products_header_subtitle: "الأكثر مبيعًا"         # PENDING (live: Best seller product)
+  list_products_header_title: "وصل حديثًا"               # OK applied 2026-12-08 (was: New Arrivals)
+  list_products_header_subtitle: "الأكثر مبيعًا"         # OK applied 2026-12-08 (was: Best seller product)
   grid_products_header_title: ""                         # from remote
   grid_products_header_subtitle: ""                      # from remote
-  featured_products_header_subtitle: "تسوّق"             # PENDING (live: Shop)
-  featured_products_banner_description: "اكتشف منتجات مختارة بعناية لإطلالة أنيقة وراحة كل يوم."   # PENDING (live: Discover our handpicked products designed for everyday style and comfort.)
+  featured_products_header_subtitle: "تسوّق"             # OK applied 2026-12-08 (was: Shop)
+  featured_products_banner_description: "اكتشف منتجات مختارة بعناية لإطلالة أنيقة وراحة كل يوم."   # OK applied 2026-12-08 (was: Discover our handpicked products designed for everyday style and comfort.)
   # Footer
   footer_quick_links: "تسوّق"                            # OK applied 2026-12-08 (was: Shop)
   footer_customer_support: "روابط مهمة"                  # OK applied 2026-12-08 (was: Pages)
@@ -100,12 +100,12 @@ theme_data:
   footer_email_label: "البريد الإلكتروني"                # OK applied 2026-12-08 (was: Email)
   footer_phone_label: "الهاتف"                           # OK applied 2026-12-08 (was: Phone)
   footer_address_label: "العنوان"                        # OK applied 2026-12-08 (was: Address)
-  footer_subscribe_emails: "اشترك في نشرتنا البريدية"    # FIX leading space in live value (was: Subscribe to Our Newsletter)
+  footer_subscribe_emails: "اشترك في نشرتنا البريدية"    # OK applied 2026-12-08 (was: Subscribe to Our Newsletter)
   footer_email_placeholder: "أدخل بريدك الإلكتروني"      # OK applied 2026-12-08 (was: Enter your email address)
-  footer_subscribe_newsletter_btn: "اشترك"               # FIX leading space in live value (was: Subscribe to Newsletter)
-  footer_powered_by: "مدعوم من"                          # FIX leading space in live value (was: Powered By)
+  footer_subscribe_newsletter_btn: "اشترك"               # OK applied 2026-12-08 (was: Subscribe to Newsletter)
+  footer_powered_by: "مدعوم من"                          # OK applied 2026-12-08 (was: Powered By)
   # Reviews
-  reviews_heading_fallback: "كل التقييمات"               # FIX leading space in live value (was: All Reviews)
+  reviews_heading_fallback: "كل التقييمات"               # OK applied 2026-12-08 (was: All Reviews)
   reviews_count_word: "تقييمات"                          # OK applied 2026-12-08 (was: reviews)
   reviews_empty_message: "لا توجد تقييمات بعد."          # OK applied 2026-12-08 (was: No reviews yet.)
   reviews_anonymous_name: "عميل"                         # OK applied 2026-12-08 (was: Customer)
@@ -115,10 +115,10 @@ theme_data:
   reviews_share_cta_fallback: "شارك تقييمك"              # OK applied 2026-12-08 (was: Share your review)
   reviews_avatar_placeholder: "?"                        # from remote
   # Thank-you page fallbacks
-  thanks_title_fallback: "شكرًا لك!"                     # PENDING (live: Thank you!)
-  thanks_subtitle_fallback: "تم تأكيد طلبك"              # PENDING (live: Your order is confirmed)
-  thanks_confirmation_label: "تأكيد الطلب"               # PENDING (live: Confirmation)
-  thanks_confirmation_prefix: "تم إرسال تأكيد الطلب إلى"  # PENDING (live: The order confirmation has been sent to)
+  thanks_title_fallback: "شكرًا لك!"                     # OK applied 2026-12-08 (was: Thank you!)
+  thanks_subtitle_fallback: "تم تأكيد طلبك"              # OK applied 2026-12-08 (was: Your order is confirmed)
+  thanks_confirmation_label: "تأكيد الطلب"               # OK applied 2026-12-08 (was: Confirmation)
+  thanks_confirmation_prefix: "تم إرسال تأكيد الطلب إلى"  # OK applied 2026-12-08 (was: The order confirmation has been sent to)
 
 typography:                     # not in EO palette; applied only through custom CSS (custom-assets/css)
   heading_font: ""

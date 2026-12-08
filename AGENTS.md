@@ -209,3 +209,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   (`rendered-fonts.sh`: only Cairo loads). The 31 Arabic theme labels are still pending; `theme.yaml` stays `ready`.
 - 2026-12-08: Theme labels checked: 15 applied, 4 applied with an extra leading space, 12 still English.
   Status per label recorded in `theme.yaml` (OK / FIX / PENDING); file stays `ready`.
+- 2026-12-08: Theme section synced: all 31 Arabic labels applied, every theme value matches the live store,
+  only Cairo renders. `theme.yaml` is `synced`.
