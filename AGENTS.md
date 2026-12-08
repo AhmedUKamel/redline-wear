@@ -40,6 +40,7 @@ shipping) is done from here.
 - `.gitignore`: keeps `.env` out of git. Local git only, no remote.
 - `docs/easyorders-guide.md`: catalog of everything configurable in EasyOrders (dashboard route, sync method, local file).
 - `store/`: the local source of truth for the store's configuration and content (see below).
+- `scripts/live-settings.py`: read-only check of the live Store Settings and theme values (public storefront data, no credentials).
 
 ## Store configuration (`store/`): local first, then sync
 All store configuration and content is written here first, then moved to EasyOrders. Layout:
@@ -77,11 +78,21 @@ All store configuration and content is written here first, then moved to EasyOrd
      to apply in the dashboard, and mark it synced only after the user confirms.
    - Images: the API accepts URLs only. Upload through the dashboard, then record the URL (`remote_url` fields).
    - After a successful sync set `status: synced` and `last_synced: YYYY-MM-DD`. Editing a synced file sets `status: changed`.
+   - **Verify dashboard syncs against the live store** before marking them synced: run
+     `python3 -I scripts/live-settings.py` and compare every field it exposes with the local file. Fields it
+     cannot see (country, time zone, currency code, main website address, custom domain) are marked
+     `[not public]` in the file and are confirmed by the user. If a field differs, leave `status: ready` and report it.
+   - Store Settings, SEO, theme and pages have **no Public API endpoint** (probed 2026-12-08: `/store`, `/settings`,
+     `/stores`, `/store-settings`, `/info`, `/me` all return 404). Do not promise an API sync for them.
 8. **Secrets** (payment gateway keys, Conversion API tokens, webhook secrets, staff passwords) never go in `store/`.
    Store them in `.env` and reference the variable name (`*_env_var` fields).
 9. **YAML** must stay valid: `python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" <file>`.
    Convert to JSON for API payloads with python3 + PyYAML, then `jq`.
 10. **Commit** after each filled or synced batch, with a message that names the area (e.g. `store: add hoodie products`).
+11. **Pulling from remote** happens only when the user asks for a field to match the live store. Read it with
+    `scripts/live-settings.py`, write it to the file, and mark it with a comment `# from remote YYYY-MM-DD`.
+12. **Assets:** keep a full-resolution `*-master.*` next to the exported sizes; only exported sizes are uploaded.
+    Process images with ImageMagick (`magick`); Python PIL is not installed.
 
 ## Reference: verified values (2026-12-08)
 
@@ -180,3 +191,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   API key. Enabled Cloudflare **Always Use HTTPS** (was off), with user approval.
 - 2026-12-08: Added the empty `store/` configuration structure, `docs/easyorders-guide.md`, and the
   local-first sync rules. Nothing was synced to EasyOrders.
+- 2026-12-08: Store Settings section filled locally (`store/settings/general.yaml`, brand name/colors/font/logo,
+  theme Arabic font note). Logo and favicon assets added under `store/brand/assets/`. Added
+  `scripts/live-settings.py` and the dashboard-verify / pull-from-remote rules. Dashboard apply pending (status `ready`).

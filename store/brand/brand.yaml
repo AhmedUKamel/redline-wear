@@ -1,35 +1,37 @@
 # Brand identity: the single source for names, slogan, colors, fonts and logo files.
 # Other files reference these values; change them here first.
+# Status stays draft until slogan, description, legal name and social image are filled (other sections).
 _sync: { method: dashboard, route: "#/main-settings + #/seo-settings", status: draft, last_synced: "" }
 
 name:
-  display: ""            # store name shown to customers (Store Name)
+  display: "RED Line"      # store name shown to customers (Store Name)
   legal: ""              # company/legal name for invoices
 slogan: ""               # short tagline
 short_description: ""    # 1-2 sentences (reused as SEO meta description)
-language: ""             # store language: ar | en
+language: "ar"           # store language: ar | en
 voice_notes: ""          # tone of voice for product copy
 
 colors:                  # hex values, e.g. "#C8102E"
-  primary: ""            # -> "Website Color"
-  header: ""             # -> "Header Color"
+  primary: "#ffffff"     # -> "Website Color" (from remote 2026-12-08)
+  header: "#000000"      # -> "Header Color" (from remote 2026-12-08)
   secondary: ""
   accent: ""
   text: ""
   background: ""
 
 fonts:
-  store_font: ""         # dashboard "Select Font" (default Almarai). Must be one EO offers.
+  store_font: "Cairo"    # dashboard "Select Font" (default Almarai). Must be one EO offers.
   heading_font: ""       # only usable through custom theme/CSS
   base_size_px: null     # only usable through custom theme/CSS
 
 logo:
-  primary: ""            # path in brand/assets/logo/ (e.g. logo-primary.svg)
-  light: ""              # variant for dark backgrounds
+  primary: "brand/assets/logo/redline-logo-light.png"   # white wordmark + red R, transparent, 512x90
+  light: "brand/assets/logo/redline-logo-light.png"     # variant for dark backgrounds
+  master: "brand/assets/logo/redline-logo-light-master.png"  # full-res source (1107x195), not uploaded
   dark: ""               # variant for light backgrounds
   footer: ""             # optional separate footer logo
   remote_url: ""         # URL after uploading to EO
 favicon:
-  file: ""               # brand/assets/favicon/favicon-16.png (EO asks for 16x16)
+  file: "brand/assets/favicon/favicon-32.png"   # R mark on #111111; also favicon-16.png, favicon-180.png (EO documents 16x16)
   remote_url: ""
 social_share_image: ""   # brand/assets/social/ (1200x630)

@@ -33,6 +33,7 @@ API docs https://public-api-docs.easy-orders.net/ .
 
 **Fonts and text size:** the dashboard offers one store font picker only. Heading fonts, sizes and other
 typography need custom CSS (upload via `#/upload-assets`, link from header code). Plan them in `theme/theme.yaml` `typography`.
+**Custom themes** (this store uses `sharp`, `is_custom_theme: true`) set their own fonts in theme data (`font_family_arabic`, `font_google_families`); these override the store font picker on the storefront. Check with `scripts/live-settings.py`.
 
 ## 3. Catalog
 | Area | Route | What you can set | Sync | Local file |

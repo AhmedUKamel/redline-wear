@@ -48,5 +48,7 @@ footer:
 typography:                     # not in EO palette; applied only through custom CSS (custom-assets/css)
   heading_font: ""
   body_font: ""
+  arabic_font: "Cairo"          # custom theme "sharp": theme_data.font_family_arabic (live: Almarai).
+                                # Also add Cairo to font_google_families. Applied in the theme section.
   base_font_size_px: null
   heading_scale: ""
