@@ -1,0 +1,8 @@
+# Simple page (dashboard #/simple-pages). Dashboard-only. Content in <slug>.html next to this file.
+_sync: { method: dashboard, route: "#/simple-pages", status: draft, last_synced: "" }
+title: ""
+slug: ""
+content_file: ""              # <slug>.html
+is_active: true
+show_in_header: false
+show_in_footer: false

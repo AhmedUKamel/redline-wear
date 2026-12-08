@@ -1,0 +1,63 @@
+# Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
+_sync: { method: api, route: "/products", remote_id: "", status: draft, last_synced: "" }
+
+# --- basics ---
+name: ""
+slug: ""                      # = folder name, English, unique ("Product Link (SEO)")
+sku: ""
+categories: []                # category slugs
+description_file: description.html   # HTML; may include YouTube iframe
+tags_local_only: []           # for our organization only; EO has no tags field
+
+# --- pricing ---
+price: null                   # original price
+sale_price: null              # discounted price (null/0 = none)
+cost: null                    # dashboard-only "Calculate Cost" (for profit stats)
+price_pixel: null             # dashboard-only: price reported to pixels
+
+# --- media (files in images/, ordered) ---
+thumb: ""                     # images/<file>, main image
+images: []                    # images/<file> list; first after thumb
+remote_urls: { thumb: "", images: [] }   # filled after upload (API takes URLs only)
+
+# --- stock ---
+quantity: null                # 0 = not available
+track_stock: false
+disable_orders_for_no_stock: false
+is_quantity_hidden: false
+
+# --- page behaviour ---
+hidden: false                 # dashboard-only: hide from store, direct link still works
+buy_now_text: ""
+is_header_hidden: false
+is_free_shipping: false
+is_reviews_enabled: true
+show_landing_page: false      # dashboard-only (see marketing/landing-pages)
+
+# --- urgency / social proof (optional) ---
+fake_visitors_min: null
+fake_visitors_max: null
+fake_timer_hours: null        # 1-72
+phantom_stock: null           # dashboard-only, 1-99
+
+# --- variations: option groups (e.g. Color, Size) ---
+variations: []
+#  - name: "Color"
+#    type: color              # dropdown | buttons | color
+#    props:
+#      - { name: "Black", value: "#000000" }
+#  - name: "Size"
+#    type: buttons
+#    props:
+#      - { name: "M", value: "M" }
+
+# --- variants: one row per combination (auto-generated in EO; prices/stock per row) ---
+variants: []
+#  - options: { Color: "Black", Size: "M" }
+#    price: null
+#    sale_price: null
+#    quantity: null
+#    sku: ""
+
+# --- per-product pixels (dashboard-only #/products/create/8): ids only, never full code ---
+pixels: []                    # - { type: facebook|tiktok|snapchat, id: "" }

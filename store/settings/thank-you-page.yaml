@@ -1,0 +1,9 @@
+# Thank You page (dashboard #/thanks-edit). Dashboard-only.
+_sync: { method: dashboard, route: "#/thanks-edit", status: draft, last_synced: "" }
+title: ""
+message: ""
+phone_message: ""
+image: ""                     # local path under home/media/ or brand/assets/
+show_home_button: null
+home_button_text: ""
+offers_text: ""

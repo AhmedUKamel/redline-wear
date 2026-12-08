@@ -1,0 +1,23 @@
+# Media standards for every file in this repo. EasyOrders documents only the 16x16 favicon.
+# The rest are house standards so the store looks consistent on mobile. Edit as needed.
+general:
+  formats_photo: [webp, jpg]       # webp preferred, jpg fallback
+  formats_graphic: [svg, png]      # logos/icons; png with transparency
+  max_file_kb: 500                 # per image, after compression
+  color_profile: sRGB
+  file_naming: "kebab-case, english, no spaces (e.g. hoodie-black-front.webp)"
+logo:        { format: [svg, png], png_width_px: 512, background: transparent, max_display_height_px: 47 }
+favicon:     { sizes_px: [16, 32, 180], format: png }
+social_share: { size_px: [1200, 630], format: jpg }
+product_image: { size_px: [1200, 1200], ratio: "1:1", min_count: 3, background: "consistent, plain" }
+product_video: { format: mp4, max_mb: 20 }
+category_thumb: { size_px: [600, 600], ratio: "1:1" }
+slider_desktop: { size_px: [1920, 700], format: webp }
+slider_mobile:  { size_px: [800, 1000], format: webp, note: "EO shows mobile_image at <=425px width" }
+banner:      { size_px: [1920, 600], format: webp }
+payment_methods_image: { max_height_px: 95, format: png }
+text_limits:
+  product_name_chars: 60
+  seo_title_chars: 60
+  seo_meta_description_chars: 160
+  announcement_line_chars: 80

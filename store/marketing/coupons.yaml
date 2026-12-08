@@ -1,0 +1,11 @@
+# Discount Coupons app (dashboard #/plugins -> Discount Coupons). Dashboard-only.
+_sync: { method: dashboard, route: "#/plugins (Discount Coupons)", status: draft, last_synced: "" }
+coupons: []
+#  - code: ""
+#    type: ""          # percent | fixed (confirm options in dashboard)
+#    value: null
+#    min_order: null
+#    max_uses: null
+#    starts: ""        # YYYY-MM-DD
+#    ends: ""
+#    products: []      # slugs, empty = all

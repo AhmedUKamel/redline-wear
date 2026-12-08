@@ -1,0 +1,4 @@
+_sync: { method: dashboard, route: "#/ui-blocks", status: draft, last_synced: "" }
+header:          { enabled: false, file: header.html }
+footer:          { enabled: false, file: footer.html }
+product_gallery: { enabled: false, file: product-gallery.html }

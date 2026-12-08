@@ -1,0 +1,23 @@
+# Homepage (dashboard #/home-builder). Dashboard-only. Order of `sections` = order on the page.
+_sync: { method: dashboard, route: "#/home-builder", status: draft, last_synced: "" }
+sections: []
+# Section types (copy and fill):
+# - type: slider
+#   slides:
+#     - image: media/slider/<file>          # desktop/tablet, see brand/media-specs.yaml
+#       mobile_image: media/slider/<file>   # shown at <= 425px
+#       alt: ""
+#       link: ""                            # product slug, category slug or URL
+# - type: categories                        # category grid
+#   title: ""
+#   categories: []                          # slugs; empty = all shown-in-header
+# - type: product_list                      # Product List format 1 | 2 | 3
+#   format: 1
+#   title: ""
+#   source: ""                              # category:<slug> | bestsellers | newest
+#   hide_view_all: false
+# - type: banner
+#   image: media/banners/<file>
+#   mobile_image: ""
+#   alt: ""
+#   link: ""

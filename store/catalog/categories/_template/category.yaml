@@ -1,0 +1,11 @@
+# Category -> POST/PATCH /categories (API) | dashboard #/categories
+_sync: { method: api, route: "/categories", remote_id: "", status: draft, last_synced: "" }
+name: ""
+slug: ""                      # = file name
+parent: ""                    # parent category slug, empty = top level
+thumb: ""                     # images/<file> (600x600), remote_url below
+thumb_remote_url: ""
+show_in_header: false
+hidden: false
+position: null                # display priority
+static_content_html: ""       # dashboard-only: content above products (HTML editor)

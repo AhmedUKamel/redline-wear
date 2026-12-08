@@ -1,0 +1,19 @@
+# Store Settings (dashboard #/main-settings) + Store Link (#/store-link). Dashboard-only (no API).
+_sync: { method: dashboard, route: "#/main-settings", status: draft, last_synced: "" }
+store_language: ""            # Preferred Store Language: ar | en
+store_name: ""                # usually brand.name.display
+main_website_address: ""      # https://redline-wear.com
+custom_domain: ""             # Domain Settings (already redline-wear.com via Cloudflare)
+store_link_subdomain: ""      # #/store-link: no spaces/special chars
+top_header_text: ""           # Top Header Section (announcement bar, single line)
+website_color: ""             # from brand.colors.primary
+header_color: ""              # from brand.colors.header
+store_logo: ""                # from brand.logo
+favicon: ""                   # from brand.favicon
+default_shipping_price: null  # Shipping Price (0 = free). Per-governorate prices live in shipping/
+font: ""                      # Select Font
+currency: ""                  # e.g. EGP
+country: ""
+time_zone: ""
+disable_auto_select_shipping_area: null  # true | false
+disable_auto_select_variant: null        # true | false

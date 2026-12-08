@@ -1,0 +1,7 @@
+# Sync block used by every synced file. Copy as `_sync:` at the top of an entity.
+_sync:
+  method: api          # api = pushed through Public API | dashboard = applied by hand in app.easy-orders.net
+  route: ""            # dashboard route (e.g. "#/main-settings") or API path (e.g. "PATCH /products/:id")
+  remote_id: ""        # EasyOrders id after first creation (products, categories)
+  status: draft        # draft | ready | synced | changed
+  last_synced: ""      # YYYY-MM-DD

@@ -1,0 +1,13 @@
+# Store Info (dashboard #/store-info). Dashboard-only. Long texts may go in pages/ instead.
+_sync: { method: dashboard, route: "#/store-info", status: draft, last_synced: "" }
+email: ""                     # shown on invoices and notifications
+phone: ""
+company_address: ""
+shipping_policy: ""
+cod_policy:
+  enabled: null
+  title: ""
+  content: ""
+return_policy:
+  title: ""
+  content: ""

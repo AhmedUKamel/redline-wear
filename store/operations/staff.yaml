@@ -1,0 +1,7 @@
+# Managers (dashboard #/moderators). Dashboard-only. NEVER store passwords here.
+_sync: { method: dashboard, route: "#/moderators", status: draft, last_synced: "" }
+managers: []
+#  - full_name: ""
+#    email: ""
+#    permissions: []   # statistics, products, categories, reviews, cross_selling, coupons,
+#                      # google_merchant, webhooks, whatsapp_marketing, order_notifications, invoices, apps

@@ -1,0 +1,18 @@
+# Payment Methods (dashboard #/payment-methods). Dashboard-only. Gateway credentials are NOT stored here
+# (they are secrets: enter them in the dashboard directly).
+_sync: { method: dashboard, route: "#/payment-methods", status: draft, last_synced: "" }
+cod: null          # Cash on Delivery
+paymob: null
+kashier: null
+stripe: null
+paypal: null
+paytabs: null
+moyasar: null
+paylink: null
+tap: null
+tabby: null
+taager: null
+my_fatoorah: null
+fawaterk: null
+xpay: null
+ziina: null

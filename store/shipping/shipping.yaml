@@ -1,0 +1,8 @@
+# Shipping (API: PATCH /shipping, dashboard #/shipping). Prices per governorate.
+_sync: { method: api, route: "PATCH /shipping", status: draft, last_synced: "" }
+country: ""
+is_active: true
+shipping_company_integration: false   # dashboard-only
+governorates: []
+#  - { name: "cairo", price: null }
+# API sends: {"is_active":true,"cities":"cairo:30,giza:40"}

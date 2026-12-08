@@ -1,0 +1,9 @@
+# Manual reviews (dashboard #/reviews). Dashboard-only. Only real customer reviews.
+_sync: { method: dashboard, route: "#/reviews", status: draft, last_synced: "" }
+reviews: []
+#  - product: <slug>
+#    name: ""
+#    rating: 5
+#    comment: ""
+#    image: ""
+#    published: true

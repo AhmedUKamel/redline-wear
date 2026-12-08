@@ -1,0 +1,52 @@
+# Theme selection, palette and theme settings (dashboard #/themes and Home Builder -> Theme settings).
+# Dashboard-only.
+_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: draft, last_synced: "" }
+theme: ""      # free: Luxify | Trend | Default | Brutal | Sphinx | Fastly ; paid ($49): Shine | Clear
+
+palette:       # hex colors; empty = theme default. Names match EO CSS variables (--hd-bg ...)
+  hd_bg: ""                     # header background
+  hd_text: ""                   # header text
+  ann_bg: ""                    # announcement bar background
+  ann_text: ""                  # announcement bar text
+  ft_bg: ""                     # footer background
+  ft_text: ""                   # footer text
+  buy_btn_bg: ""                # buy button background
+  buy_btn_text: ""
+  buy_btn_border: ""
+  crt_btn_bg: ""                # add-to-cart button background
+  crt_btn_text: ""
+  crt_btn_border: ""
+  product_name_text: ""
+  product_price_text: ""
+  product_sale_price_text: ""
+  body_bg: ""                   # page background
+  body_text: ""
+  input_bg: ""
+  input_text: ""
+  input_border: ""
+  checkout_form_bg: ""
+  checkout_heading_text: ""
+
+announcement_bar:
+  is_use_config: false          # false = use settings/general.yaml top_header_text
+  type: ""                      # simple | slider | marquee
+  text: []                      # one or more lines
+
+header:
+  is_use_config: false
+  logo: ""                      # overrides store logo
+  links: []                     # - { type: category, ref: <category-slug> } | { type: page, ref: <page-slug> }
+
+footer:
+  is_use_config: false
+  logo: ""
+  categories: []                # category slugs (Shop column)
+  pages: []                     # page slugs (Help column)
+  social: []                    # - { type: facebook|instagram|twitter|linkedin|tiktok|youtube|snapchat|whatsapp, url: "" }
+  payment_img: ""               # payment methods image
+
+typography:                     # not in EO palette; applied only through custom CSS (custom-assets/css)
+  heading_font: ""
+  body_font: ""
+  base_font_size_px: null
+  heading_scale: ""

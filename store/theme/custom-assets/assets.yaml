@@ -1,0 +1,2 @@
+_sync: { method: dashboard, route: "#/upload-assets", status: draft, last_synced: "" }
+files: []    # - { file: css/custom.css, remote_url: "" }

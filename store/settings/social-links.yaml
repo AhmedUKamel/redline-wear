@@ -1,0 +1,9 @@
+# Social Links (dashboard #/social-links). Dashboard-only. Leave url empty to keep disabled.
+_sync: { method: dashboard, route: "#/social-links", status: draft, last_synced: "" }
+facebook:  { url: "", active: false }
+instagram: { url: "", active: false }
+twitter:   { url: "", active: false }
+linkedin:  { url: "", active: false }
+tiktok:    { url: "", active: false }
+youtube:   { url: "", active: false }
+# Theme footer also supports snapchat and whatsapp (see theme/theme.yaml footer.social)

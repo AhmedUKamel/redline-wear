@@ -38,6 +38,50 @@ shipping) is done from here.
 - `.env`: secrets and IDs (local only, gitignored, chmod 600).
 - `.env.example`: variable names without values.
 - `.gitignore`: keeps `.env` out of git. Local git only, no remote.
+- `docs/easyorders-guide.md`: catalog of everything configurable in EasyOrders (dashboard route, sync method, local file).
+- `store/`: the local source of truth for the store's configuration and content (see below).
+
+## Store configuration (`store/`): local first, then sync
+All store configuration and content is written here first, then moved to EasyOrders. Layout:
+
+| Path | Holds |
+|---|---|
+| `store/_sync.example.yaml` | The `_sync` block every synced file carries |
+| `store/brand/` | `brand.yaml` (names, slogan, colors, fonts, logo refs), `media-specs.yaml` (sizes/formats), `assets/` (logo, favicon, social image) |
+| `store/settings/` | general, store-info, seo, social-links, payment-methods, checkout-fields, thank-you-page, notifications |
+| `store/theme/` | `theme.yaml` (theme, 22-color palette, announcement bar, header, footer, typography), `header-code.html`, `ui-blocks/`, `custom-assets/` |
+| `store/home/` | `home-builder.yaml` (ordered homepage sections) and `media/` (slider, banners) |
+| `store/catalog/` | `categories/<slug>.yaml` + `images/`; `products/<slug>/` with `product.yaml`, `description.html`, `images/` |
+| `store/pages/` | `<slug>.yaml` + `<slug>.html` per page |
+| `store/shipping/` | `shipping.yaml` (price per governorate) |
+| `store/marketing/` | coupons, offers/bundles, pixels, funnels, landing pages |
+| `store/reviews/`, `store/operations/` | reviews; staff, blocked phones, integrations |
+
+### Rules for `store/` (MUST follow)
+1. **Local is the source of truth.** Never pull current values from EasyOrders into these files unless the
+   user asks. A file's content comes only from what the user provides.
+2. **Filling:** when the user provides information, write it to the matching file (use
+   `docs/easyorders-guide.md` to find it), keep keys as defined, and set `_sync.status: ready` once complete.
+   Don't invent values. Leave unknown fields empty (`""`, `null`, `[]`) and list what is still missing.
+3. **New entities** start from a template: copy `catalog/categories/_template/category.yaml`,
+   `catalog/products/_template/`, or `pages/_template/page.yaml`. The file or folder name equals the `slug`.
+4. **Slugs:** English, lowercase, kebab-case, unique. Files reference each other by slug, never by EasyOrders id.
+5. **Media:** check every file against `brand/media-specs.yaml` (size, ratio, format, max KB) before syncing;
+   report anything out of spec. File names are English kebab-case. Images go in the entity's own `images/` or `media/` folder.
+6. **Text:** names, descriptions and SEO texts respect the limits in `brand/media-specs.yaml` `text_limits`.
+   Fields marked `local_only` are for planning and are never sent.
+7. **Syncing** (a write, so top-level Rule 3 applies: show the diff, get approval per change):
+   - `_sync.method: api` (products, categories, shipping): build the payload from the file, show it, send it
+     after approval, then store the returned id in `_sync.remote_id`.
+   - `_sync.method: dashboard` (everything else): give the user a step-by-step checklist (route, field, value)
+     to apply in the dashboard, and mark it synced only after the user confirms.
+   - Images: the API accepts URLs only. Upload through the dashboard, then record the URL (`remote_url` fields).
+   - After a successful sync set `status: synced` and `last_synced: YYYY-MM-DD`. Editing a synced file sets `status: changed`.
+8. **Secrets** (payment gateway keys, Conversion API tokens, webhook secrets, staff passwords) never go in `store/`.
+   Store them in `.env` and reference the variable name (`*_env_var` fields).
+9. **YAML** must stay valid: `python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" <file>`.
+   Convert to JSON for API payloads with python3 + PyYAML, then `jq`.
+10. **Commit** after each filled or synced batch, with a message that names the area (e.g. `store: add hoodie products`).
 
 ## Reference: verified values (2026-12-08)
 
@@ -124,7 +168,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 `curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=redline-wear.com&type=NS' | jq .Answer`
 
 ## Conventions
-- Tools: `curl` + `jq` only (no wrangler/flarectl needed).
+- Tools: `curl` + `jq`, plus `python3` + PyYAML to read the `store/` YAML files (no wrangler/flarectl needed).
 - Keep this file's reference tables in sync after any approved change, and add a change-log entry.
 - Rotating a credential: update `.env` only, then re-run the token/key checks above.
 
@@ -134,3 +178,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 ## Change log
 - 2026-12-08: Project set up. Verified Cloudflare token and zone, DNS records, and the EasyOrders
   API key. Enabled Cloudflare **Always Use HTTPS** (was off), with user approval.
+- 2026-12-08: Added the empty `store/` configuration structure, `docs/easyorders-guide.md`, and the
+  local-first sync rules. Nothing was synced to EasyOrders.

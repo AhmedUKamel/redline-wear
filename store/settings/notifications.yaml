@@ -1,0 +1,3 @@
+# Order Notifications (#/push-notification) are per device (browser/app), so there is nothing to sync.
+# Record here which devices should have them enabled.
+devices: []

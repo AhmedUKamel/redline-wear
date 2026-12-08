@@ -1,0 +1,9 @@
+# Product Bundles / Offers (upsell) app and cross-selling. Dashboard-only (paid add-on).
+_sync: { method: dashboard, route: "#/plugins (Product Bundles or Offers)", status: draft, last_synced: "" }
+bundles: []
+#  - product: <slug>
+#    title: ""
+#    tiers: [ { quantity: 2, price: null, label: "" } ]
+cross_sell: []
+#  - product: <slug>
+#    suggest: []       # product slugs

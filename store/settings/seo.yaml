@@ -1,0 +1,7 @@
+# SEO Settings (dashboard #/seo-settings). Dashboard-only.
+_sync: { method: dashboard, route: "#/seo-settings", status: draft, last_synced: "" }
+main_site_title: ""           # <= 60 chars
+meta_description: ""          # <= 160 chars
+logo: ""                      # from brand.logo
+favicon: ""                   # from brand.favicon (16x16)
+keywords_local_only: []       # local planning list; EO has no keywords field

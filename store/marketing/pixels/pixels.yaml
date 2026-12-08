@@ -1,0 +1,9 @@
+# Store-wide tracking (Pixel Settings, Conversion API, Google Tag Manager apps). Dashboard-only.
+# Store IDs only. Conversion API access tokens are secrets: keep them in .env, never here.
+_sync: { method: dashboard, route: "#/plugins", status: draft, last_synced: "" }
+facebook_pixel_ids: []
+tiktok_pixel_ids: []
+snapchat_pixel_ids: []
+google_tag_manager_id: ""     # GTM-XXXXXXX
+meta_conversion_api: { enabled: false, token_env_var: "" }
+tiktok_conversion_api: { enabled: false, token_env_var: "" }

@@ -1,0 +1,7 @@
+# Apps and integrations (dashboard #/plugins, Public API). Dashboard-only. Secrets stay in .env.
+_sync: { method: dashboard, route: "#/plugins", status: draft, last_synced: "" }
+webhooks: []                  # - { url: "", events: [order_created, order_status_update], secret_env_var: "" }
+google_sheets: { enabled: false, sheet: "" }
+google_merchant: { enabled: false }
+whatsapp_marketing: { enabled: false }
+affiliate_networks: []        # per product, see product.yaml if used (Taager etc.)

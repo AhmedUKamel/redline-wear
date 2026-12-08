@@ -1,0 +1,3 @@
+# Blocked Phone Numbers (dashboard #/blocked-phones). Dashboard-only.
+_sync: { method: dashboard, route: "#/blocked-phones", status: draft, last_synced: "" }
+phones: []    # - { phone: "", reason: "" }
