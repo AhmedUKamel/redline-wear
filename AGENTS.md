@@ -86,7 +86,9 @@ All store configuration and content is written here first, then moved to EasyOrd
    - **Font or visual changes** are also verified with `scripts/rendered-fonts.sh`: a saved setting is not proof
      the storefront shows it (the custom theme overrides the Store Settings font).
    - Store Settings, SEO, theme and pages have **no Public API endpoint** (probed 2026-12-08: `/store`, `/settings`,
-     `/stores`, `/store-settings`, `/info`, `/me` all return 404). Do not promise an API sync for them.
+     `/stores`, `/store-settings`, `/info`, `/me`, `/theme`, `/themes`, `/theme-settings`, `/home-builder`, `/ui-blocks` all
+     return 404; the public docs list only products, categories, orders and shipping). Do not promise an API sync for them,
+     and do not use the dashboard's private API.
 8. **Secrets** (payment gateway keys, Conversion API tokens, webhook secrets, staff passwords) never go in `store/`.
    Store them in `.env` and reference the variable name (`*_env_var` fields).
 9. **YAML** must stay valid: `python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" <file>`.
