@@ -1,7 +1,8 @@
 # Category -> POST/PATCH /categories (API) | dashboard #/categories
 # 2026-12-08: existing live category (was slug "melton-hoodies", name "هوديز ميلتون"), renamed and reordered at the user's request.
 # 2026-12-08: name, slug, position, show_in_header synced via API; thumb uploaded in dashboard; all verified live.
-_sync: { method: api, route: "/categories", remote_id: "da4cf8fe-49fc-4391-bd8b-85a1499663c4", status: synced, last_synced: "2026-12-08" }
+_open: [thumb_real_photo]   # replace the drawn icon thumbnail with a real product photo (600x600) once real products are added
+_sync: { method: api, route: "/categories", remote_id: "da4cf8fe-49fc-4391-bd8b-85a1499663c4", status: changed, last_synced: "2026-12-08" }
 name: "هوديز ميلتون"
 slug: "melton-hoodies"                      # = file name
 parent: ""                    # parent category slug, empty = top level
@@ -10,4 +11,6 @@ thumb_remote_url: "https://files.easy-orders.net/1796765155606388117.png"   # up
 show_in_header: true
 hidden: false
 position: 2                   # display order: 1 suits, 2 hoodies, 3 sweatpants
-static_content_html: ""       # dashboard-only: content above products (HTML editor)
+static_content_html: |        # dashboard-only (no API field). Generated 2026-12-08 from seo.yaml per_category meta + announcement bar claims.
+  <p><strong>هوديز ميلتون من RED Line</strong>: خامة تقيلة ودافية وتصميم بسيط يناسب كل يوم.</p>
+  <p>اختار لونك ومقاسك واطلب أونلاين، والدفع عند الاستلام مع <strong>المعاينة قبل الاستلام</strong> في كل مصر. كمّل الطقم بسويت بانتس واستفيد بسعر السوت الأوفر.</p>
