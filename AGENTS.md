@@ -65,6 +65,8 @@ All store configuration and content is written here first, then moved to EasyOrd
 2. **Filling:** when the user provides information, write it to the matching file (use
    `docs/easyorders-guide.md` to find it), keep keys as defined, and set `_sync.status: ready` once complete.
    Don't invent values. Leave unknown fields empty (`""`, `null`, `[]`) and list what is still missing.
+   **Open points:** when the user defers fields, list their keys in a top-level `_open: [...]` in that file
+   (remove each key once filled). To list all open points: `grep -rn "^_open:" store`.
 3. **New entities** start from a template: copy `catalog/categories/_template/category.yaml`,
    `catalog/products/_template/`, or `pages/_template/page.yaml`. The file or folder name equals the `slug`.
 4. **Slugs:** English, lowercase, kebab-case, unique. Files reference each other by slug, never by EasyOrders id.

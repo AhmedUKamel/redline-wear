@@ -1,7 +1,9 @@
 # Store Info (dashboard #/store-info). Dashboard-only. Long texts may go in pages/ instead.
 _sync: { method: dashboard, route: "#/store-info", status: draft, last_synced: "" }
-email: ""                     # shown on invoices and notifications
-phone: ""
+# Open points: fields the user deferred. Remove an entry once its value is provided.
+_open: [company_address, shipping_policy, cod_policy, return_policy]
+email: "redline.wear.eg@gmail.com"   # shown on invoices and notifications
+phone: "+201021593552"        # given as +20 10 21593552
 company_address: ""
 shipping_policy: ""
 cod_policy:
