@@ -2,6 +2,7 @@
 # Dashboard-only. Verify after applying: python3 -I scripts/live-settings.py --raw  (themeSettings).
 # Baseline copied from the live store 2026-12-08 ("# from remote"); "# CHANGE" marks a value that differs from live.
 _sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: ready, last_synced: "" }
+# 2026-12-08: fonts + header logo applied and verified; the 31 Arabic labels (CHANGE) are still pending.
 theme: "sharp"   # from remote 2026-12-08: custom theme (is_custom_theme: true). Built-in options: free Luxify | Trend |
                  # Default | Brutal | Sphinx | Fastly ; paid ($49) Shine | Clear
 theme_files:     # from remote 2026-12-08: the custom theme's code, served by EasyOrders (not edited here)
@@ -41,8 +42,8 @@ announcement_bar:               # from remote 2026-12-08
 
 header:
   is_use_config: true           # from remote 2026-12-08
-  logo: "brand/assets/logo/redline-logo-light.png"   # CHANGE (live: old padded 900x900 logo)
-  logo_remote_url: "https://files.easy-orders.net/1796760506165248157.png"   # already uploaded (Store Settings logo)
+  logo: "brand/assets/logo/redline-logo-light.png"   # applied + verified 2026-12-08 (pixel-identical)
+  logo_remote_url: "https://files.easy-orders.net/1796761462128724255.png"   # header copy uploaded 2026-12-08
   links:                        # from remote 2026-12-08, in this order
     - { type: category, ref: full-melton-suits }     # سوتس ميلتون كاملة
     - { type: category, ref: melton-sweet-pants }    # سويت بانتس ميلتون
@@ -61,13 +62,14 @@ footer:
 # Store Settings font and its main font (Instrument Sans) has no Arabic letters.
 theme_data:
   # Fonts
-  font_family_primary: "Cairo"          # CHANGE (live: Instrument Sans) styles most text
-  font_family_arabic: "Cairo"           # CHANGE (live: Almarai)
-  font_family_ui: "Cairo"               # CHANGE (live: Manrope)
-  font_family_alt: "Cairo"              # CHANGE (live: Nunito)
-  font_family_display: "Cairo"          # CHANGE (live: Playfair Display)
-  font_google_families: "Cairo"         # CHANGE (live: Instrument Sans, Almarai, Manrope, Montserrat, Nunito, Playfair Display)
+  font_family_primary: "Cairo"          # applied + verified 2026-12-08 styles most text
+  font_family_arabic: "Cairo"           # applied + verified 2026-12-08
+  font_family_ui: "Cairo"               # applied + verified 2026-12-08
+  font_family_alt: "Cairo"              # applied + verified 2026-12-08
+  font_family_display: "Cairo"          # applied + verified 2026-12-08
+  font_google_families: "Cairo"         # applied + verified 2026-12-08 (only Cairo loads)
   font_google_weights: "400;500;600;700"   # from remote
+  animation_style: "blur"                  # from remote 2026-12-08 (key appeared after the theme save)
   # Behaviour and header (from remote 2026-12-08)
   brand_name: ""
   enable_theme_animations: true

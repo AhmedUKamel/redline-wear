@@ -205,3 +205,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   (palette, announcement bar, header links, footer, 49 theme_data keys). Planned changes: Cairo for all theme
   fonts (the Store Settings font had no visible effect), new header logo, Arabic labels. Added
   `scripts/rendered-fonts.sh`. Dashboard apply pending (status `ready`).
+- 2026-12-08: Theme fonts (Cairo everywhere) and header logo applied in the dashboard and verified live
+  (`rendered-fonts.sh`: only Cairo loads). The 31 Arabic theme labels are still pending; `theme.yaml` stays `ready`.
