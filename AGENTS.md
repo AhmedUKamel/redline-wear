@@ -230,3 +230,4 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-08: Category header links re-saved in the dashboard (new slugs, order suits / hoodies / sweatpants, verified
   desktop + mobile; `theme.yaml` `synced`). Thumbnails for `melton-tracksuits` and `melton-hoodies` uploaded and
   verified pixel-identical (`synced`); `melton-sweatpants` thumbnail still pending.
+- 2026-12-08: `melton-sweatpants` thumbnail uploaded and verified pixel-identical. All three categories `synced`.
