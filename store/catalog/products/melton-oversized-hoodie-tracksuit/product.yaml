@@ -1,0 +1,104 @@
+# Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
+_sync: { method: api, route: "/products", remote_id: "", status: draft, last_synced: "" }
+_open: [quantity, sku, cost, remote_urls, size_chart_3xl_pants]
+
+# --- basics ---
+name: "طقم هودي ميلتون أوفر سايز وبنطلون وايد ليج"
+slug: "melton-oversized-hoodie-tracksuit"
+sku: ""
+categories: [melton-tracksuits]
+description_file: description.html
+tags_local_only: [hoodie-set, oversized, wide-leg, winter]
+
+# --- pricing (EGP) ---
+price: 1299
+sale_price: null
+cost: null
+price_pixel: null
+
+# --- media (files in images/, ordered; size charts are shared across products) ---
+thumb: "images/melton-oversized-hoodie-tracksuit-light-grey.webp"
+images:
+  - "images/melton-oversized-hoodie-tracksuit-cafe.webp"
+  - "images/melton-oversized-hoodie-tracksuit-brown.webp"
+  - "images/melton-oversized-hoodie-tracksuit-olive.webp"
+  - "images/melton-oversized-hoodie-tracksuit-black.webp"
+  - "images/melton-oversized-hoodie-tracksuit-petrol.webp"
+  - "../../shared/size-charts/size-chart-oversized-hoodie.webp"
+  - "../../shared/size-charts/size-chart-wide-leg-pants.webp"
+remote_urls: { thumb: "", images: [] }   # filled after dashboard upload, same order as images
+
+# --- stock ---
+quantity: null
+track_stock: false
+disable_orders_for_no_stock: false
+is_quantity_hidden: false
+
+# --- page behaviour ---
+hidden: false
+buy_now_text: ""
+is_header_hidden: false
+is_free_shipping: false
+is_reviews_enabled: true
+show_landing_page: false
+
+# --- urgency / social proof (optional) ---
+fake_visitors_min: null
+fake_visitors_max: null
+fake_timer_hours: null
+phantom_stock: null
+
+# --- variations (hex sampled from the product photos) ---
+variations:
+  - name: "اللون"
+    type: color
+    props:
+      - { name: "رصاصي فاتح", value: "#92918D", image: "images/melton-oversized-hoodie-tracksuit-light-grey.webp" }   # image: local reference only
+      - { name: "كافيه", value: "#BFA493", image: "images/melton-oversized-hoodie-tracksuit-cafe.webp" }   # image: local reference only
+      - { name: "بني", value: "#432E29", image: "images/melton-oversized-hoodie-tracksuit-brown.webp" }   # image: local reference only
+      - { name: "زيتي", value: "#4D4F42", image: "images/melton-oversized-hoodie-tracksuit-olive.webp" }   # image: local reference only
+      - { name: "اسود", value: "#181818", image: "images/melton-oversized-hoodie-tracksuit-black.webp" }   # image: local reference only
+      - { name: "جنزاري", value: "#034879", image: "images/melton-oversized-hoodie-tracksuit-petrol.webp" }   # image: local reference only
+  - name: "المقاس"
+    type: buttons
+    props:
+      - { name: "M", value: "M" }
+      - { name: "L", value: "L" }
+      - { name: "XL", value: "XL" }
+      - { name: "2XL", value: "2XL" }
+      - { name: "3XL", value: "3XL" }
+
+# --- variants: 6 colors x 5 sizes = 30, all 1299 EGP ---
+variants:
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "M" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "L" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "2XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "3XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "كافيه", "المقاس": "M" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "كافيه", "المقاس": "L" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "كافيه", "المقاس": "XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "كافيه", "المقاس": "2XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "كافيه", "المقاس": "3XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "M" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "L" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "2XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "3XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "زيتي", "المقاس": "M" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "زيتي", "المقاس": "L" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "زيتي", "المقاس": "XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "زيتي", "المقاس": "2XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "زيتي", "المقاس": "3XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "M" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "L" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "2XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "3XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "M" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "L" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "2XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "3XL" }, price: 1299, sale_price: null, quantity: null, sku: "" }
+
+pixels: []
