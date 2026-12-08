@@ -231,3 +231,4 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   desktop + mobile; `theme.yaml` `synced`). Thumbnails for `melton-tracksuits` and `melton-hoodies` uploaded and
   verified pixel-identical (`synced`); `melton-sweatpants` thumbnail still pending.
 - 2026-12-08: `melton-sweatpants` thumbnail uploaded and verified pixel-identical. All three categories `synced`.
+- 2026-12-08: Category intro texts (static content) pasted in the dashboard and verified live on all three category pages. Categories `synced`; open point `thumb_real_photo` in each (swap in real photos when products are added).

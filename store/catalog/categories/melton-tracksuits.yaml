@@ -2,7 +2,7 @@
 # 2026-12-08: existing live category (was slug "full-melton-suits", name "سوتس ميلتون كاملة"), renamed and reordered at the user's request.
 # 2026-12-08: name, slug, position, show_in_header synced via API; thumb uploaded in dashboard; all verified live.
 _open: [thumb_real_photo]   # replace the drawn icon thumbnail with a real product photo (600x600) once real products are added
-_sync: { method: api, route: "/categories", remote_id: "58d455cf-2195-40fe-973e-27cc1ddeec02", status: changed, last_synced: "2026-12-08" }
+_sync: { method: api, route: "/categories", remote_id: "58d455cf-2195-40fe-973e-27cc1ddeec02", status: synced, last_synced: "2026-12-08" }
 name: "أطقم ميلتون كاملة"
 slug: "melton-tracksuits"                      # = file name
 parent: ""                    # parent category slug, empty = top level
@@ -11,6 +11,6 @@ thumb_remote_url: "https://files.easy-orders.net/1796765135599074519.png"   # up
 show_in_header: true
 hidden: false
 position: 1                   # display order: 1 suits, 2 hoodies, 3 sweatpants
-static_content_html: |        # dashboard-only (no API field). Generated 2026-12-08 from seo.yaml per_category meta + announcement bar claims.
+static_content_html: |        # dashboard-only (no API field). Generated 2026-12-08 from seo.yaml meta + announcement claims; pasted in dashboard, verified live 2026-12-08.
   <p><strong>أطقم ميلتون كاملة من RED Line</strong>: هودي + سويت بانتس بخامة ميلتون تقيلة ودافية وتقفيل ممتاز.</p>
   <p>اطلب الطقم كامل بسعر أوفر من القطع المنفصلة، مع <strong>شحن مجاني</strong> لكل مصر و<strong>المعاينة قبل الاستلام</strong>.</p>

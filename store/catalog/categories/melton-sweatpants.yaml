@@ -2,7 +2,7 @@
 # 2026-12-08: existing live category (was slug "melton-sweet-pants", name "سويت بانتس ميلتون"), renamed and reordered at the user's request.
 # 2026-12-08: name, slug, position, show_in_header synced via API; thumb uploaded in dashboard; all verified live.
 _open: [thumb_real_photo]   # replace the drawn icon thumbnail with a real product photo (600x600) once real products are added
-_sync: { method: api, route: "/categories", remote_id: "83901987-9172-4fab-9665-c84bfd9c2597", status: changed, last_synced: "2026-12-08" }
+_sync: { method: api, route: "/categories", remote_id: "83901987-9172-4fab-9665-c84bfd9c2597", status: synced, last_synced: "2026-12-08" }
 name: "سويت بانتس ميلتون"
 slug: "melton-sweatpants"                      # = file name
 parent: ""                    # parent category slug, empty = top level
@@ -11,6 +11,6 @@ thumb_remote_url: "https://files.easy-orders.net/1796766664210120377.png"   # up
 show_in_header: true
 hidden: false
 position: 3                   # display order: 1 suits, 2 hoodies, 3 sweatpants
-static_content_html: |        # dashboard-only (no API field). Generated 2026-12-08 from seo.yaml per_category meta + announcement bar claims.
+static_content_html: |        # dashboard-only (no API field). Generated 2026-12-08 from seo.yaml meta + announcement claims; pasted in dashboard, verified live 2026-12-08.
   <p><strong>سويت بانتس ميلتون من RED Line</strong>: مريح بخامة دافية وتقفيل ممتاز، للبيت والخروج.</p>
   <p>مقاسات متعددة وشحن لكل مصر مع <strong>المعاينة قبل الاستلام</strong>. ولو عايز الطلّة كاملة، اطلبه مع الهودي في طقم بسعر أوفر.</p>
