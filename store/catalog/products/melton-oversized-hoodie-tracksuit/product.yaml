@@ -1,6 +1,21 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
 _sync: { method: api, route: "/products", remote_id: "dd8bc03d-7cbb-42d3-a587-345bbf2f6460", status: synced, last_synced: "2026-12-09" }
 # 2026-12-09: created via API (24 variants verified live). Photos uploaded in dashboard 2026-12-09, verified pixel-identical to local.
+_open: [size_guide_text, size_guide_images, fabric]
+_assumptions:   # local_only: what is live now is based on these; confirm or correct, then remove the key from _open
+  size_guide_text: >-
+    description.html has ONE unified table for the set (hoodie width/length + pants waist/length).
+    Weight ranges were taken from the pants chart (M 60-75, L 75-90, XL 90-105, 2XL 105-120 kg);
+    the hoodie chart said M 55-70, L 70-85, XL 85-100, 2XL 100-110 kg. 3XL was dropped because the
+    pants chart had no 3XL row. Needs a confirmed, final size table.
+  size_guide_images: >-
+    The two size chart images (hoodie, wide-leg pants) were NOT attached to the product and were
+    deleted locally; the page uses the text table only. A new image matching the final unified table
+    is still to be made and attached (it can be shared by other products).
+  fabric: >-
+    Description says only "melton" (from the category) plus features visible in the photos (hood,
+    kangaroo pocket, ribbed cuffs/hem, wide-leg pants with side pockets). Composition, weight (GSM),
+    lining (brushed fleece or not) and care instructions are unconfirmed.
 
 # --- basics ---
 name: "طقم هودي ميلتون أوفر سايز وبنطلون وايد ليج"
