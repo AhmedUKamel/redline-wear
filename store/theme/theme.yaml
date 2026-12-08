@@ -1,14 +1,19 @@
 # Theme selection, palette and theme settings (dashboard #/themes and Home Builder -> Theme settings).
-# Dashboard-only.
-_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: draft, last_synced: "" }
-theme: ""      # free: Luxify | Trend | Default | Brutal | Sphinx | Fastly ; paid ($49): Shine | Clear
+# Dashboard-only. Verify after applying: python3 -I scripts/live-settings.py --raw  (themeSettings).
+# Baseline copied from the live store 2026-12-08 ("# from remote"); "# CHANGE" marks a value that differs from live.
+_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: ready, last_synced: "" }
+theme: "sharp"   # from remote 2026-12-08: custom theme (is_custom_theme: true). Built-in options: free Luxify | Trend |
+                 # Default | Brutal | Sphinx | Fastly ; paid ($49) Shine | Clear
+theme_files:     # from remote 2026-12-08: the custom theme's code, served by EasyOrders (not edited here)
+  style: "https://files.easy-orders.net/1796387466713427686style.css"
+  script: "https://files.easy-orders.net/1796387465362524794script.js"
 
-palette:       # hex colors; empty = theme default. Names match EO CSS variables (--hd-bg ...)
-  hd_bg: ""                     # header background
+palette:       # from remote 2026-12-08. hex colors; empty = theme default. Names match EO CSS variables (--hd-bg ...)
+  hd_bg: "#111111"              # header background
   hd_text: ""                   # header text
-  ann_bg: ""                    # announcement bar background
-  ann_text: ""                  # announcement bar text
-  ft_bg: ""                     # footer background
+  ann_bg: "#111111"             # announcement bar background
+  ann_text: "#FFFFFF"           # announcement bar text
+  ft_bg: "#111111"              # footer background
   ft_text: ""                   # footer text
   buy_btn_bg: ""                # buy button background
   buy_btn_text: ""
@@ -27,28 +32,94 @@ palette:       # hex colors; empty = theme default. Names match EO CSS variables
   checkout_form_bg: ""
   checkout_heading_text: ""
 
-announcement_bar:
-  is_use_config: false          # false = use settings/general.yaml top_header_text
-  type: ""                      # simple | slider | marquee
-  text: []                      # one or more lines
+announcement_bar:               # from remote 2026-12-08
+  is_use_config: true           # true = these lines; false = settings/general.yaml top_header_text
+  type: "marquee"               # simple | slider | marquee
+  text:
+    - "🔥 الطلّة كاملة بسعر أوفر! اطلب السوت (هودي + سويت بانتس) واحصل على خصم إضافي + شحن مجاني لباب بيتك 🚚✨"
+    - "✅ المعاينة قبل الاستلام متاحة — اطلب بثقة!"
 
 header:
-  is_use_config: false
-  logo: ""                      # overrides store logo
-  links: []                     # - { type: category, ref: <category-slug> } | { type: page, ref: <page-slug> }
+  is_use_config: true           # from remote 2026-12-08
+  logo: "brand/assets/logo/redline-logo-light.png"   # CHANGE (live: old padded 900x900 logo)
+  logo_remote_url: "https://files.easy-orders.net/1796760506165248157.png"   # already uploaded (Store Settings logo)
+  links:                        # from remote 2026-12-08, in this order
+    - { type: category, ref: full-melton-suits }     # سوتس ميلتون كاملة
+    - { type: category, ref: melton-sweet-pants }    # سويت بانتس ميلتون
+    - { type: category, ref: melton-hoodies }        # هوديز ميلتون
 
 footer:
-  is_use_config: false
+  is_use_config: false          # from remote 2026-12-08: theme default footer
   logo: ""
   categories: []                # category slugs (Shop column)
   pages: []                     # page slugs (Help column)
   social: []                    # - { type: facebook|instagram|twitter|linkedin|tiktok|youtube|snapchat|whatsapp, url: "" }
   payment_img: ""               # payment methods image
 
+# Custom-theme settings ("sharp" theme_data). Labels: CHANGE = Arabic translation of the live English text
+# (live value in the comment). Fonts: Cairo everywhere (user decision 2026-12-08), because the theme ignores the
+# Store Settings font and its main font (Instrument Sans) has no Arabic letters.
+theme_data:
+  # Fonts
+  font_family_primary: "Cairo"          # CHANGE (live: Instrument Sans) styles most text
+  font_family_arabic: "Cairo"           # CHANGE (live: Almarai)
+  font_family_ui: "Cairo"               # CHANGE (live: Manrope)
+  font_family_alt: "Cairo"              # CHANGE (live: Nunito)
+  font_family_display: "Cairo"          # CHANGE (live: Playfair Display)
+  font_google_families: "Cairo"         # CHANGE (live: Instrument Sans, Almarai, Manrope, Montserrat, Nunito, Playfair Display)
+  font_google_weights: "400;500;600;700"   # from remote
+  # Behaviour and header (from remote 2026-12-08)
+  brand_name: ""
+  enable_theme_animations: true
+  show_payment_icons: true
+  header_hero_white_chrome: true
+  header_logo_white_before_scroll: true
+  header_logo_height_desktop: 46
+  header_logo_height_mobile: 40
+  thanks_illustration_url: ""
+  # Header / product cards
+  header_more_menu_label: "المزيد"                       # CHANGE (live: More)
+  sale_badge_label: "وفّر"                               # CHANGE (live: Save)
+  product_card_cta_label: "أضف"                          # CHANGE (live: Add)
+  product_card_cta_label_hover: "أضف إلى السلة"          # CHANGE (live: Add to cart)
+  out_of_stock_card_label: "نفدت الكمية"                 # CHANGE (live: Out of stock)
+  # Home product sections
+  list_products_header_title: "وصل حديثًا"               # CHANGE (live: New Arrivals)
+  list_products_header_subtitle: "الأكثر مبيعًا"         # CHANGE (live: Best seller product)
+  grid_products_header_title: ""                         # from remote
+  grid_products_header_subtitle: ""                      # from remote
+  featured_products_header_subtitle: "تسوّق"             # CHANGE (live: Shop)
+  featured_products_banner_description: "اكتشف منتجات مختارة بعناية لإطلالة أنيقة وراحة كل يوم."   # CHANGE (live: Discover our handpicked products designed for everyday style and comfort.)
+  # Footer
+  footer_quick_links: "تسوّق"                            # CHANGE (live: Shop)
+  footer_customer_support: "روابط مهمة"                  # CHANGE (live: Pages)
+  footer_contact_us: "تواصل معنا"                        # CHANGE (live: Contact us)
+  footer_email_label: "البريد الإلكتروني"                # CHANGE (live: Email)
+  footer_phone_label: "الهاتف"                           # CHANGE (live: Phone)
+  footer_address_label: "العنوان"                        # CHANGE (live: Address)
+  footer_subscribe_emails: "اشترك في نشرتنا البريدية"    # CHANGE (live: Subscribe to Our Newsletter)
+  footer_email_placeholder: "أدخل بريدك الإلكتروني"      # CHANGE (live: Enter your email address)
+  footer_subscribe_newsletter_btn: "اشترك"               # CHANGE (live: Subscribe to Newsletter)
+  footer_powered_by: "مدعوم من"                          # CHANGE (live: Powered By)
+  # Reviews
+  reviews_heading_fallback: "كل التقييمات"               # CHANGE (live: All Reviews)
+  reviews_count_word: "تقييمات"                          # CHANGE (live: reviews)
+  reviews_empty_message: "لا توجد تقييمات بعد."          # CHANGE (live: No reviews yet.)
+  reviews_anonymous_name: "عميل"                         # CHANGE (live: Customer)
+  reviews_load_more_label: "عرض المزيد من التقييمات"     # CHANGE (live: Load more reviews)
+  reviews_read_more_label: "اقرأ المزيد..."              # CHANGE (live: ...Read more)
+  reviews_show_less_label: "عرض أقل"                     # CHANGE (live: Show less)
+  reviews_share_cta_fallback: "شارك تقييمك"              # CHANGE (live: Share your review)
+  reviews_avatar_placeholder: "?"                        # from remote
+  # Thank-you page fallbacks
+  thanks_title_fallback: "شكرًا لك!"                     # CHANGE (live: Thank you!)
+  thanks_subtitle_fallback: "تم تأكيد طلبك"              # CHANGE (live: Your order is confirmed)
+  thanks_confirmation_label: "تأكيد الطلب"               # CHANGE (live: Confirmation)
+  thanks_confirmation_prefix: "تم إرسال تأكيد الطلب إلى"  # CHANGE (live: The order confirmation has been sent to)
+
 typography:                     # not in EO palette; applied only through custom CSS (custom-assets/css)
   heading_font: ""
   body_font: ""
-  arabic_font: "Cairo"          # custom theme "sharp": theme_data.font_family_arabic (live: Almarai).
-                                # Also add Cairo to font_google_families. Applied in the theme section.
+  arabic_font: "Cairo"          # applied through theme_data above (no custom CSS needed)
   base_font_size_px: null
   heading_scale: ""

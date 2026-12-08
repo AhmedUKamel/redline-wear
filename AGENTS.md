@@ -41,6 +41,7 @@ shipping) is done from here.
 - `docs/easyorders-guide.md`: catalog of everything configurable in EasyOrders (dashboard route, sync method, local file).
 - `store/`: the local source of truth for the store's configuration and content (see below).
 - `scripts/live-settings.py`: read-only check of the live Store Settings and theme values (public storefront data, no credentials).
+- `scripts/rendered-fonts.sh`: read-only headless-Chromium check of the fonts the live store actually renders, plus a mobile screenshot.
 
 ## Store configuration (`store/`): local first, then sync
 All store configuration and content is written here first, then moved to EasyOrders. Layout:
@@ -82,6 +83,8 @@ All store configuration and content is written here first, then moved to EasyOrd
      `python3 -I scripts/live-settings.py` and compare every field it exposes with the local file. Fields it
      cannot see (country, time zone, currency code, main website address, custom domain) are marked
      `[not public]` in the file and are confirmed by the user. If a field differs, leave `status: ready` and report it.
+   - **Font or visual changes** are also verified with `scripts/rendered-fonts.sh`: a saved setting is not proof
+     the storefront shows it (the custom theme overrides the Store Settings font).
    - Store Settings, SEO, theme and pages have **no Public API endpoint** (probed 2026-12-08: `/store`, `/settings`,
      `/stores`, `/store-settings`, `/info`, `/me` all return 404). Do not promise an API sync for them.
 8. **Secrets** (payment gateway keys, Conversion API tokens, webhook secrets, staff passwords) never go in `store/`.
@@ -196,3 +199,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   `scripts/live-settings.py` and the dashboard-verify / pull-from-remote rules. Dashboard apply pending (status `ready`).
 - 2026-12-08: Store Settings applied in the dashboard and verified live (font Cairo, new logo and favicon,
   all public fields match). `settings/general.yaml` is `synced`.
+- 2026-12-08: Theme section: recorded the live "sharp" custom theme as baseline in `store/theme/theme.yaml`
+  (palette, announcement bar, header links, footer, 49 theme_data keys). Planned changes: Cairo for all theme
+  fonts (the Store Settings font had no visible effect), new header logo, Arabic labels. Added
+  `scripts/rendered-fonts.sh`. Dashboard apply pending (status `ready`).

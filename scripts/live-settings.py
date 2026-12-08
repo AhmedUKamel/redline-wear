@@ -60,11 +60,10 @@ def main():
         "theme": {
             "theme": app.get("theme"),
             "is_custom_theme": app.get("is_custom_theme"),
-            "font_family_arabic": td.get("font_family_arabic"),
-            "font_google_families": td.get("font_google_families"),
             "palette_set": {k: v for k, v in (theme.get("palette") or {}).items() if v},
             "announcement_bar": cfg.get("announcement_bar"),
             "header_logo": (cfg.get("header") or {}).get("logo"),
+            "theme_data": td,
         },
         "html": {"google_fonts_loaded": sorted(set(fonts))},
         # Not exposed publicly: country, time zone, currency code, main website address,
