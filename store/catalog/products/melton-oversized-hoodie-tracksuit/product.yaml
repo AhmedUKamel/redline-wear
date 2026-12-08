@@ -1,5 +1,6 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "", status: ready, last_synced: "" }
+_sync: { method: api, route: "/products", remote_id: "dd8bc03d-7cbb-42d3-a587-345bbf2f6460", status: ready, last_synced: "" }
+# 2026-12-09: created via API (24 variants verified live). Temporary thumb = melton-tracksuits category image; photos pending dashboard upload.
 _open: [remote_urls]
 
 # --- basics ---
@@ -24,7 +25,8 @@ images:
   - "images/melton-oversized-hoodie-tracksuit-olive.webp"
   - "images/melton-oversized-hoodie-tracksuit-black.webp"
   - "images/melton-oversized-hoodie-tracksuit-petrol.webp"
-remote_urls: { thumb: "", images: [] }   # filled after dashboard upload, same order as images
+remote_urls: { thumb: "https://files.easy-orders.net/1796765135599074519.png",  # TEMPORARY, replace with light-grey photo
+   images: [] }   # filled after dashboard upload, same order as images
 
 # --- stock ---
 quantity: null
