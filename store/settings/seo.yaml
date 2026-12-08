@@ -3,7 +3,8 @@
 # full melton suits, melton sweatpants, melton hoodies) and the live announcement bar (suit offer with free
 # shipping, inspection before delivery). Store language is Arabic (Egyptian), so texts are Arabic with the
 # Latin brand name first. Lengths are counted in characters against brand/media-specs.yaml text_limits.
-_sync: { method: dashboard, route: "#/seo-settings", status: ready, last_synced: "" }
+# 2026-12-08: verified live: <title>, meta description, og:title, og:description, logo and favicon URLs match exactly.
+_sync: { method: dashboard, route: "#/seo-settings", status: synced, last_synced: "2026-12-08" }
 
 main_site_title: "RED Line | هوديز وسويت بانتس وسوتس ميلتون في مصر"   # 48/60 chars
 meta_description: "RED Line: هوديز وسويت بانتس وسوتس ميلتون بخامة تقيلة وتقفيل ممتاز. اطلب السوت الكامل بسعر أوفر وشحن مجاني، والمعاينة قبل الاستلام متاحة في كل مصر."   # 146/160 chars

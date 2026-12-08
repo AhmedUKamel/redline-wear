@@ -215,3 +215,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   only Cairo renders. `theme.yaml` is `synced`.
 - 2026-12-08: Store Info: email and phone applied in the dashboard (user-confirmed; not visible in public
   store data). Address and policies are open points (`_open`); `store-info.yaml` stays `draft`.
+- 2026-12-08: SEO generated (title, meta description, keyword plan, per-category SEO suggestions), applied in the
+  dashboard and verified live (title, description, og tags, logo, favicon match). `seo.yaml` is `synced`.
