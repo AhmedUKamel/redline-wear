@@ -37,6 +37,8 @@ shipping) is done from here.
 - `CLAUDE.md`: pointer to `AGENTS.md` only.
 - `.env`: secrets and IDs (local only, gitignored, chmod 600).
 - `.env.example`: variable names without values.
+- `private/`: the user's personal account notes (logins), gitignored, chmod 700/600. For the user only:
+  agents must not read, print, or use it. Scripts and commands use `.env`.
 - `.gitignore`: keeps `.env` out of git. Local git only, no remote.
 - `docs/easyorders-guide.md`: catalog of everything configurable in EasyOrders (dashboard route, sync method, local file).
 - `store/`: the local source of truth for the store's configuration and content (see below).
