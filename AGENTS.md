@@ -323,3 +323,10 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   Company address left empty (owner decision). `store-info.yaml` `synced`, `_open` empty.
 - 2026-12-10: A8 closed. The EasyOrders demo pages `privacy-policy` and `terms-and-conditions` were deleted in the dashboard (owner
   decision); both now return 410 on both domains. Setting them inactive first was not enough: an inactive page still opens and shows its full text.
+- 2026-12-10: Phase A9: phase A verified end to end (read-only). Custom domain and native URL serve identical settings
+  (197 keys, 0 differences). Local vs live: theme (palette, 50 theme_data keys, announcement, header/footer link order,
+  theme files), Store Settings, SEO, header code and custom CSS (byte-identical) all match. Rendered at 390px and 1440px
+  (home + product page): 3 hero slides with correct images and links, trust bar icons and texts, red buy/cart buttons,
+  only Cairo loads, no payment logos, no «قطن» / «الأكثر مبيعًا» / demo text. Policy pages 200 and demo pages 410 on both
+  domains; http and www redirect 301 to https apex. Still `ready` by design: `checkout-fields.yaml` and
+  `payment-methods.yaml` (confirmed on the B5 test order). Phase A closed; next is phase B.
