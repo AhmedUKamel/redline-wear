@@ -251,3 +251,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   `PATCH /products/:id` with user approval (body = all current fields, variation props and variants with their ids, sizes in order); the
   live order follows the props array order. Variant ids were kept, but the variation prop ids were recreated (variants link by name, so that is harmless). Saving a product in the dashboard rewrites the description
   through its editor and merges the size-table `<thead>` row into one cell (fix pending).
+- 2026-12-09: Product `melton-wide-leg-sweatpants` created via API with user approval (id `e0411abc-2694-4785-af0c-8a1ce5c162ec`,
+  6 colors x 4 sizes = 24 variants at 790 EGP, category melton-sweatpants, temporary thumb = category image). Colour and size order came
+  back as sent. Photo upload pending.
