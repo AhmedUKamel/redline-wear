@@ -293,3 +293,8 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   `store/theme/custom-assets/css/redline-custom.css` (uploaded, loaded from Header Code): 2x2 below 1024px, 1x4 above, side padding.
   Verified live: CSS byte-identical, icons pixel-identical (server re-encodes PNGs), texts exact, 390/820/1440px. The first section
   save stored the theme default accent `#C9A962`; re-saved. `home-builder.yaml` and `custom-assets/assets.yaml` `synced`.
+- 2026-12-10: Phase A3 (WI-01) button colors: buy and add-to-cart buttons `#DC2626` bg/border, `#FFFFFF` text, brand accent
+  `#DC2626`. Verified live (6 palette values, mobile product-page screenshot: red button, quantity box and «إتمام الطلب» readable).
+  `theme.yaml` `synced`. The Store Settings Header Color (`secondary_color`, live `#000000`) is no longer in the dashboard when a
+  custom theme is active, so the planned `#111111` was dropped; local files record `#000000` from remote (no visible effect,
+  the theme `hd_bg` is `#111111`).

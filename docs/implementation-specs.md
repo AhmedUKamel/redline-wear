@@ -91,11 +91,10 @@ Header Color `#000000`.
 | `store/theme/theme.yaml` `palette` | `buy_btn_bg` / `buy_btn_text` / `buy_btn_border` | `#DC2626` / `#FFFFFF` / `#DC2626` |
 | same | `crt_btn_bg` / `crt_btn_text` / `crt_btn_border` | `#DC2626` / `#FFFFFF` / `#DC2626` |
 | `store/brand/brand.yaml` `colors` | `accent` | `#DC2626` |
-| same | `header` | `#111111` (aligns Store Settings Header Color with the theme; no visible change expected) |
-| `store/settings/general.yaml` | header color field | `#111111` |
+| ~~same~~ | ~~`header`~~ | ~~`#111111`~~ dropped 2026-12-10: Store Settings has no Header Color field for custom themes; theme `hd_bg` is already `#111111` |
 
-**Apply:** dashboard `#/home-builder` → Theme settings → palette (6 fields); `#/main-settings` → Header Color.
-**Accept:** `live-settings.py` shows the 6 palette values and `header_color #111111`; product-page screenshot shows
+**Apply:** dashboard `#/home-builder` → Theme settings → palette (6 fields).
+**Accept:** `live-settings.py` shows the 6 palette values; product-page screenshot shows
 red buttons with white text; the quantity box and the «إتمام الطلب» link are still readable.
 
 ### WI-02: Announcement bar (D2, D30)

@@ -3,7 +3,7 @@
 # Fields marked [not public] cannot be read from the storefront; they are verified by the user in the dashboard.
 # 2026-12-08: public fields verified with live-settings.py; logo/favicon pixel-identical to local files;
 # [not public] fields confirmed by the user ("applied").
-_sync: { method: dashboard, route: "#/main-settings", status: synced, last_synced: "2026-12-08" }
+_sync: { method: dashboard, route: "#/main-settings", status: synced, last_synced: "2026-12-10" }
 store_language: "ar"                          # Preferred Store Language: ar | en
 store_name: "RED Line | هوديز وسويت بانتس وسوتس ميلتون في مصر"   # from remote 2026-12-09: same backend field as seo.yaml
                                               # main_site_title (the SEO save overwrites it); keep both equal. Brand name = brand.name.display
@@ -13,7 +13,8 @@ store_link_subdomain: "redline-wear-eg-sihaq" # #/store-link (from remote 2026-1
 top_header_text: ""                           # from remote 2026-12-08: empty; the visible bar comes from the
                                               # custom theme's announcement bar (theme/theme.yaml)
 website_color: "#ffffff"                      # from remote 2026-12-08 (= brand.colors.primary)
-header_color: "#000000"                       # from remote 2026-12-08 (= brand.colors.header)
+header_color: "#000000"                       # from remote 2026-12-10: no longer in the dashboard (hidden for custom
+                                              # themes); header color comes from theme.yaml palette.hd_bg
 store_logo: "brand/assets/logo/redline-logo-light.png"   # = brand.logo.primary
 store_logo_remote_url: "https://files.easy-orders.net/1796760506165248157.png"
 favicon: "brand/assets/favicon/favicon-32.png"           # = brand.favicon.file

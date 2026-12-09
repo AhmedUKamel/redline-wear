@@ -1,7 +1,7 @@
 # Theme selection, palette and theme settings (dashboard #/themes and Home Builder -> Theme settings).
 # Dashboard-only. Verify after applying: python3 -I scripts/live-settings.py --raw  (themeSettings).
 # Baseline copied from the live store 2026-12-08 ("# from remote"); "# CHANGE" marks a value that differs from live.
-_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: synced, last_synced: "2026-12-08" }
+_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: synced, last_synced: "2026-12-10" }
 # 2026-12-08: synced. All 50 theme_data keys, palette, announcement bar, header (logo + links) and footer match the
 # live store; scripts/rendered-fonts.sh shows only Cairo loaded and used.
 theme: "sharp"   # from remote 2026-12-08: custom theme (is_custom_theme: true). Built-in options: free Luxify | Trend |
@@ -17,12 +17,12 @@ palette:       # from remote 2026-12-08. hex colors; empty = theme default. Name
   ann_text: "#FFFFFF"           # announcement bar text
   ft_bg: "#111111"              # footer background
   ft_text: ""                   # footer text
-  buy_btn_bg: ""                # buy button background
-  buy_btn_text: ""
-  buy_btn_border: ""
-  crt_btn_bg: ""                # add-to-cart button background
-  crt_btn_text: ""
-  crt_btn_border: ""
+  buy_btn_bg: "#DC2626"         # WI-01 (D1), synced 2026-12-10: buy button background
+  buy_btn_text: "#FFFFFF"
+  buy_btn_border: "#DC2626"
+  crt_btn_bg: "#DC2626"         # WI-01: add-to-cart button background
+  crt_btn_text: "#FFFFFF"
+  crt_btn_border: "#DC2626"
   product_name_text: ""
   product_price_text: ""
   product_sale_price_text: ""

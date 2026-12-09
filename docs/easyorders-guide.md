@@ -11,7 +11,7 @@ API docs https://public-api-docs.easy-orders.net/ .
 ## 1. Store identity and settings
 | Area | Route | What you can set | Sync | Local file |
 |---|---|---|---|---|
-| Store Settings | `#/main-settings` | Store language, store name, main website address, custom domain, Top Header text (announcement bar), Website Color, Header Color, store logo, favicon (16x16), default shipping price (0 = free), font (default Almarai), currency, country, time zone, two toggles: disable auto-selection of shipping area / variant | Dashboard | `settings/general.yaml`, `brand/brand.yaml` |
+| Store Settings | `#/main-settings` | Store language, store name, main website address, custom domain, Top Header text (announcement bar), Website Color (Primary Color), Header Color (hidden when a custom theme is active; edit the theme palette instead), store logo, favicon (16x16), default shipping price (0 = free), font (default Almarai), currency, country, time zone, two toggles: disable auto-selection of shipping area / variant | Dashboard | `settings/general.yaml`, `brand/brand.yaml` |
 | Store Info | `#/store-info` | Store email, phone, company address, shipping policy, COD policy (toggle, title, content), return policy (title, content) | Dashboard | `settings/store-info.yaml` |
 | SEO | `#/seo-settings` | Main site title, meta description, logo, favicon | Dashboard | `settings/seo.yaml` |
 | Social links | `#/social-links` | Facebook, Instagram, Twitter, LinkedIn, TikTok, YouTube (each with on/off) | Dashboard | `settings/social-links.yaml` |

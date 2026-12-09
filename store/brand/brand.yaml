@@ -13,9 +13,10 @@ voice_notes: ""          # tone of voice for product copy
 
 colors:                  # hex values, e.g. "#C8102E"
   primary: "#ffffff"     # -> "Website Color" (from remote 2026-12-08)
-  header: "#000000"      # -> "Header Color" (from remote 2026-12-08)
+  header: "#000000"      # from remote 2026-12-10. Backend secondary_color; NOT editable: the dashboard hides it for
+                         # custom themes. The visible header is theme.yaml palette.hd_bg (#111111).
   secondary: ""
-  accent: ""
+  accent: "#DC2626"      # WI-01 (D1): brand red, buttons and accents
   text: ""
   background: ""
 
