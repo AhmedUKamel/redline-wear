@@ -312,3 +312,9 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   kept serving the pre-A6 theme values (payment logos visible in the footer, «الأكثر مبيعًا») while the native URL had the new ones
   (Cloudflare `DYNAMIC`, so the cache is on EasyOrders' side, per domain). A Home Builder re-save fixed it: 0 differences between the two URLs,
   no payment logos. After any theme save, compare the custom domain against the native URL, not just one of them.
+- 2026-12-10: Phase A8 (WI-15) policy pages: the EasyOrders demo pages were reused. `shipping-policy` got the approved text, and
+  `refund-policy` was renamed to `exchange-return-policy` (the old URL returns 410) with the approved text. Header off, footer on.
+  The theme footer «روابط مهمة» column now links both pages. Verified on the custom domain and the native URL (page data, footer
+  config, rendered links, 390px screenshots). The editor stores bullets as `<ol data-list="bullet">`, so the theme shows them
+  numbered. Demo pages `privacy-policy` and `terms-and-conditions` are still live (owner decision pending). Store Info policies
+  are not public: `store-info.yaml` waits for user confirmation. WI-16 was already done locally.

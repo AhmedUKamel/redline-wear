@@ -1,7 +1,9 @@
 # Simple page (dashboard #/simple-pages). Dashboard-only. Content in <slug>.html next to this file.
 # WI-15 (D28, D40): text approved 2026-12-09. Replaces the EasyOrders demo page "refund-policy"
 # (id 29cbbc46-f1e7-4e91-b978-5a3777c1c859, created 2026-11-26): same page, new title, slug and content.
-_sync: { method: dashboard, route: "#/simple-pages", status: ready, last_synced: "" }
+_sync: { method: dashboard, route: "#/simple-pages", status: synced, last_synced: "2026-12-10" }
+# 2026-12-10: applied and verified live on both domains (title, slug, content text, header off, footer on, active).
+# The dashboard editor stores the list as <ol><li data-list="bullet">, which the sharp theme renders numbered (1. 2. ...).
 title: "سياسة الاستبدال والاسترجاع"
 slug: "exchange-return-policy"   # live before A8: refund-policy
 content_file: "exchange-return-policy.html"
