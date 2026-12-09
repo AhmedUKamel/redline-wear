@@ -123,6 +123,8 @@ links:
 **Apply:** Home Builder → Theme settings → Header → add link.
 **Fallback** if the header accepts only categories/pages: report it to the owner and leave 3 links (the logo already links home).
 **Accept:** 4 links in the desktop nav and the mobile menu, in this order; «الرئيسية» opens `/`.
+**Result (2026-12-10): fallback applied.** The header link picker offers only Category and Page (no custom URL), so
+«الرئيسية» cannot be added. The header keeps the 3 category links; the logo links home. Owner to be told in the next progress report.
 
 ### WI-04: Footer payment icons (D8)
 **Target:** `theme.yaml theme_data.show_payment_icons: false`; `footer.payment_img: ""`.

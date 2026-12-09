@@ -301,3 +301,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-10: Phase A4 (WI-02) announcement bar: the line promising an extra discount + free shipping removed; now 3 marquee
   lines (inspection before payment, cash on delivery, free exchange within 14 days). Verified live: `themeSettings` lines match
   `theme.yaml` exactly, rendered on mobile, and the bar switches to `position: fixed` on scroll so it stays visible. `theme.yaml` `synced`.
+- 2026-12-10: Phase A5 (WI-03) header «الرئيسية» link: the theme header accepts only category/page links (no custom URL), so the
+  spec fallback applies: header keeps the 3 category links, the logo links home. Nothing changed live; `theme.yaml` stays `synced`.

@@ -48,6 +48,7 @@ header:
   logo: "brand/assets/logo/redline-logo-light.png"   # applied + verified 2026-12-08 (pixel-identical)
   logo_remote_url: "https://files.easy-orders.net/1796761462128724255.png"   # header copy uploaded 2026-12-08
   links:                        # 2026-12-08: reordered suits -> hoodies -> sweatpants, new slugs; re-saved in dashboard, verified live (desktop + mobile)
+                                # WI-03 (2026-12-10): no «الرئيسية» link; the sharp header accepts only category/page links (no custom URL). Logo links home.
     - { type: category, ref: melton-tracksuits }     # أطقم ميلتون كاملة
     - { type: category, ref: melton-hoodies }        # هوديز ميلتون
     - { type: category, ref: melton-sweatpants }     # سويت بانتس ميلتون
