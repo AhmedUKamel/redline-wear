@@ -286,3 +286,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   420px) and 9:14 at <=768px with `object-fit: cover`, and the header overlays the top: the first upload (1920x700 / 800x1000)
   was cropped, so slides were re-exported at 1920x840 / 900x1400 (`media-specs.yaml` updated) and re-uploaded. Verified
   byte-identical, links correct, screenshots at 390/820/1440px. Live alt text is empty. Slider `synced`.
+- 2026-12-09: Hero slider split into one slide per category (owner request): suits / hoodies (new images) / sweatpants (new
+  slide), links to the 3 category pages. All 6 images verified byte-identical live; slider `synced`.

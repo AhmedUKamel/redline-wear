@@ -9,7 +9,8 @@
 #   The transparent header + announcement bar (~92px) sit over the top of the slide, so the top
 #   band is plain charcoal (white logo stays readable). Text keeps a side margin for the
 #   min-height crop between 769-960px.
-# Usage: scripts/hero-slides.sh            (slide-2 subline: pre-3XL text)
+# Slides: suits, hoodies, sweatpants (one per category).
+# Usage: scripts/hero-slides.sh            (slides 2-3 sublines: pre-3XL text)
 #        SIZES_3XL=1 scripts/hero-slides.sh (after WI-11 is live)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -22,8 +23,12 @@ CT=$P/melton-crewneck-sweatshirt-tracksuit/images/melton-crewneck-sweatshirt-tra
 HO=$P/melton-oversized-hoodie/images/melton-oversized-hoodie
 SP=$P/melton-wide-leg-sweatpants/images/melton-wide-leg-sweatpants
 
-SUB2="ألوان كتير تناسب كل ذوق"
-[ "${SIZES_3XL:-0}" = 1 ] && SUB2="ألوان كتير ومقاسات لحد 3XL"
+SUB2="هودي وسويت شيرت أوفر سايز بألوان كتير تناسب كل ذوق"
+SUB3="قَصّة واسعة مريحة، وخامة ميلتون مبطنة ضد الوبر"
+if [ "${SIZES_3XL:-0}" = 1 ]; then
+  SUB2="هودي وسويت شيرت أوفر سايز، ألوان كتير ومقاسات لحد 3XL"
+  SUB3="قَصّة واسعة مريحة، ألوان كتير ومقاسات لحد 3XL"
+fi
 
 # render NAME W H MODE(desktop|mobile) KICKER HEADLINE SUB BTN_TEXT BTN_BG BTN_BORDER PHOTO1 POS1 PHOTO2 POS2 PHOTO3 POS3
 render() {
@@ -82,12 +87,15 @@ EOF
 K1="Redline Winter Drop"; H1="خامة ميلتون تقيلة تعيش معاك"
 S1="قَصّة مظبوطة، خامة ميلتون مبطنة ضد الوبر، وتقفيل يليق بيك"
 B1="تسوّق الأطقم الكاملة"
-H2="هوديز وسويت بانتس ميلتون"; B2="تصفّح الهوديز والسويت بانتس"
+H2="هوديز ميلتون"; B2="تسوّق الهوديز"
+H3="سويت بانتس ميلتون"; B3="تسوّق السويت بانتس"
 
 for m in desktop mobile; do
   if [ $m = desktop ]; then W=1920 H=840; else W=900 H=1400; fi
   render hero-suits-$m $W $H $m "$K1" "$H1" "$S1" "$B1" "#DC2626" "#DC2626" \
     "$HT-brown-master.jpeg" "50% 0%" "$CT-black-master.jpeg" "50% 0%" "$HT-petrol-master.jpeg" "55% 0%"
-  render hero-separates-$m $W $H $m "" "$H2" "$SUB2" "$B2" "#111111" "#FFFFFF" \
-    "$HO-burgundy-master.jpeg" "50% 0%" "$SP-cafe-master.jpeg" "50% 60%" "$HO-petrol-master.jpeg" "50% 0%"
+  render hero-hoodies-$m $W $H $m "" "$H2" "$SUB2" "$B2" "#111111" "#FFFFFF" \
+    "$HO-burgundy-master.jpeg" "50% 0%" "$HO-black-master.jpeg" "50% 0%" "$HO-petrol-master.jpeg" "50% 0%"
+  render hero-sweatpants-$m $W $H $m "" "$H3" "$SUB3" "$B3" "#111111" "#FFFFFF" \
+    "$SP-black-master.jpeg" "30% 50%" "$SP-cafe-master.jpeg" "50% 60%" "$SP-olive-master.jpeg" "50% 50%"
 done
