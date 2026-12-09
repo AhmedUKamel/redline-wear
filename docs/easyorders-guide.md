@@ -108,4 +108,4 @@ the storefront JS bundle, the theme docs (`developers-docs.easyorders.ai/themes/
   Tested on `melton-oversized-hoodie`: under `sharp`, the form renders right after the size buttons on both domains at 390 px,
   with the 4 required and 3 optional checkout fields, «شحن مجاني», and only Cairo loading.
 - Known styling gaps (fixed by CSS in WI-10): the button above the form has no background, the form button text is black
-  instead of white, and the quantity counter appears twice (once outside the form, once inside as «عدد القطع»).
+  instead of white, and the quantity counter appears twice (once outside the form, once inside as «عدد القطع»). Fixed 2026-12-10 in `redline-custom.css` (WI-10); the theme's own `!important` rules need `!important` + longer selectors to beat.

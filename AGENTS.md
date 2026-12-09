@@ -339,3 +339,11 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-10: WI-09 rolled out: the owner applied the same 4 Advanced Settings to the other 4 products. Verified at 390 px on both
   domains for all 5 products: the form follows the sizes, the fields and prices are correct, «أضف للسلة» is gone, and only Cairo
   loads. The end-to-end order check waits for the B5 test order. Next is B2 (WI-10 CSS/JS, including the 3 form styling gaps).
+- 2026-12-10: Phase B2 (WI-10) product-page script and styles: new `custom-assets/js/redline-custom.js` (F1 mobile sticky order bar,
+  F2 size-chart popup copied from the description table, F3 stock badge) and product-page rules in `redline-custom.css` (the 3 WI-09
+  form gaps: red/white buy and form buttons, single quantity counter). Both re-uploaded (new URLs) and loaded from Header Code. The theme
+  has its own `!important` button/flex rules, so overrides need `!important` and longer selectors. The bar hides while the form is
+  on screen, while a field has focus, and whenever it would cover the buy button (so on a 390x844 screen it appears only after
+  scrolling past the form). Verified on both domains: files byte-identical, all 5 products at 390 px (bar, popup closes 3 ways,
+  badge, button colours, one counter), desktop (no bar, popup 560 px, badge), homepage untouched (trust bar 2/4 columns), only Cairo,
+  no console errors. Phone-number validation is left for the B5 test order. `assets.yaml` `synced`.
