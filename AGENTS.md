@@ -306,3 +306,9 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-10: Phase A6: footer payment logos hidden (WI-04, `show_payment_icons: false`; `payment_img` was already empty) and the
   list-products subtitle changed from «الأكثر مبيعًا» to «تشكيلة الشتاء» (WI-08 label fix). Verified live: all 50 theme_data keys
   match, palette/announcement/footer unchanged, no payment icons rendered on home or product page. `theme.yaml` `synced`.
+- 2026-12-10: Phase A7 filled locally: checkout fields (WI-12, 4 built-in + 3 optional, email off), COD only (WI-13), shipping recorded
+  free for all governorates (WI-14, matches live `shipping_cost` 0, `synced`, no API call). Checkout fields and payment methods are not in
+  public store data: they stay `ready` until the user confirms them, and are checked on the B5 test order. Found during the check: `redline-wear.com`
+  kept serving the pre-A6 theme values (payment logos visible in the footer, «الأكثر مبيعًا») while the native URL had the new ones
+  (Cloudflare `DYNAMIC`, so the cache is on EasyOrders' side, per domain). A Home Builder re-save fixed it: 0 differences between the two URLs,
+  no payment logos. After any theme save, compare the custom domain against the native URL, not just one of them.
