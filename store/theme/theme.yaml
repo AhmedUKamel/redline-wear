@@ -34,12 +34,14 @@ palette:       # from remote 2026-12-08. hex colors; empty = theme default. Name
   checkout_form_bg: ""
   checkout_heading_text: ""
 
-announcement_bar:               # from remote 2026-12-08
+announcement_bar:               # WI-02 (D2/D30), synced 2026-12-10: 3 lines, no discount or free-shipping wording.
+                                # Mobile: the bar turns position:fixed on scroll and stays visible (checked 2026-12-10).
   is_use_config: true           # true = these lines; false = settings/general.yaml top_header_text
   type: "marquee"               # simple | slider | marquee
-  text:
-    - "🔥 الطلّة كاملة بسعر أوفر! اطلب السوت (هودي + سويت بانتس) واحصل على خصم إضافي + شحن مجاني لباب بيتك 🚚✨"
-    - "✅ المعاينة قبل الاستلام متاحة — اطلب بثقة!"
+  text:                         # live before 2026-12-10: "🔥 الطلّة كاملة بسعر أوفر! ... خصم إضافي + شحن مجاني ..." + "✅ المعاينة قبل الاستلام متاحة — اطلب بثقة!"
+    - "✅ المعاينة قبل الاستلام متاحة — اطلب بثقة"
+    - "💵 الدفع عند الاستلام"
+    - "🔄 استبدال مجاني خلال 14 يوم"
 
 header:
   is_use_config: true           # from remote 2026-12-08

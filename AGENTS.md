@@ -298,3 +298,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   `theme.yaml` `synced`. The Store Settings Header Color (`secondary_color`, live `#000000`) is no longer in the dashboard when a
   custom theme is active, so the planned `#111111` was dropped; local files record `#000000` from remote (no visible effect,
   the theme `hd_bg` is `#111111`).
+- 2026-12-10: Phase A4 (WI-02) announcement bar: the line promising an extra discount + free shipping removed; now 3 marquee
+  lines (inspection before payment, cash on delivery, free exchange within 14 days). Verified live: `themeSettings` lines match
+  `theme.yaml` exactly, rendered on mobile, and the bar switches to `position: fixed` on scroll so it stays visible. `theme.yaml` `synced`.
