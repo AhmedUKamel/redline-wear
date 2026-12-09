@@ -4,4 +4,5 @@ webhooks: []                  # - { url: "", events: [order_created, order_statu
 google_sheets: { enabled: false, sheet: "" }
 google_merchant: { enabled: false }
 whatsapp_marketing: { enabled: false }
+whatsapp_confirmation: { mode: manual, templates: operations/whatsapp-templates.md }   # D31, automate later
 affiliate_networks: []        # per product, see product.yaml if used (Taager etc.)

@@ -1,6 +1,8 @@
 # Store-wide tracking (Pixel Settings, Conversion API, Google Tag Manager apps). Dashboard-only.
 # Store IDs only. Conversion API access tokens are secrets: keep them in .env, never here.
 _sync: { method: dashboard, route: "#/plugins", status: draft, last_synced: "" }
+# Open points: fields the user deferred. Remove an entry once its value is provided.
+_open: [facebook_pixel_ids, meta_conversion_api, tiktok_pixel_ids]  # WI-18, I-4; CAPI token goes in .env as META_CAPI_TOKEN
 facebook_pixel_ids: []
 tiktok_pixel_ids: []
 snapchat_pixel_ids: []

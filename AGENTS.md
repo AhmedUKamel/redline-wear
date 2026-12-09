@@ -41,6 +41,9 @@ shipping) is done from here.
   agents must not read, print, or use it. Scripts and commands use `.env`.
 - `.gitignore`: keeps `.env` out of git. Local git only, no remote.
 - `docs/easyorders-guide.md`: catalog of everything configurable in EasyOrders (dashboard route, sync method, local file).
+- `docs/reference/`: source documents from the team, read-only (e.g. `2026-11-30_store-blueprint-developer-checklist.pdf`, the CRO blueprint).
+- `docs/blueprint-plan.md`, `docs/spec-decisions.md`, `docs/implementation-specs.md`: blueprint vs. store differences, the owner's
+  decisions (D1-D40), and the phased implementation spec (phases A/B/C, work items WI-01..WI-19). Work from the spec.
 - `store/`: the local source of truth for the store's configuration and content (see below).
 - `scripts/live-settings.py`: read-only check of the live Store Settings and theme values (public storefront data, no credentials).
 - `reports/`: Arabic PDF reports for the team (`<YYYY-MM-DD_HHMM>_progress-report.pdf`, `<YYYY-MM-DD_HHMM>_open-points.pdf`), rendered from HTML with headless Chromium.
@@ -273,3 +276,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   (live XL, M, L, 2XL -> M, L, XL, 2XL); variant ids, prices and photos unchanged, verified via API and live. Local updated from remote:
   theme footer is enabled with the 3 category links; `general.yaml` `store_name` = SEO title (same backend field `title`, the SEO save
   overwrites it). The http redirect is 301, not 308. Re-audit: everything matches.
+- 2026-12-09: Blueprint PDF analysed (moved to `docs/reference/`). Differences, 40 owner decisions and the phased implementation
+  spec written under `docs/`. Approved policy texts filled in `settings/store-info.yaml` (only `company_address` open), WhatsApp
+  templates added (`operations/whatsapp-templates.md`, manual mode). New open points: fabric banner photo (`home/home-builder.yaml`),
+  Meta/TikTok pixels and CAPI (`marketing/pixels/pixels.yaml`). Nothing applied to the live store.

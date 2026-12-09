@@ -1,15 +1,24 @@
 # Store Info (dashboard #/store-info). Dashboard-only. Long texts may go in pages/ instead.
 _sync: { method: dashboard, route: "#/store-info", status: draft, last_synced: "" }
 # Open points: fields the user deferred. Remove an entry once its value is provided.
-_open: [company_address, shipping_policy, cod_policy, return_policy]
+_open: [company_address]
 email: "redline.wear.eg@gmail.com"   # shown on invoices and notifications. [not public] applied, user-confirmed 2026-12-08
 phone: "+201021593552"        # given as +20 10 21593552. [not public] applied, user-confirmed 2026-12-08
 company_address: ""
-shipping_policy: ""
-cod_policy:
-  enabled: null
-  title: ""
-  content: ""
-return_policy:
-  title: ""
-  content: ""
+shipping_policy: |   # approved 2026-12-09 (implementation-specs WI-15). Does not say "free" on purpose (D30).
+  - بنشحن لكل محافظات مصر.
+  - مدة التوصيل: من 2 إلى 4 أيام عمل للقاهرة والجيزة، ومن 5 إلى 7 أيام عمل لباقي المحافظات.
+  - مصاريف الشحن بتظهر في صفحة الطلب قبل التأكيد.
+  - فريقنا بيتواصل معاك على واتساب أو تليفون لتأكيد الأوردر قبل الشحن.
+cod_policy:              # approved 2026-12-09
+  enabled: true
+  title: "الدفع عند الاستلام"
+  content: "ادفع كاش للمندوب لما الأوردر يوصلك، بعد ما تعاينه."
+return_policy:           # approved 2026-12-09 (D28)
+  title: "سياسة الاستبدال والاسترجاع"
+  content: |
+    - تقدر تعاين الأوردر قبل ما تدفع. لو مش عاجبك، ترفضه مع المندوب وتدفع مصاريف الشحن بس.
+    - الاستبدال مجاني خلال 14 يوم من الاستلام (تغيير مقاس أو لون)، بشرط إن القطعة تكون بحالتها الأصلية: مش ملبوسة، مش مغسولة، وبالتيكت.
+    - الاسترجاع متاح خلال 14 يوم من الاستلام بنفس الشروط، ومصاريف الشحن على العميل. بنرجّع المبلغ خلال 7 أيام عمل من وصول القطعة لينا.
+    - لو وصلك منتج فيه عيب صناعة أو غلط في الأوردر، الاستبدال أو الاسترجاع على حسابنا بالكامل.
+    - للاستبدال أو الاسترجاع: كلمنا على واتساب +20 10 21593552.

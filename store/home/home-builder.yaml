@@ -1,5 +1,7 @@
 # Homepage (dashboard #/home-builder). Dashboard-only. Order of `sections` = order on the page.
 _sync: { method: dashboard, route: "#/home-builder", status: draft, last_synced: "" }
+# Open points: fields the user deferred. Remove an entry once its value is provided.
+_open: [fabric_banner_image]  # inside-fabric close-up for the fabric section (docs/implementation-specs.md WI-08, I-3)
 sections: []
 # Section types (copy and fill):
 # - type: slider
