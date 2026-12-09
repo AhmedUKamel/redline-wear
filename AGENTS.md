@@ -43,6 +43,7 @@ shipping) is done from here.
 - `docs/easyorders-guide.md`: catalog of everything configurable in EasyOrders (dashboard route, sync method, local file).
 - `store/`: the local source of truth for the store's configuration and content (see below).
 - `scripts/live-settings.py`: read-only check of the live Store Settings and theme values (public storefront data, no credentials).
+- `reports/`: Arabic PDF reports for the team (`<YYYY-MM-DD_HHMM>_progress-report.pdf`, `<YYYY-MM-DD_HHMM>_open-points.pdf`), rendered from HTML with headless Chromium.
 - `scripts/rendered-fonts.sh`: read-only headless-Chromium check of the fonts the live store actually renders, plus a mobile screenshot.
 
 ## Store configuration (`store/`): local first, then sync
