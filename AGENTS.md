@@ -247,3 +247,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-09: Product `melton-crewneck-sweatshirt` (sweatshirt only) created via API with user approval (id `41d2cdd0-d763-4b4b-a323-e3a63fec2202`,
   5 colors x 4 sizes = 20 variants at 790 EGP, category melton-hoodies, temporary thumb = category image). The size buttons came back
   in the order L, XL, M, 2XL (API `position` is null); order fix and photo upload pending.
+- 2026-12-09: `melton-crewneck-sweatshirt` photos uploaded in the dashboard and verified byte-identical. Size order fixed via a full-object
+  `PATCH /products/:id` with user approval (body = all current fields, variation props and variants with their ids, sizes in order); the
+  live order now follows the props array order, all 20 variants and ids kept. Saving a product in the dashboard rewrites the description
+  through its editor and merges the size-table `<thead>` row into one cell (fix pending).
