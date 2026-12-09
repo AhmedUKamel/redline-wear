@@ -5,7 +5,8 @@
 # [not public] fields confirmed by the user ("applied").
 _sync: { method: dashboard, route: "#/main-settings", status: synced, last_synced: "2026-12-08" }
 store_language: "ar"                          # Preferred Store Language: ar | en
-store_name: "RED Line"                        # = brand.name.display
+store_name: "RED Line | هوديز وسويت بانتس وسوتس ميلتون في مصر"   # from remote 2026-12-09: same backend field as seo.yaml
+                                              # main_site_title (the SEO save overwrites it); keep both equal. Brand name = brand.name.display
 main_website_address: "https://redline-wear.com"   # [not public]
 custom_domain: "redline-wear.com"             # [not public] live via Cloudflare CNAME (health check in AGENTS.md)
 store_link_subdomain: "redline-wear-eg-sihaq" # #/store-link (from remote 2026-12-08)

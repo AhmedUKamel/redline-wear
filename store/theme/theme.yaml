@@ -51,9 +51,9 @@ header:
     - { type: category, ref: melton-sweatpants }     # سويت بانتس ميلتون
 
 footer:
-  is_use_config: false          # from remote 2026-12-08: theme default footer
+  is_use_config: true           # from remote 2026-12-09: enabled in the dashboard after the 2026-12-08 sync (audit)
   logo: ""
-  categories: []                # category slugs (Shop column)
+  categories: [melton-tracksuits, melton-hoodies, melton-sweatpants]   # from remote 2026-12-09 (Shop column)
   pages: []                     # page slugs (Help column)
   social: []                    # - { type: facebook|instagram|twitter|linkedin|tiktok|youtube|snapchat|whatsapp, url: "" }
   payment_img: ""               # payment methods image

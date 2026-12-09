@@ -1,5 +1,6 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
 _sync: { method: api, route: "/products", remote_id: "dd8bc03d-7cbb-42d3-a587-345bbf2f6460", status: synced, last_synced: "2026-12-09" }
+# 2026-12-09: audit found the dashboard photo save had merged the size-table <thead> row into one cell. Fixed: header is now a bold first <td> row; sent via full-object PATCH, verified via API and live (variant ids, prices, photos unchanged).
 # 2026-12-09: created via API (24 variants verified live). Photos uploaded in dashboard 2026-12-09, verified pixel-identical to local.
 _open: [size_guide_text, size_guide_images, fabric]
 _assumptions:   # local_only: what is live now is based on these; confirm or correct, then remove the key from _open

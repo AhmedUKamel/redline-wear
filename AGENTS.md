@@ -188,7 +188,7 @@ curl -s "$EO/orders/short/46" -H "$K" | jq .
 Health check:
 ```bash
 curl -sL -o /dev/null -w '%{http_code}\n' https://redline-wear.com/        # expect 200
-curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.com/   # expect 308 to https
+curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.com/   # expect 301 to https
 ```
 
 `dig` is not installed. Use DNS over HTTPS instead:
@@ -267,3 +267,9 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   Old drawn-icon PNGs removed. Uploaded in the dashboard and verified byte-identical on the live category pages and
   `GET /categories/:id`; all three `synced`. Note: the list endpoint `GET /categories` kept returning the old thumbs
   (cached), so verify a single category by id or on its storefront page.
+- 2026-12-09: Full local-vs-remote audit (Cloudflare, categories, products, 35 images, settings, SEO, theme). Fixed with user approval:
+  size-table header merged into one cell on `melton-oversized-hoodie`, `melton-oversized-hoodie-tracksuit` and
+  `melton-crewneck-sweatshirt-tracksuit` (bold first-row format, full-object `PATCH`), and the sweatshirt tracksuit size buttons
+  (live XL, M, L, 2XL -> M, L, XL, 2XL); variant ids, prices and photos unchanged, verified via API and live. Local updated from remote:
+  theme footer is enabled with the 3 category links; `general.yaml` `store_name` = SEO title (same backend field `title`, the SEO save
+  overwrites it). The http redirect is 301, not 308. Re-audit: everything matches.
