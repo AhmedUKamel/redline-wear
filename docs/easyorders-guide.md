@@ -80,3 +80,26 @@ typography need custom CSS (upload via `#/upload-assets`, link from header code)
 ## 7. Order statuses (API values)
 `pending`, `confirmed`, `pending_payment`, `paid`, `paid_failed`, `processing`, `waiting_for_pickup`, `in_delivery`,
 `delivered`, `canceled`, `returning_from_delivery`, `request_refund`, `refund_in_progress`, `refunded`.
+
+## 8. Order form on the product page (WI-09 step 1 finding, 2026-12-10)
+**Answer: yes, but it is a platform setting per product, not a `sharp` theme setting.**
+
+Checked (read-only): all live `theme_data` keys (50) and `appSettings`, the `sharp` theme script, the theme's product
+templates (`gallery`, `details`, `description`, `breadcrumbs`), the rendered product page at 390 px (headless Chromium),
+the storefront JS bundle, the theme docs (`developers-docs.easyorders.ai/themes/`) and the public API docs.
+
+- The `sharp` theme has **no** inline-checkout option. Its templates only draw the name, price, gallery and description.
+  The variant pickers, buy/cart buttons and any order form are rendered by the EasyOrders platform around them.
+- Today the product page has one form (variants + «إتمام الطلب» + «أضف للسلة») and **no** name/phone/address fields.
+- The platform product page reads these per-product flags (storefront bundle):
+  - `is_one_page_checkout`: renders the checkout form (slots `above_checkout` / `below_checkout`) inside
+    the product page; «إتمام الطلب» then scrolls to the form, and «أضف للسلة» is hidden. The code path is shared with
+    custom themes (`is_custom_theme` only changes button layout), so it should render under `sharp`.
+  - `is_skip_cart`: hides «أضف للسلة».
+  - `is_fixed_bottom_buy`: platform fixed bottom buy bar (overlaps WI-10 F1; the theme has a `fixed-buy-button` section).
+  - `is_checkout_before_description`, `show_landing_in_same_page` (+ `features` sections, incl. type
+    `product_details_and_checkout_form`): the landing-page route (step 2b).
+- `GET /products/:id` returns only `show_landing_in_same_page` and `is_checkout_before_description` (both `false`);
+  `is_one_page_checkout` is neither returned nor documented, so it is set in the dashboard (product edit), not by API.
+- Not yet proven: the exact dashboard toggle name, and that the form renders correctly under `sharp`. That needs one
+  approved toggle on one product, checked at 390 px.
