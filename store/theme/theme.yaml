@@ -1,7 +1,7 @@
 # Theme selection, palette and theme settings (dashboard #/themes and Home Builder -> Theme settings).
 # Dashboard-only. Verify after applying: python3 -I scripts/live-settings.py --raw  (themeSettings).
 # Baseline copied from the live store 2026-12-08 ("# from remote"); "# CHANGE" marks a value that differs from live.
-_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: synced, last_synced: "2026-12-10" }
+_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: changed, last_synced: "2026-12-10" }
 # 2026-12-08: synced. All 50 theme_data keys, palette, announcement bar, header (logo + links) and footer match the
 # live store; scripts/rendered-fonts.sh shows only Cairo loaded and used.
 theme: "sharp"   # from remote 2026-12-08: custom theme (is_custom_theme: true). Built-in options: free Luxify | Trend |
@@ -57,7 +57,7 @@ footer:
   is_use_config: true           # from remote 2026-12-09: enabled in the dashboard after the 2026-12-08 sync (audit)
   logo: ""
   categories: [melton-tracksuits, melton-hoodies, melton-sweatpants]   # from remote 2026-12-09 (Shop column)
-  pages: []                     # page slugs (Help column)
+  pages: [exchange-return-policy, shipping-policy]   # WI-15 (A8): «روابط مهمة» column, in this order
   social: []                    # - { type: facebook|instagram|twitter|linkedin|tiktok|youtube|snapchat|whatsapp, url: "" }
   payment_img: ""               # payment methods image
 

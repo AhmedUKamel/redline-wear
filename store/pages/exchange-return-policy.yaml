@@ -1,0 +1,10 @@
+# Simple page (dashboard #/simple-pages). Dashboard-only. Content in <slug>.html next to this file.
+# WI-15 (D28, D40): text approved 2026-12-09. Replaces the EasyOrders demo page "refund-policy"
+# (id 29cbbc46-f1e7-4e91-b978-5a3777c1c859, created 2026-11-26): same page, new title, slug and content.
+_sync: { method: dashboard, route: "#/simple-pages", status: ready, last_synced: "" }
+title: "سياسة الاستبدال والاسترجاع"
+slug: "exchange-return-policy"   # live before A8: refund-policy
+content_file: "exchange-return-policy.html"
+is_active: true
+show_in_header: false            # live before A8: true (no effect: the sharp header uses its own link list)
+show_in_footer: true             # linked from the theme footer «روابط مهمة» column (theme.yaml footer.pages)
