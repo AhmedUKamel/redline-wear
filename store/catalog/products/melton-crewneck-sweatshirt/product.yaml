@@ -1,5 +1,7 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "", status: ready, last_synced: "" }
+_sync: { method: api, route: "/products", remote_id: "41d2cdd0-d763-4b4b-a323-e3a63fec2202", status: ready, last_synced: "" }
+# 2026-12-09: created via API (20 variants verified live). Temporary thumb = melton-hoodies category image; photos pending (dashboard upload).
+# 2026-12-09: live size buttons came back in the order L, XL, M, 2XL (local order M, L, XL, 2XL); fix pending.
 # 2026-12-09: sweatshirt only (no pants), category melton-hoodies. 5 photos from the user (900x1200), exported 1200x1200 WebP.
 _open: [size_guide_text, fabric]
 _assumptions:   # local_only: generated values; confirm or correct, then remove the key from _open

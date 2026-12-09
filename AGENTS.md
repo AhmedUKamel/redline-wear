@@ -244,3 +244,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-09: Product `melton-oversized-hoodie` (hoodie only) created via API with user approval (id `4fd08846-5652-4af5-83a8-37fe08edb587`,
   8 colors x 4 sizes = 32 variants at 849 EGP, category melton-hoodies, new colours برجاندي and اوف وايت, temporary thumb =
   category image). Photos uploaded in the dashboard and verified byte-identical; product `synced`.
+- 2026-12-09: Product `melton-crewneck-sweatshirt` (sweatshirt only) created via API with user approval (id `41d2cdd0-d763-4b4b-a323-e3a63fec2202`,
+  5 colors x 4 sizes = 20 variants at 790 EGP, category melton-hoodies, temporary thumb = category image). The size buttons came back
+  in the order L, XL, M, 2XL (API `position` is null); order fix and photo upload pending.
