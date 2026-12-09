@@ -254,3 +254,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-09: Product `melton-wide-leg-sweatpants` created via API with user approval (id `e0411abc-2694-4785-af0c-8a1ce5c162ec`,
   6 colors x 4 sizes = 24 variants at 790 EGP, category melton-sweatpants, temporary thumb = category image). Colour and size order came
   back as sent. Photo upload pending.
+- 2026-12-09: `melton-wide-leg-sweatpants` photos uploaded in the dashboard and verified byte-identical. The dashboard save merged the
+  size-table header row into one cell again (same as the sweatshirt; fix pending).
