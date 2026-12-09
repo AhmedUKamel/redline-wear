@@ -249,5 +249,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   in the order L, XL, M, 2XL (API `position` is null); order fix and photo upload pending.
 - 2026-12-09: `melton-crewneck-sweatshirt` photos uploaded in the dashboard and verified byte-identical. Size order fixed via a full-object
   `PATCH /products/:id` with user approval (body = all current fields, variation props and variants with their ids, sizes in order); the
-  live order now follows the props array order, all 20 variants and ids kept. Saving a product in the dashboard rewrites the description
+  live order follows the props array order. Variant ids were kept, but the variation prop ids were recreated (variants link by name, so that is harmless). Saving a product in the dashboard rewrites the description
   through its editor and merges the size-table `<thead>` row into one cell (fix pending).
