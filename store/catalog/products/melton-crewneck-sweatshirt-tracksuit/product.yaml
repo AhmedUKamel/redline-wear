@@ -1,5 +1,5 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "b6e181e0-36ab-40cf-be6e-69ff2d936197", status: synced, last_synced: "2026-12-09" }
+_sync: { method: api, route: "/products", remote_id: "b6e181e0-36ab-40cf-be6e-69ff2d936197", status: synced, last_synced: "2026-12-10" }
 # 2026-12-09: audit found the dashboard photo save had merged the size-table <thead> row into one cell. Fixed: header is now a bold first <td> row; sent via full-object PATCH and size buttons reordered (live was XL, M, L, 2XL), verified via API and live (variant ids, prices, photos unchanged).
 # 2026-12-09: created via API (16 variants verified live). Photos uploaded in dashboard 2026-12-09, verified pixel-identical to local.
 _open: [size_guide_text, fabric]
@@ -48,7 +48,11 @@ is_quantity_hidden: false
 
 # --- page behaviour ---
 hidden: false                 # dashboard-only: hide from store, direct link still works
-buy_now_text: ""
+buy_now_text: "اطلب الآن الدفع عند الاستلام"   # WI-09/D14, set in the dashboard 2026-12-10, verified live
+is_one_page_checkout: true    # WI-09 2a, dashboard-only: "Purchase the product from the same page" (not in the API response)
+is_checkout_before_description: true   # dashboard: "Make checkout form before product description"
+is_skip_cart: true            # dashboard: "Skip Cart" (hides «أضف للسلة»)
+is_fixed_bottom_buy: false    # dashboard: "Activate the Fixed Buy Button at the Bottom of the Page" (decide at B2, WI-10 F1)
 is_header_hidden: false
 is_free_shipping: false
 is_reviews_enabled: true

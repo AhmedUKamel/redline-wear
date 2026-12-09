@@ -1,5 +1,5 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "41d2cdd0-d763-4b4b-a323-e3a63fec2202", status: synced, last_synced: "2026-12-09" }
+_sync: { method: api, route: "/products", remote_id: "41d2cdd0-d763-4b4b-a323-e3a63fec2202", status: synced, last_synced: "2026-12-10" }
 # 2026-12-09: created via API (20 variants verified live). Temporary thumb = melton-hoodies category image; photos uploaded in dashboard 2026-12-09, verified byte-identical to local.
 # 2026-12-09: live size buttons came back in the order L, XL, M, 2XL; fixed with a full-object PATCH (sizes M, L, XL, 2XL, verified live).
 # 2026-12-09: the dashboard save rewrote description.html (Quill): the size-table header row is merged into one cell. Fixed 2026-12-09: header row is now a bold first <td> row (survives dashboard saves), sent via full-object PATCH and verified live.
@@ -51,7 +51,11 @@ is_quantity_hidden: false
 
 # --- page behaviour ---
 hidden: false                 # dashboard-only: hide from store, direct link still works
-buy_now_text: ""
+buy_now_text: "اطلب الآن الدفع عند الاستلام"   # WI-09/D14, set in the dashboard 2026-12-10, verified live
+is_one_page_checkout: true    # WI-09 2a, dashboard-only: "Purchase the product from the same page" (not in the API response)
+is_checkout_before_description: true   # dashboard: "Make checkout form before product description"
+is_skip_cart: true            # dashboard: "Skip Cart" (hides «أضف للسلة»)
+is_fixed_bottom_buy: false    # dashboard: "Activate the Fixed Buy Button at the Bottom of the Page" (decide at B2, WI-10 F1)
 is_header_hidden: false
 is_free_shipping: false
 is_reviews_enabled: true

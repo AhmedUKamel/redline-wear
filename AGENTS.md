@@ -335,4 +335,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   not returned by the API). The owner turned it on for `melton-oversized-hoodie`, with «Make checkout form before product
   description», «Skip Cart» and buy button text «اطلب الآن الدفع عند الاستلام». Verified at 390 px on both domains: the form
   shows below the sizes, with name, phone, governorate, address and the 3 optional fields, free shipping and only Cairo.
-  CSS gaps are left for B2. The other 4 products are pending. Findings are in `docs/easyorders-guide.md` §8.
+  CSS gaps are left for B2. Findings are in `docs/easyorders-guide.md` §8.
+- 2026-12-10: WI-09 rolled out: the owner applied the same 4 Advanced Settings to the other 4 products. Verified at 390 px on both
+  domains for all 5 products: the form follows the sizes, the fields and prices are correct, «أضف للسلة» is gone, and only Cairo
+  loads. The end-to-end order check waits for the B5 test order. Next is B2 (WI-10 CSS/JS, including the 3 form styling gaps).
