@@ -347,3 +347,9 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   scrolling past the form). Verified on both domains: files byte-identical, all 5 products at 390 px (bar, popup closes 3 ways,
   badge, button colours, one counter), desktop (no bar, popup 560 px, badge), homepage untouched (trust bar 2/4 columns), only Cairo,
   no console errors. Phone-number validation is left for the B5 test order. `assets.yaml` `synced`.
+- 2026-12-10: Phase B3 (WI-07) suits thumbnail badge: `scripts/category-thumbs.sh` got a `--badge` option (red `#DC2626` tag, white
+  Cairo Bold, rendered by headless Chromium). The homepage tiles (`.ab-cat-tile`, `object-fit: cover`) show only the middle 41% of
+  the image height at 1920px, so the tag sits at the top right of the always-visible area (top 31%, ~10% high), not in the
+  real corner. Hoodies and sweatpants thumbnails unchanged. Uploaded in the dashboard; verified byte-identical via `GET /categories/:id`, on
+  the category page and in the homepage tiles on both domains at 390 and 1440 px (the custom domain served the old thumb for about a
+  minute after the save). `melton-tracksuits` `synced`.
