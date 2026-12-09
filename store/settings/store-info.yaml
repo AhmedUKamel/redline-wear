@@ -1,15 +1,18 @@
 # Store Info (dashboard #/store-info). Dashboard-only. Long texts may go in pages/ instead.
-_sync: { method: dashboard, route: "#/store-info", status: draft, last_synced: "" }
+_sync: { method: dashboard, route: "#/store-info", status: ready, last_synced: "" }
 # Open points: fields the user deferred. Remove an entry once its value is provided.
-_open: [company_address]
+_open: []
 email: "redline.wear.eg@gmail.com"   # shown on invoices and notifications. [not public] applied, user-confirmed 2026-12-08
 phone: "+201021593552"        # given as +20 10 21593552. [not public] applied, user-confirmed 2026-12-08
-company_address: ""
-shipping_policy: |   # approved 2026-12-09 (implementation-specs WI-15). Does not say "free" on purpose (D30).
-  - بنشحن لكل محافظات مصر.
-  - مدة التوصيل: من 2 إلى 4 أيام عمل للقاهرة والجيزة، ومن 5 إلى 7 أيام عمل لباقي المحافظات.
-  - مصاريف الشحن بتظهر في صفحة الطلب قبل التأكيد.
-  - فريقنا بيتواصل معاك على واتساب أو تليفون لتأكيد الأوردر قبل الشحن.
+company_address: ""          # left empty on purpose (owner decision 2026-12-10)
+# Policies render as accordions on every product page (sharp theme), each with its title; an empty title hides it.
+shipping_policy:         # approved 2026-12-09 (implementation-specs WI-15). Does not say "free" on purpose (D30).
+  title: "سياسة الشحن"   # 2026-12-10: was empty live, so the shipping accordion did not render
+  content: |
+    - بنشحن لكل محافظات مصر.
+    - مدة التوصيل: من 2 إلى 4 أيام عمل للقاهرة والجيزة، ومن 5 إلى 7 أيام عمل لباقي المحافظات.
+    - مصاريف الشحن بتظهر في صفحة الطلب قبل التأكيد.
+    - فريقنا بيتواصل معاك على واتساب أو تليفون لتأكيد الأوردر قبل الشحن.
 cod_policy:              # approved 2026-12-09
   enabled: true
   title: "الدفع عند الاستلام"
