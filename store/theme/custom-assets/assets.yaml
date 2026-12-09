@@ -1,2 +1,5 @@
-_sync: { method: dashboard, route: "#/upload-assets", status: draft, last_synced: "" }
-files: []    # - { file: css/custom.css, remote_url: "" }
+_sync: { method: dashboard, route: "#/upload-assets", status: synced, last_synced: "2026-12-10" }
+# Files uploaded through #/upload-assets and loaded from theme/header-code.html (spec WI-10).
+files:
+  - { file: css/redline-custom.css, remote_url: "https://files.easy-orders.net/1796853700218189329redline-custom.css" }   # trust bar layout (WI-06); WI-10 adds the product-page styles
+  # - { file: js/redline-custom.js, remote_url: "" }   # WI-10 (phase B2)

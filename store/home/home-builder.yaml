@@ -1,5 +1,5 @@
 # Homepage (dashboard #/home-builder). Dashboard-only. Order of `sections` = order on the page.
-_sync: { method: dashboard, route: "#/home-builder", status: synced, last_synced: "2026-12-09" }
+_sync: { method: dashboard, route: "#/home-builder", status: synced, last_synced: "2026-12-10" }
 # Open points: fields the user deferred. Remove an entry once its value is provided.
 _open: [fabric_banner_image]  # inside-fabric close-up for the fabric section (docs/implementation-specs.md WI-08, I-3)
 sections:
@@ -20,6 +20,21 @@ sections:
       - { image: media/slider/hero-sweatpants-desktop.webp, mobile_image: media/slider/hero-sweatpants-mobile.webp,
           alt: "سويت بانتس ميلتون رجالي واسع", link: "/collections/melton-sweatpants",
           remote_url: "https://files.easy-orders.net/1796852891573258077.webp", mobile_remote_url: "https://files.easy-orders.net/1796852898473826249.webp" }
+  # 2. Trust bar (WI-06). Theme section `trust-promise` (class .trust-promise, variant --soft; dashboard name to be
+  #    confirmed at apply). Each item: icon image, title, description; section colors: accent / title / text.
+  #    The theme draws the icon in a 44px tinted circle; layout (2x2 below 1024px, 1x4 from 1024px) comes from
+  #    theme/custom-assets/css/redline-custom.css, because the section has no layout option (live grid = auto-fit 220px,
+  #    which stacks 1 column on mobile). Previewed 2026-12-09 by injecting the CSS + icons into the live page at 390/820/1440px.
+  #    Live before (2026-12-09): accent #000000, no icons (fallback dot), texts «خامة ميلتون قطن %100 ضد الوبر.» /
+  #    «معاينة الأوردر قبل الدفع.» / «الأستبدال والأسترجاع: أستبدال وأسترجاع مجاني خلال 14 يوم.» / «توصيل سريع خلال 2-4 أيام.»
+  - type: trust_promise
+    style: soft
+    colors: { accent: "#DC2626", title: "#2A2622", text: "#2A2622" }
+    items:
+      - { icon: media/trust/trust-fabric.png,   title: "الخامة",    text: "خامة ميلتون تقيلة مبطنة ضد الوبر", remote_url: "https://files.easy-orders.net/1796853891695416643.png" }
+      - { icon: media/trust/trust-inspect.png,  title: "المعاينة",  text: "عاين الأوردر قبل ما تدفع",         remote_url: "https://files.easy-orders.net/1796853917836661407.png" }
+      - { icon: media/trust/trust-exchange.png, title: "الاستبدال", text: "استبدال مجاني خلال 14 يوم",        remote_url: "https://files.easy-orders.net/1796853942751666338.png" }
+      - { icon: media/trust/trust-delivery.png, title: "التوصيل",   text: "توصيل سريع لكل مصر",               remote_url: "https://files.easy-orders.net/1796853965942799317.png" }
 # Section types (copy and fill):
 # - type: slider
 #   slides:

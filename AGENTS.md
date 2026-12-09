@@ -288,3 +288,8 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   byte-identical, links correct, screenshots at 390/820/1440px. Live alt text is empty. Slider `synced`.
 - 2026-12-09: Hero slider split into one slide per category (owner request): suits / hoodies (new images) / sweatpants (new
   slide), links to the 3 category pages. All 6 images verified byte-identical live; slider `synced`.
+- 2026-12-10: Phase A2 (WI-06) trust bar: theme section `trust-promise` gets 4 red line icons (`store/home/media/trust/`, 96x96 png
+  + svg masters), corrected texts (no «قطن 100%», spelling fixed) and accent `#DC2626`. Layout via the first custom stylesheet
+  `store/theme/custom-assets/css/redline-custom.css` (uploaded, loaded from Header Code): 2x2 below 1024px, 1x4 above, side padding.
+  Verified live: CSS byte-identical, icons pixel-identical (server re-encodes PNGs), texts exact, 390/820/1440px. The first section
+  save stored the theme default accent `#C9A962`; re-saved. `home-builder.yaml` and `custom-assets/assets.yaml` `synced`.
