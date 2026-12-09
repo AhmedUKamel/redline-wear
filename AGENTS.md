@@ -330,3 +330,9 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   only Cairo loads, no payment logos, no «قطن» / «الأكثر مبيعًا» / demo text. Policy pages 200 and demo pages 410 on both
   domains; http and www redirect 301 to https apex. Still `ready` by design: `checkout-fields.yaml` and
   `payment-methods.yaml` (confirmed on the B5 test order). Phase A closed; next is phase B.
+- 2026-12-10: Phase B1 (WI-09) order form on the product page: the `sharp` theme has no such option, but EasyOrders has a
+  per-product Advanced Settings switch, «Purchase the product from the same page» (`is_one_page_checkout`, dashboard only,
+  not returned by the API). The owner turned it on for `melton-oversized-hoodie`, with «Make checkout form before product
+  description», «Skip Cart» and buy button text «اطلب الآن الدفع عند الاستلام». Verified at 390 px on both domains: the form
+  shows below the sizes, with name, phone, governorate, address and the 3 optional fields, free shipping and only Cairo.
+  CSS gaps are left for B2. The other 4 products are pending. Findings are in `docs/easyorders-guide.md` §8.

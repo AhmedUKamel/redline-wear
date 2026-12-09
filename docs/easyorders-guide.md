@@ -101,5 +101,11 @@ the storefront JS bundle, the theme docs (`developers-docs.easyorders.ai/themes/
     `product_details_and_checkout_form`): the landing-page route (step 2b).
 - `GET /products/:id` returns only `show_landing_in_same_page` and `is_checkout_before_description` (both `false`);
   `is_one_page_checkout` is neither returned nor documented, so it is set in the dashboard (product edit), not by API.
-- Not yet proven: the exact dashboard toggle name, and that the form renders correctly under `sharp`. That needs one
-  approved toggle on one product, checked at 390 px.
+- **Proven 2026-12-10 (step 2a works).** Dashboard: Products → edit → Advanced Settings:
+  «Purchase the product from the same page» (`is_one_page_checkout`), «Make checkout form before product description»
+  (`is_checkout_before_description`, only clickable after the first one), «Skip Cart» (`is_skip_cart`), «Text written on the
+  Buy Now button» (`buy_now_text`, which the form button uses; the English default «Click here to buy» shows if it is left as is).
+  Tested on `melton-oversized-hoodie`: under `sharp`, the form renders right after the size buttons on both domains at 390 px,
+  with the 4 required and 3 optional checkout fields, «شحن مجاني», and only Cairo loading.
+- Known styling gaps (fixed by CSS in WI-10): the button above the form has no background, the form button text is black
+  instead of white, and the quantity counter appears twice (once outside the form, once inside as «عدد القطع»).
