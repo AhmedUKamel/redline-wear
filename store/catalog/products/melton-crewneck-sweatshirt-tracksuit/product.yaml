@@ -1,7 +1,7 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "b6e181e0-36ab-40cf-be6e-69ff2d936197", status: ready, last_synced: "" }
-# 2026-12-09: created via API (16 variants verified live). Temporary thumb = melton-tracksuits category image; photos pending dashboard upload.
-_open: [remote_urls, size_guide_text, fabric]
+_sync: { method: api, route: "/products", remote_id: "b6e181e0-36ab-40cf-be6e-69ff2d936197", status: synced, last_synced: "2026-12-09" }
+# 2026-12-09: created via API (16 variants verified live). Photos uploaded in dashboard 2026-12-09, verified pixel-identical to local.
+_open: [size_guide_text, fabric]
 _assumptions:   # local_only: generated values; confirm or correct, then remove the key from _open
   size_guide_text: >-
     description.html has a generated unified table (sweatshirt width/length + pants waist/length),
@@ -32,8 +32,12 @@ images:                       # images/<file> list; first after thumb
   - "images/melton-crewneck-sweatshirt-tracksuit-brown.webp"
   - "images/melton-crewneck-sweatshirt-tracksuit-petrol.webp"
   - "images/melton-crewneck-sweatshirt-tracksuit-black.webp"
-remote_urls: { thumb: "https://files.easy-orders.net/1796765135599074519.png",  # TEMPORARY, replace with light-grey photo
-   images: [] }   # filled after dashboard upload, same order as images
+remote_urls:   # dashboard upload 2026-12-09, same order as thumb + images
+  thumb: "https://files.easy-orders.net/1796774769376075635.webp"
+  images:
+    - "https://files.easy-orders.net/1796774778113447699.webp"
+    - "https://files.easy-orders.net/1796774782830040906.webp"
+    - "https://files.easy-orders.net/1796774785975084161.webp"
 
 # --- stock ---
 quantity: null                # 0 = not available

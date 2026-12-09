@@ -240,4 +240,4 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   hex `value` render as swatches; `variation_prop` maps by prop name. Photos uploaded in the dashboard and verified pixel-identical; product `synced`.
 - 2026-12-09: Product `melton-crewneck-sweatshirt-tracksuit` created via API with user approval (id `b6e181e0-36ab-40cf-be6e-69ff2d936197`,
   4 colors x 4 sizes = 16 variants at 1249 EGP, category melton-tracksuits, temporary thumb = category image). `POST /products`
-  returns the product wrapped in `data`. Product photos pending dashboard upload.
+  returns the product wrapped in `data`. Photos uploaded in the dashboard and verified pixel-identical; product `synced`.
