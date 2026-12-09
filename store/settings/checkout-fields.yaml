@@ -1,12 +1,34 @@
 # Checkout Form (dashboard #/checkout-fields). Dashboard-only.
 # Built-in fields (full name, phone, governorate, address) always exist. Extra fields below.
-_sync: { method: dashboard, route: "#/checkout-fields", status: draft, last_synced: "" }
-# Open points: fields the user deferred. Remove an entry once its value is provided.
-_open: [all]  # which extra checkout fields to add
+# Spec: docs/implementation-specs.md WI-12 (decisions D25, D29). Email off, no postcode.
+# Not visible in public store data: verified by the user in the dashboard and on the approved test order (phase B5).
+_sync: { method: dashboard, route: "#/checkout-fields", status: ready, last_synced: "" }
+builtin_fields:            # always on and required; labels set only if the dashboard allows editing them
+  - { key: full_name,   order: 1, field_name: "الاسم بالكامل",     helper_text: "",                                      required: true }
+  - { key: phone,       order: 2, field_name: "رقم الموبايل",      helper_text: "11 رقم يبدأ بـ 01",                     required: true }
+  - { key: governorate, order: 3, field_name: "المحافظة",          helper_text: "",                                      required: true }
+  - { key: address,     order: 4, field_name: "العنوان بالتفصيل",   helper_text: "المنطقة + اسم الشارع + رقم العمارة",     required: true }
 fields:
-  # - key: notes            # notes | detailed_address | alt_phone | email
-  #   field_name: ""        # label shown to customer
-  #   helper_text: ""
-  #   order: 1
-  #   required: false
-  []
+  - key: detailed_address      # EO extra "Detailed Address", relabeled as the Google Maps location link
+    field_name: "رابط اللوكيشن على جوجل ماب (اختياري)"
+    helper_text: "من جوجل ماب: اضغط على مكانك ← مشاركة ← نسخ الرابط"
+    order: 5
+    required: false
+  - key: alt_phone
+    field_name: "رقم موبايل تاني (اختياري)"
+    helper_text: "لو مش عارفين نوصلك على الرقم الأول"
+    order: 6
+    required: false
+  - key: notes
+    field_name: "ملاحظات (اختياري)"
+    helper_text: "مثلًا: أقرب علامة مميزة أو ميعاد مناسب للتوصيل"
+    order: 7
+    required: false
+  - key: email
+    enabled: false             # off (D25)
+phone_validation:
+  # First test whether EasyOrders rejects invalid numbers (B5 test order). If not, add the check to redline-custom.js (WI-10).
+  pattern: "^01[0125][0-9]{8}$"
+  normalize: "Arabic digits ٠-٩ to 0-9, strip spaces"
+  error_text: "رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015"
+  status: pending_test

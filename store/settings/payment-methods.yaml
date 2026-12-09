@@ -1,20 +1,19 @@
 # Payment Methods (dashboard #/payment-methods). Dashboard-only. Gateway credentials are NOT stored here
 # (they are secrets: enter them in the dashboard directly).
-_sync: { method: dashboard, route: "#/payment-methods", status: draft, last_synced: "" }
-# Open points: fields the user deferred. Remove an entry once its value is provided.
-_open: [all]  # which methods to enable (COD expected but unconfirmed)
-cod: null          # Cash on Delivery
-paymob: null
-kashier: null
-stripe: null
-paypal: null
-paytabs: null
-moyasar: null
-paylink: null
-tap: null
-tabby: null
-taager: null
-my_fatoorah: null
-fawaterk: null
-xpay: null
-ziina: null
+# Spec: WI-13 (D26): cash on delivery only. Not visible in public store data: confirmed by the user, checked on the B5 test order.
+_sync: { method: dashboard, route: "#/payment-methods", status: ready, last_synced: "" }
+cod: true          # Cash on Delivery (الدفع عند الاستلام)
+paymob: false
+kashier: false
+stripe: false
+paypal: false
+paytabs: false
+moyasar: false
+paylink: false
+tap: false
+tabby: false
+taager: false
+my_fatoorah: false
+fawaterk: false
+xpay: false
+ziina: false
