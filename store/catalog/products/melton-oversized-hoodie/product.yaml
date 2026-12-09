@@ -1,7 +1,8 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "", status: ready, last_synced: "" }
+_sync: { method: api, route: "/products", remote_id: "4fd08846-5652-4af5-83a8-37fe08edb587", status: ready, last_synced: "" }
+# 2026-12-09: created via API (32 variants verified live). Temporary thumb = melton-hoodies category image; photos pending dashboard upload.
 # 2026-12-09: hoodie only (no pants), category melton-hoodies. 8 photos from the user (900x1200), exported 1200x1200 WebP.
-_open: [size_guide_text, fabric]
+_open: [remote_urls, size_guide_text, fabric]
 _assumptions:   # local_only: generated values; confirm or correct, then remove the key from _open
   size_guide_text: >-
     description.html has the hoodie columns (width/length) and weight ranges of the table in
@@ -36,7 +37,7 @@ images:                       # images/<file> list; first after thumb
   - "images/melton-oversized-hoodie-black.webp"
   - "images/melton-oversized-hoodie-petrol.webp"
 remote_urls:   # filled after dashboard upload, same order as thumb + images
-  thumb: ""
+  thumb: "https://files.easy-orders.net/1796765155606388117.png"   # TEMPORARY, replace with light-grey photo
   images: []
 
 # --- stock ---
