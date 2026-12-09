@@ -49,6 +49,7 @@ shipping) is done from here.
 - `reports/`: Arabic PDF reports for the team (`<YYYY-MM-DD_HHMM>_progress-report.pdf`, `<YYYY-MM-DD_HHMM>_open-points.pdf`), rendered from HTML with headless Chromium.
 - `scripts/rendered-fonts.sh`: read-only headless-Chromium check of the fonts the live store actually renders, plus a mobile screenshot.
 - `scripts/category-thumbs.sh`: rebuilds the category thumbnails (600x600 webp + 1200 master) as collages of the real product photos.
+- `scripts/hero-slides.sh`: rebuilds the homepage hero slides (1920x840 desktop, 900x1400 mobile) from product photos via headless Chromium; Cairo font files in `store/brand/assets/fonts/`.
 
 ## Store configuration (`store/`): local first, then sync
 All store configuration and content is written here first, then moved to EasyOrders. Layout:
@@ -280,3 +281,8 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   spec written under `docs/`. Approved policy texts filled in `settings/store-info.yaml` (only `company_address` open), WhatsApp
   templates added (`operations/whatsapp-templates.md`, manual mode). New open points: fabric banner photo (`home/home-builder.yaml`),
   Meta/TikTok pixels and CAPI (`marketing/pixels/pixels.yaml`). Nothing applied to the live store.
+- 2026-12-09: Phase A1 (WI-05) hero slider: the 3 EasyOrders demo slides replaced by 2 slides built from product photos
+  (`scripts/hero-slides.sh`, Cairo fonts stored locally). The `sharp` theme slider is a fixed 16:7 box on desktop (min-height
+  420px) and 9:14 at <=768px with `object-fit: cover`, and the header overlays the top: the first upload (1920x700 / 800x1000)
+  was cropped, so slides were re-exported at 1920x840 / 900x1400 (`media-specs.yaml` updated) and re-uploaded. Verified
+  byte-identical, links correct, screenshots at 390/820/1440px. Live alt text is empty. Slider `synced`.
