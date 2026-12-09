@@ -1,0 +1,119 @@
+# Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
+_sync: { method: api, route: "/products", remote_id: "", status: ready, last_synced: "" }
+# 2026-12-09: hoodie only (no pants), category melton-hoodies. 8 photos from the user (900x1200), exported 1200x1200 WebP.
+_open: [size_guide_text, fabric]
+_assumptions:   # local_only: generated values; confirm or correct, then remove the key from _open
+  size_guide_text: >-
+    description.html has the hoodie columns (width/length) and weight ranges of the table in
+    melton-oversized-hoodie-tracksuit (M-2XL, pants columns removed). Same unconfirmed values as that
+    product; needs a confirmed, final size table.
+  fabric: >-
+    Description says only "melton" plus features visible in the photos (hood, kangaroo pocket,
+    dropped shoulder, ribbed cuffs/hem). Composition, weight (GSM), lining and care are unconfirmed.
+
+# --- basics ---
+name: "هودي ميلتون أوفر سايز"
+slug: "melton-oversized-hoodie"                      # = folder name, English, unique ("Product Link (SEO)")
+sku: ""
+categories: [melton-hoodies]   # category slugs
+description_file: description.html   # HTML; may include YouTube iframe
+tags_local_only: [hoodie, oversized, winter]           # for our organization only; EO has no tags field
+
+# --- pricing (EGP) ---
+price: 849                    # original price
+sale_price: null              # discounted price (null/0 = none)
+cost: null                    # dashboard-only "Calculate Cost" (for profit stats)
+price_pixel: null             # dashboard-only: price reported to pixels
+
+# --- media (files in images/, ordered) ---
+thumb: "images/melton-oversized-hoodie-light-grey.webp"   # images/<file>, main image
+images:                       # images/<file> list; first after thumb
+  - "images/melton-oversized-hoodie-burgundy.webp"
+  - "images/melton-oversized-hoodie-off-white.webp"
+  - "images/melton-oversized-hoodie-cafe.webp"
+  - "images/melton-oversized-hoodie-brown.webp"
+  - "images/melton-oversized-hoodie-olive.webp"
+  - "images/melton-oversized-hoodie-black.webp"
+  - "images/melton-oversized-hoodie-petrol.webp"
+remote_urls:   # filled after dashboard upload, same order as thumb + images
+  thumb: ""
+  images: []
+
+# --- stock ---
+quantity: null                # 0 = not available
+track_stock: false
+disable_orders_for_no_stock: false
+is_quantity_hidden: false
+
+# --- page behaviour ---
+hidden: false                 # dashboard-only: hide from store, direct link still works
+buy_now_text: ""
+is_header_hidden: false
+is_free_shipping: false
+is_reviews_enabled: true
+show_landing_page: false      # dashboard-only (see marketing/landing-pages)
+
+# --- urgency / social proof (optional) ---
+fake_visitors_min: null
+fake_visitors_max: null
+fake_timer_hours: null        # 1-72
+phantom_stock: null           # dashboard-only, 1-99
+
+# --- variations (existing colours reuse the hex of melton-oversized-hoodie-tracksuit) ---
+variations:
+  - name: "اللون"
+    type: color
+    props:
+      - { name: "رصاصي فاتح", value: "#92918D", image: "images/melton-oversized-hoodie-light-grey.webp" }   # image: local reference only
+      - { name: "برجاندي", value: "#912E4A", image: "images/melton-oversized-hoodie-burgundy.webp" }   # image: local reference only   # new colour, hex sampled from photo
+      - { name: "اوف وايت", value: "#F2F1EF", image: "images/melton-oversized-hoodie-off-white.webp" }   # image: local reference only   # new colour, hex sampled from photo
+      - { name: "كافيه", value: "#BFA493", image: "images/melton-oversized-hoodie-cafe.webp" }   # image: local reference only
+      - { name: "بني", value: "#432E29", image: "images/melton-oversized-hoodie-brown.webp" }   # image: local reference only
+      - { name: "زيتي", value: "#4D4F42", image: "images/melton-oversized-hoodie-olive.webp" }   # image: local reference only
+      - { name: "اسود", value: "#181818", image: "images/melton-oversized-hoodie-black.webp" }   # image: local reference only
+      - { name: "جنزاري", value: "#034879", image: "images/melton-oversized-hoodie-petrol.webp" }   # image: local reference only
+  - name: "المقاس"
+    type: buttons
+    props:
+      - { name: "M", value: "M" }
+      - { name: "L", value: "L" }
+      - { name: "XL", value: "XL" }
+      - { name: "2XL", value: "2XL" }
+
+# --- variants: 8 colors x 4 sizes = 32, all 849 EGP ---
+variants:
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "M" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "L" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "2XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "برجاندي", "المقاس": "M" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "برجاندي", "المقاس": "L" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "برجاندي", "المقاس": "XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "برجاندي", "المقاس": "2XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اوف وايت", "المقاس": "M" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اوف وايت", "المقاس": "L" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اوف وايت", "المقاس": "XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اوف وايت", "المقاس": "2XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "كافيه", "المقاس": "M" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "كافيه", "المقاس": "L" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "كافيه", "المقاس": "XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "كافيه", "المقاس": "2XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "M" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "L" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "2XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "زيتي", "المقاس": "M" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "زيتي", "المقاس": "L" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "زيتي", "المقاس": "XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "زيتي", "المقاس": "2XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "M" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "L" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "2XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "M" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "L" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "2XL" }, price: 849, sale_price: null, quantity: null, sku: "" }
+
+# --- per-product pixels (dashboard-only #/products/create/8): ids only, never full code ---
+pixels: []                    # - { type: facebook|tiktok|snapchat, id: "" }
