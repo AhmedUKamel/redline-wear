@@ -321,3 +321,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-10: A8 Store Info synced: the policies render as fold-out sections at the bottom of every product page (sharp theme), and a
   policy with an empty title is not shown (the shipping title was empty at first; now «سياسة الشحن»). All 3 verified on both domains.
   Company address left empty (owner decision). `store-info.yaml` `synced`, `_open` empty.
+- 2026-12-10: A8 closed. The EasyOrders demo pages `privacy-policy` and `terms-and-conditions` were deleted in the dashboard (owner
+  decision); both now return 410 on both domains. Setting them inactive first was not enough: an inactive page still opens and shows its full text.
