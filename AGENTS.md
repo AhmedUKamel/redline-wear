@@ -256,3 +256,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   back as sent. Photo upload pending.
 - 2026-12-09: `melton-wide-leg-sweatpants` photos uploaded in the dashboard and verified byte-identical. The dashboard save merged the
   size-table header row into one cell again (same as the sweatshirt; fix pending).
+- 2026-12-09: Size-table header fixed on `melton-wide-leg-sweatpants` and `melton-crewneck-sweatshirt` via full-object `PATCH /products/:id`
+  with user approval: the header is now a first `<td><strong>` row instead of `<thead>`, which the dashboard editor keeps. Only the
+  description changed (variant ids, prices, photos and option order verified unchanged). Both products `synced`.
+  Use this table format for future products.

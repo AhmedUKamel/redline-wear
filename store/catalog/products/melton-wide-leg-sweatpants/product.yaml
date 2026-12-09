@@ -1,7 +1,7 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "e0411abc-2694-4785-af0c-8a1ce5c162ec", status: ready, last_synced: "" }
+_sync: { method: api, route: "/products", remote_id: "e0411abc-2694-4785-af0c-8a1ce5c162ec", status: synced, last_synced: "2026-12-09" }
 # 2026-12-09: created via API (24 variants, colour and size order verified live). Temporary thumb = melton-sweatpants category image; photos uploaded in dashboard 2026-12-09, verified byte-identical to local.
-# 2026-12-09: the dashboard save rewrote description.html (Quill): the size-table header row is merged into one cell. Fix pending, so status stays ready.
+# 2026-12-09: the dashboard save rewrote description.html (Quill): the size-table header row is merged into one cell. Fixed 2026-12-09: header row is now a bold first <td> row (survives dashboard saves), sent via full-object PATCH and verified live.
 # 2026-12-09: sweatpants only (no top), category melton-sweatpants. 6 photos from the user (1086x1448 / 1078x1351),
 # exported 1200x1200 WebP (scaled to 1200 high, sides padded by stretching the edge pixels, so the background gradient carries on).
 _open: [size_guide_text, fabric]
