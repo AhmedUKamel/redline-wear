@@ -264,4 +264,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   Use this table format for future products.
 - 2026-12-09: New category thumbnails made locally from the real product photos (`scripts/category-thumbs.sh`, 600x600 webp):
   tracksuits = 3 full-body looks, hoodies = 2x2 grid of hoodies and sweatshirt, sweatpants = 3 leg shots. Closes `thumb_real_photo`.
-  Old drawn-icon PNGs removed. Categories `changed`; dashboard upload pending.
+  Old drawn-icon PNGs removed. Uploaded in the dashboard and verified byte-identical on the live category pages and
+  `GET /categories/:id`; all three `synced`. Note: the list endpoint `GET /categories` kept returning the old thumbs
+  (cached), so verify a single category by id or on its storefront page.
