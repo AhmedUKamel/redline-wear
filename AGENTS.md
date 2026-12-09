@@ -318,3 +318,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   config, rendered links, 390px screenshots). The editor stores bullets as `<ol data-list="bullet">`, so the theme shows them
   numbered. Demo pages `privacy-policy` and `terms-and-conditions` are still live (owner decision pending). Store Info policies
   are not public: `store-info.yaml` waits for user confirmation. WI-16 was already done locally.
+- 2026-12-10: A8 Store Info synced: the policies render as fold-out sections at the bottom of every product page (sharp theme), and a
+  policy with an empty title is not shown (the shipping title was empty at first; now «سياسة الشحن»). All 3 verified on both domains.
+  Company address left empty (owner decision). `store-info.yaml` `synced`, `_open` empty.

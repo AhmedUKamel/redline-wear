@@ -1,5 +1,7 @@
 # Store Info (dashboard #/store-info). Dashboard-only. Long texts may go in pages/ instead.
-_sync: { method: dashboard, route: "#/store-info", status: ready, last_synced: "" }
+_sync: { method: dashboard, route: "#/store-info", status: synced, last_synced: "2026-12-10" }
+# 2026-12-10: synced. Policies verified live as product-page accordions on both domains (shipping, exchange/return, COD:
+# titles + texts match). Email, phone, empty address and the activate toggle confirmed by the user (dashboard screenshots).
 # Open points: fields the user deferred. Remove an entry once its value is provided.
 _open: []
 email: "redline.wear.eg@gmail.com"   # shown on invoices and notifications. [not public] applied, user-confirmed 2026-12-08
