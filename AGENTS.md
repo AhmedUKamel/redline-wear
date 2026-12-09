@@ -243,4 +243,4 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   returns the product wrapped in `data`. Photos uploaded in the dashboard and verified pixel-identical; product `synced`.
 - 2026-12-09: Product `melton-oversized-hoodie` (hoodie only) created via API with user approval (id `4fd08846-5652-4af5-83a8-37fe08edb587`,
   8 colors x 4 sizes = 32 variants at 849 EGP, category melton-hoodies, new colours برجاندي and اوف وايت, temporary thumb =
-  category image). Product photos pending dashboard upload.
+  category image). Photos uploaded in the dashboard and verified byte-identical; product `synced`.

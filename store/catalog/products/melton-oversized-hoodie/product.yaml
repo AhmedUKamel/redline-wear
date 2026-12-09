@@ -1,8 +1,8 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "4fd08846-5652-4af5-83a8-37fe08edb587", status: ready, last_synced: "" }
-# 2026-12-09: created via API (32 variants verified live). Temporary thumb = melton-hoodies category image; photos pending dashboard upload.
+_sync: { method: api, route: "/products", remote_id: "4fd08846-5652-4af5-83a8-37fe08edb587", status: synced, last_synced: "2026-12-09" }
+# 2026-12-09: created via API (32 variants verified live). Photos uploaded in dashboard 2026-12-09, verified byte-identical to local.
 # 2026-12-09: hoodie only (no pants), category melton-hoodies. 8 photos from the user (900x1200), exported 1200x1200 WebP.
-_open: [remote_urls, size_guide_text, fabric]
+_open: [size_guide_text, fabric]
 _assumptions:   # local_only: generated values; confirm or correct, then remove the key from _open
   size_guide_text: >-
     description.html has the hoodie columns (width/length) and weight ranges of the table in
@@ -36,9 +36,16 @@ images:                       # images/<file> list; first after thumb
   - "images/melton-oversized-hoodie-olive.webp"
   - "images/melton-oversized-hoodie-black.webp"
   - "images/melton-oversized-hoodie-petrol.webp"
-remote_urls:   # filled after dashboard upload, same order as thumb + images
-  thumb: "https://files.easy-orders.net/1796765155606388117.png"   # TEMPORARY, replace with light-grey photo
-  images: []
+remote_urls:   # dashboard upload 2026-12-09, same order as thumb + images
+  thumb: "https://files.easy-orders.net/1796775351921457007.webp"
+  images:
+    - "https://files.easy-orders.net/1796775359005126437.webp"
+    - "https://files.easy-orders.net/1796775364814557575.webp"
+    - "https://files.easy-orders.net/1796775370206270717.webp"
+    - "https://files.easy-orders.net/1796775375097172662.webp"
+    - "https://files.easy-orders.net/1796775379388537425.webp"
+    - "https://files.easy-orders.net/1796775384520040896.webp"
+    - "https://files.easy-orders.net/1796775389152003417.webp"
 
 # --- stock ---
 quantity: null                # 0 = not available
