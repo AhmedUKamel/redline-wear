@@ -1,13 +1,12 @@
 # Category -> POST/PATCH /categories (API) | dashboard #/categories
 # 2026-12-08: existing live category (was slug "melton-hoodies", name "هوديز ميلتون"), renamed and reordered at the user's request.
 # 2026-12-08: name, slug, position, show_in_header synced via API; thumb uploaded in dashboard; all verified live.
-_open: [thumb_real_photo]   # replace the drawn icon thumbnail with a real product photo (600x600) once real products are added
-_sync: { method: api, route: "/categories", remote_id: "da4cf8fe-49fc-4391-bd8b-85a1499663c4", status: synced, last_synced: "2026-12-08" }
+_sync: { method: api, route: "/categories", remote_id: "da4cf8fe-49fc-4391-bd8b-85a1499663c4", status: changed, last_synced: "2026-12-08" }
 name: "هوديز ميلتون"
 slug: "melton-hoodies"                      # = file name
 parent: ""                    # parent category slug, empty = top level
-thumb: "images/melton-hoodies.png"   # 600x600 PNG, master: images/melton-hoodies-master.png
-thumb_remote_url: "https://files.easy-orders.net/1796765155606388117.png"   # uploaded 2026-12-08, pixel-identical to local
+thumb: "images/melton-hoodies.webp"   # 600x600 webp collage of real product photos (2026-12-09, scripts/category-thumbs.sh), master: images/melton-hoodies-master.png
+thumb_remote_url: "https://files.easy-orders.net/1796765155606388117.png"   # OLD drawn icon; upload the new webp, then replace this URL
 show_in_header: true
 hidden: false
 position: 2                   # display order: 1 suits, 2 hoodies, 3 sweatpants

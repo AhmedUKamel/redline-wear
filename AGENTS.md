@@ -45,6 +45,7 @@ shipping) is done from here.
 - `scripts/live-settings.py`: read-only check of the live Store Settings and theme values (public storefront data, no credentials).
 - `reports/`: Arabic PDF reports for the team (`<YYYY-MM-DD_HHMM>_progress-report.pdf`, `<YYYY-MM-DD_HHMM>_open-points.pdf`), rendered from HTML with headless Chromium.
 - `scripts/rendered-fonts.sh`: read-only headless-Chromium check of the fonts the live store actually renders, plus a mobile screenshot.
+- `scripts/category-thumbs.sh`: rebuilds the category thumbnails (600x600 webp + 1200 master) as collages of the real product photos.
 
 ## Store configuration (`store/`): local first, then sync
 All store configuration and content is written here first, then moved to EasyOrders. Layout:
@@ -261,3 +262,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   with user approval: the header is now a first `<td><strong>` row instead of `<thead>`, which the dashboard editor keeps. Only the
   description changed (variant ids, prices, photos and option order verified unchanged). Both products `synced`.
   Use this table format for future products.
+- 2026-12-09: New category thumbnails made locally from the real product photos (`scripts/category-thumbs.sh`, 600x600 webp):
+  tracksuits = 3 full-body looks, hoodies = 2x2 grid of hoodies and sweatshirt, sweatpants = 3 leg shots. Closes `thumb_real_photo`.
+  Old drawn-icon PNGs removed. Categories `changed`; dashboard upload pending.
