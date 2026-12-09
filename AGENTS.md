@@ -303,3 +303,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   `theme.yaml` exactly, rendered on mobile, and the bar switches to `position: fixed` on scroll so it stays visible. `theme.yaml` `synced`.
 - 2026-12-10: Phase A5 (WI-03) header «الرئيسية» link: the theme header accepts only category/page links (no custom URL), so the
   spec fallback applies: header keeps the 3 category links, the logo links home. Nothing changed live; `theme.yaml` stays `synced`.
+- 2026-12-10: Phase A6: footer payment logos hidden (WI-04, `show_payment_icons: false`; `payment_img` was already empty) and the
+  list-products subtitle changed from «الأكثر مبيعًا» to «تشكيلة الشتاء» (WI-08 label fix). Verified live: all 50 theme_data keys
+  match, palette/announcement/footer unchanged, no payment icons rendered on home or product page. `theme.yaml` `synced`.

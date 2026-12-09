@@ -77,7 +77,7 @@ theme_data:
   # Behaviour and header (from remote 2026-12-08)
   brand_name: ""
   enable_theme_animations: true
-  show_payment_icons: true
+  show_payment_icons: false               # applied + verified 2026-12-10 WI-04 (D8): footer payment logos hidden (was: true)
   header_hero_white_chrome: true
   header_logo_white_before_scroll: true
   header_logo_height_desktop: 46
@@ -91,7 +91,7 @@ theme_data:
   out_of_stock_card_label: "نفدت الكمية"                 # OK applied 2026-12-08 (was: Out of stock)
   # Home product sections
   list_products_header_title: "وصل حديثًا"               # OK applied 2026-12-08 (was: New Arrivals)
-  list_products_header_subtitle: "الأكثر مبيعًا"         # OK applied 2026-12-08 (was: Best seller product)
+  list_products_header_subtitle: "تشكيلة الشتاء"        # applied + verified 2026-12-10 WI-08: no best-seller claim (was: الأكثر مبيعًا)
   grid_products_header_title: ""                         # from remote
   grid_products_header_subtitle: ""                      # from remote
   featured_products_header_subtitle: "تسوّق"             # OK applied 2026-12-08 (was: Shop)
