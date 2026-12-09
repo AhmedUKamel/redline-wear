@@ -1,17 +1,26 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "", status: draft, last_synced: "" }
-_open: [name, categories, description, price, variations, variants, fabric, size_guide_text]
+_sync: { method: api, route: "/products", remote_id: "", status: ready, last_synced: "" }
+_open: [size_guide_text, fabric]
+_assumptions:   # local_only: generated values; confirm or correct, then remove the key from _open
+  size_guide_text: >-
+    description.html has a generated unified table (sweatshirt width/length + pants waist/length),
+    copied from melton-oversized-hoodie-tracksuit (M-2XL, same weights and cm). Not measured on this
+    product; needs a confirmed, final size table.
+  fabric: >-
+    Same value as the hoodie set: description says only "melton" plus features visible in the photos
+    (crew neck, dropped shoulder, ribbed cuffs/hem, wide-leg pants with side pockets). Composition,
+    weight (GSM), lining and care instructions are unconfirmed.
 
 # --- basics ---
-name: ""
+name: "طقم سويت شيرت ميلتون رقبة دائرية وبنطلون وايد ليج"
 slug: "melton-crewneck-sweatshirt-tracksuit"                    # = folder name, English, unique ("Product Link (SEO)")
 sku: ""
-categories: []                # category slugs
+categories: [melton-tracksuits]   # category slugs
 description_file: description.html   # HTML; may include YouTube iframe
-tags_local_only: []           # for our organization only; EO has no tags field
+tags_local_only: [sweatshirt-set, crewneck, wide-leg, winter]           # for our organization only; EO has no tags field
 
 # --- pricing ---
-price: null                   # original price
+price: 1249                    # original price
 sale_price: null              # discounted price (null/0 = none)
 cost: null                    # dashboard-only "Calculate Cost" (for profit stats)
 price_pixel: null             # dashboard-only: price reported to pixels
@@ -44,24 +53,41 @@ fake_visitors_max: null
 fake_timer_hours: null        # 1-72
 phantom_stock: null           # dashboard-only, 1-99
 
-# --- variations: option groups (e.g. Color, Size) ---
-variations: []
-#  - name: "Color"
-#    type: color              # dropdown | buttons | color
-#    props:
-#      - { name: "Black", value: "#000000" }
-#  - name: "Size"
-#    type: buttons
-#    props:
-#      - { name: "M", value: "M" }
+# --- variations (hex values reused from melton-oversized-hoodie-tracksuit; same colours) ---
+variations:
+  - name: "اللون"
+    type: color
+    props:
+      - { name: "رصاصي فاتح", value: "#92918D", image: "images/melton-crewneck-sweatshirt-tracksuit-light-grey.webp" }   # image: local reference only
+      - { name: "بني", value: "#432E29", image: "images/melton-crewneck-sweatshirt-tracksuit-brown.webp" }   # image: local reference only
+      - { name: "جنزاري", value: "#034879", image: "images/melton-crewneck-sweatshirt-tracksuit-petrol.webp" }   # image: local reference only
+      - { name: "اسود", value: "#181818", image: "images/melton-crewneck-sweatshirt-tracksuit-black.webp" }   # image: local reference only
+  - name: "المقاس"
+    type: buttons
+    props:
+      - { name: "M", value: "M" }
+      - { name: "L", value: "L" }
+      - { name: "XL", value: "XL" }
+      - { name: "2XL", value: "2XL" }
 
-# --- variants: one row per combination (auto-generated in EO; prices/stock per row) ---
-variants: []
-#  - options: { Color: "Black", Size: "M" }
-#    price: null
-#    sale_price: null
-#    quantity: null
-#    sku: ""
+# --- variants: 4 colors x 4 sizes = 16, all 1249 EGP ---
+variants:
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "M" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "L" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "2XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "M" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "L" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "2XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "M" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "L" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "2XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "M" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "L" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "2XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
 
 # --- per-product pixels (dashboard-only #/products/create/8): ids only, never full code ---
 pixels: []                    # - { type: facebook|tiktok|snapchat, id: "" }
