@@ -497,8 +497,8 @@ diff → approval per change → apply → verify on both domains → `synced` �
 
 ### WI-20: Store phone number (D41)
 **New value:** `+201129236728` (011 prefix, 11 local digits: passes the WI-12 F4 pattern `^01[0125][0-9]{8}$`). The owner confirmed
-the number has WhatsApp, so the policy line «كلمنا على واتساب» stays. Display format in texts follows the existing style:
-`‎+20 11 29236728` (LRM mark first so it renders left-to-right in Arabic).
+the number has WhatsApp, so the policy line «كلمنا على واتساب» stays. Display format in texts: local `01129236728`
+(no spaces, no `+`): the spaced `+20 11 29236728` form rendered backwards on the live product page (changed 2026-12-10, D3).
 
 **Where the old number `+20 10 21593552` is used (grep + live check, 2026-12-10):**
 | # | Place | Local file | Public? | Sync |

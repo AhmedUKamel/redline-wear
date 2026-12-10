@@ -434,3 +434,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   `scripts/mobile-menu-check.sh` (`LOCAL=1` previews local CSS/JS before upload) passes on both domains at 390 and 1440 px; re-run
   it after any theme save. Regression on all 5 products and home (buy button, badge, size popup, sticky bar, phone check, trust
   bar 2 columns, Cairo only) passed. `assets.yaml` `synced`. WI-21 closed.
+- 2026-12-10: Phase D3 (WI-20): Store Info phone changed to +201129236728 (user-confirmed) and the return-policy contact line to
+  `01129236728`. The first save used `+20 11 29236728`, which rendered backwards in Arabic (the invisible left-to-right mark is lost
+  on copy), so write phone numbers in Arabic texts in the local format, without spaces. Verified on all 5 products on both domains.
+  `store-info.yaml` `synced`. The `exchange-return-policy` page still has the old number (D4).

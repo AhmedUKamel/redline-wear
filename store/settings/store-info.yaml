@@ -2,10 +2,12 @@
 _sync: { method: dashboard, route: "#/store-info", status: synced, last_synced: "2026-12-10" }
 # 2026-12-10: synced. Policies verified live as product-page accordions on both domains (shipping, exchange/return, COD:
 # titles + texts match). Email, phone, empty address and the activate toggle confirmed by the user (dashboard screenshots).
+# 2026-12-10 (D3): new phone applied. The policy text uses the local format 01129236728: the spaced +20 form rendered
+# backwards in Arabic (the LRM mark did not survive the paste). Verified on all 5 products, both domains.
 # Open points: fields the user deferred. Remove an entry once its value is provided.
 _open: []
 email: "redline.wear.eg@gmail.com"   # shown on invoices and notifications. [not public] applied, user-confirmed 2026-12-08
-phone: "+201021593552"        # given as +20 10 21593552. [not public] applied, user-confirmed 2026-12-08
+phone: "+201129236728"        # D41 (2026-12-10), has WhatsApp. [not public] applied, user-confirmed 2026-12-10
 company_address: ""          # left empty on purpose (owner decision 2026-12-10)
 # Policies render as accordions on every product page (sharp theme), each with its title; an empty title hides it.
 shipping_policy:         # approved 2026-12-09 (implementation-specs WI-15). Does not say "free" on purpose (D30).
@@ -26,4 +28,4 @@ return_policy:           # approved 2026-12-09 (D28)
     - الاستبدال مجاني خلال 14 يوم من الاستلام (تغيير مقاس أو لون)، بشرط إن القطعة تكون بحالتها الأصلية: مش ملبوسة، مش مغسولة، وبالتيكت.
     - الاسترجاع متاح خلال 14 يوم من الاستلام بنفس الشروط، ومصاريف الشحن على العميل. بنرجّع المبلغ خلال 7 أيام عمل من وصول القطعة لينا.
     - لو وصلك منتج فيه عيب صناعة أو غلط في الأوردر، الاستبدال أو الاسترجاع على حسابنا بالكامل.
-    - للاستبدال أو الاسترجاع: كلمنا على واتساب +20 10 21593552.
+    - للاستبدال أو الاسترجاع: كلمنا على واتساب 01129236728.
