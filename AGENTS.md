@@ -510,3 +510,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-10: Phase E2+E3: the 3 size-chart images uploaded via `#/upload-assets` (not on a product, so no description rewrite),
   byte-identical, URLs in `size-charts.yaml`. Popup CSS/JS (WI-24, every size table with its caption) uploaded and Header Code updated:
   byte-identical on both domains, mobile menu check passes. Until E5 the suits' old 7-column table scrolls sideways in the popup on phones.
+- 2026-12-10: Phase E4 pilot: `melton-crewneck-sweatshirt` full-object PATCH with user approval: 3XL option and its 5 variants left
+  out of the body and the API deleted them (25 -> 20 variants, the 20 old ids kept), crewneck chart appended to `images`, new size
+  table. Verified via API (every other field identical to the pre-PATCH GET) and live on both domains at 390 and 1440 px (sizes M-2XL,
+  chart last of 6 gallery images, 4-column table, popup fits). `product.yaml` `synced`. Removing variants by omission works.
