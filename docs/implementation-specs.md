@@ -632,10 +632,10 @@ as phases A–D: local file first → diff → approval per change → apply →
 
 | WI | Work item | Decision | Sync | Status |
 |---|---|---|---|---|
-| WI-23 | Size range + new size tables + size-chart images on all 5 products | D44, D45, D46, D47 | Dashboard upload + API (full-object PATCH) | Images approved, not applied |
-| WI-24 | Size popup (WI-10 F2) shows every table of a product (suits have 2) | D47 | Dashboard upload + Header Code | Not started |
-| WI-25 | Hero slides 2–3: drop «مقاسات لحد 3XL» | D48 | Local image + dashboard upload | Not started |
-| WI-26 | Suits category thumbnail without the «الأكثر توفيرًا» badge | D49 | Local image + dashboard upload | Not started |
+| WI-23 | Size range + new size tables + size-chart images on all 5 products | D44, D45, D46, D47 | Dashboard upload + API (full-object PATCH) | Done 2026-12-10 |
+| WI-24 | Size popup (WI-10 F2) shows every table of a product (suits have 2) | D47 | Dashboard upload + Header Code | Done 2026-12-10 |
+| WI-25 | Hero slides 2–3: drop «مقاسات لحد 3XL» | D48 | Local image + dashboard upload | Done 2026-12-10 |
+| WI-26 | Suits category thumbnail without the «الأكثر توفيرًا» badge | D49 | Local image + dashboard upload | Done 2026-12-10 |
 
 ### Source data (owner charts, 2026-12-10)
 Single source: `store/catalog/size-charts/size-charts.yaml`. The images and the description tables are both built from it;
@@ -766,6 +766,8 @@ Category intros and SEO texts say «مقاسات متعددة» (no range); suit
 WhatsApp templates mention no size. Not changed.
 
 ### Phase E steps (one approval per step)
+All done and verified 2026-12-10. Removing variants by leaving them out of a full-object PATCH works (E4 pilot). Open: E-1 (crewneck M/L weights).
+
 | Step | WI | Change | Where | Needs |
 |---|---|---|---|---|
 | E1 | all | Images approved; local edits: 5 `product.yaml` + `description.html`, JS/CSS (WI-24), hero script, thumbs script | Local | Owner approved the images |

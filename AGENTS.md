@@ -522,3 +522,8 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   and the thumbnail byte-identical on both domains (rendered homepage at 390/1440 px; thumbnail also via `GET /categories/:id`), the
   category keeps its 2 products. Found: slide 3 now links to `/collections/winter-collection` instead of `melton-sweatpants` (fix pending,
   `home-builder.yaml` `changed`). `melton-tracksuits.yaml` `synced`.
+- 2026-12-10: Phase E8: phase E verified end to end (read-only, writes blocked except CORS preflights). Both domains serve identical settings;
+  http/www 301 to https apex. Rendered at 390 and 1440 px on both domains: hero slides with the new images and links suits / hoodies /
+  sweatpants, suits thumbnail without badge in the homepage tiles; all 5 products: sizes (hoodie M-3XL, others M-2XL), chart image(s) in
+  the gallery, 4-column table(s) (2 on the suits), popup with every table that fits, stock badge; mobile menu check passes. The only
+  console error is the known «n». `home-builder.yaml` `synced`. Phase E closed; open point E-1 (crewneck M/L weights overlap).
