@@ -468,3 +468,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   description (numbered list over the text, right alignment lost). Form, buy button, badge, size popup and sticky bar still work.
   Restore (description + Skip Cart on) pending approval; `product.yaml` `changed`.
 
+- 2026-12-10: `melton-oversized-hoodie` restored via full-object `PATCH` with user approval: description back to the local file,
+  «Skip Cart» on. Variant ids, prices, option order, photos and categories unchanged. All 5 products match local (price, texts,
+  Advanced Settings, description) and the 24-view check on both domains passed. `product.yaml` `synced`. Open: «أضف للسلة» on product
+  pages needs a custom button (not built; feasibility to check).

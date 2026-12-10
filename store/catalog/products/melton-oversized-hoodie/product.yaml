@@ -1,5 +1,5 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "4fd08846-5652-4af5-83a8-37fe08edb587", status: changed, last_synced: "2026-12-10" }
+_sync: { method: api, route: "/products", remote_id: "4fd08846-5652-4af5-83a8-37fe08edb587", status: synced, last_synced: "2026-12-10" }
 # 2026-12-09: audit found the dashboard photo save had merged the size-table <thead> row into one cell. Fixed: header is now a bold first <td> row; sent via full-object PATCH, verified via API and live (variant ids, prices, photos unchanged).
 # 2026-12-09: created via API (32 variants verified live). Photos uploaded in dashboard 2026-12-09, verified byte-identical to local.
 # 2026-12-09: hoodie only (no pants), category melton-hoodies. 8 photos from the user (900x1200), exported 1200x1200 WebP.
@@ -53,7 +53,7 @@ hidden: false                 # dashboard-only: hide from store, direct link sti
 buy_now_text: "اطلب الآن — الدفع عند الاستلام"   # WI-11/D14 (matches the sticky bar), sent via API 2026-12-10, verified live
 is_one_page_checkout: true    # WI-09 2a, dashboard-only: "Purchase the product from the same page" (returned by GET /products/:id since 2026-12-10)
 is_checkout_before_description: true   # dashboard: "Make checkout form before product description"
-is_skip_cart: true            # dashboard: "Skip Cart". Off 2026-12-10 did not bring «أضف للسلة» back; live is still off + description rewritten, restore pending
+is_skip_cart: true            # dashboard: "Skip Cart" (the same-page form hides «أضف للسلة» even when off; tested 2026-12-10)
 is_fixed_bottom_buy: false    # dashboard: "Activate the Fixed Buy Button at the Bottom of the Page" (decide at B2, WI-10 F1)
 is_header_hidden: false
 is_free_shipping: false
