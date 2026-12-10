@@ -1,5 +1,6 @@
-/* RED Line storefront script (spec WI-10). Loaded from Header Code. Vanilla JS, product pages only.
-   F1 sticky order bar (mobile), F2 size-chart popup, F3 stock badge. Each feature quits silently if its anchors are missing.
+/* RED Line storefront script (spec WI-10, WI-12). Loaded from Header Code. Vanilla JS.
+   F1 sticky order bar (mobile), F2 size-chart popup, F3 stock badge (product pages only);
+   F4 phone check on every order form (product page and /checkout). Each feature quits silently if its anchors are missing.
    Source: store/theme/custom-assets/js/redline-custom.js */
 (function () {
   'use strict';
@@ -96,6 +97,60 @@
     var oos = (btn && btn.disabled) || (form && OOS.test(form.textContent || ''));
     b.hidden = !!oos;
   }
+
+  /* F4: phone check (WI-12). EasyOrders only checks for at least 11 characters, so 02..., 013..., 12-digit and
+     Arabic-digit numbers got through. Normalize, then block submit until the number is 01[0125] + 8 digits. */
+  var PHONE_RE = /^01[0125][0-9]{8}$/;
+  var PHONE_ERR = 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015';
+  var PHONES = 'input[name="phone"], input[name="phone_alt"]';
+  var setValue = (Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value') || {}).set;
+  function normPhone(v) {
+    return String(v || '').replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 0x0660; })
+      .replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 0x06F0; })
+      .replace(/[\s\-‎‏]/g, '');
+  }
+  function phoneErr(input, show) {
+    var box = input.closest('.relative') || input, e = box.parentNode && $('.rl-phone-err', box.parentNode);
+    if (!show) { if (e) e.remove(); input.removeAttribute('aria-invalid'); return; }
+    if (!e) {
+      e = el('p', 'rl-phone-err', PHONE_ERR);
+      e.setAttribute('role', 'alert');
+      e.style.cssText = 'color:#DC2626;font-size:14px;line-height:1.5;margin:6px 0 0;';
+      box.parentNode.insertBefore(e, box.nextSibling);
+    }
+    input.setAttribute('aria-invalid', 'true');
+  }
+  function onPhoneInput(ev) {
+    var t = ev.target;
+    if (!t || !t.matches || !t.matches(PHONES)) return;
+    var n = normPhone(t.value);
+    if (n !== t.value && setValue) { setValue.call(t, n); t.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (t.name === 'phone' && PHONE_RE.test(n)) phoneErr(t, false);
+  }
+  function phoneBlocks(form) {
+    var p = form && form.querySelector && form.querySelector('input[name="phone"]');
+    if (!p) return false;
+    var n = normPhone(p.value);
+    if (n !== p.value && setValue) { setValue.call(p, n); p.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (PHONE_RE.test(n)) { phoneErr(p, false); return false; }
+    phoneErr(p, true);
+    p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    p.focus({ preventScroll: true });
+    return true;
+  }
+  function stop(ev) { ev.preventDefault(); ev.stopImmediatePropagation(); ev.stopPropagation(); }
+  function onSubmit(ev) { if (phoneBlocks(ev.target)) stop(ev); }
+  function onClick(ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest('button, input[type="submit"]');
+    if (!b || !b.form || (b.type && b.type !== 'submit')) return;
+    if (phoneBlocks(b.form)) stop(ev);
+  }
+  // Capture listeners on window run before the store's own (React) handlers.
+  try {
+    window.addEventListener('input', onPhoneInput, true);
+    window.addEventListener('submit', onSubmit, true);
+    window.addEventListener('click', onClick, true);
+  } catch (e) {}
 
   function run() {
     queued = false;

@@ -27,8 +27,11 @@ fields:
   - key: email
     enabled: false             # off (D25)
 phone_validation:
-  # First test whether EasyOrders rejects invalid numbers (B5 test order). If not, add the check to redline-custom.js (WI-10).
+  # Tested 2026-12-10 (B5 dry run, writes blocked): EasyOrders only rejects fewer than 11 characters («هذا الحقل يجب ان
+  # يحتوي علي الاقل علي 11 ارقام»); 02.../013... prefixes, 12 digits and Arabic digits pass. So the check is in
+  # redline-custom.js F4 (product-page form and /checkout): normalizes digits/spaces on input, blocks submit with error_text.
+  # Governorate is a free-text field (no zones while shipping is free).
   pattern: "^01[0125][0-9]{8}$"
   normalize: "Arabic digits ٠-٩ to 0-9, strip spaces"
   error_text: "رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015"
-  status: pending_test
+  status: custom_js        # redline-custom.js F4; live after the JS re-upload
