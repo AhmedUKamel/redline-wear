@@ -55,6 +55,7 @@ shipping) is done from here.
 - `scripts/rendered-fonts.sh`: read-only headless-Chromium check of the fonts the live store actually renders, plus a mobile screenshot.
 - `scripts/mobile-menu-check.sh`: read-only check of the mobile menu and header on both domains (`LOCAL=1` previews local CSS/JS).
 - `scripts/category-thumbs.sh`: rebuilds the category thumbnails (600x600 webp + 1200 master) as collages of the real product photos.
+- `scripts/size-charts.sh`: rebuilds the 3 size-chart images (1200x1200 webp) from `store/catalog/size-charts/size-charts.yaml`, the single source for the size tables.
 - `scripts/hero-slides.sh`: rebuilds the homepage hero slides (1920x840 desktop, 900x1400 mobile) from product photos via headless Chromium; Cairo font files in `store/brand/assets/fonts/`.
 
 ## Store configuration (`store/`): local first, then sync
@@ -67,7 +68,7 @@ All store configuration and content is written here first, then moved to EasyOrd
 | `store/settings/` | general, store-info, seo, social-links, payment-methods, checkout-fields, thank-you-page, notifications |
 | `store/theme/` | `theme.yaml` (theme, 22-color palette, announcement bar, header, footer, typography), `header-code.html`, `ui-blocks/`, `custom-assets/` |
 | `store/home/` | `home-builder.yaml` (ordered homepage sections) and `media/` (slider, banners) |
-| `store/catalog/` | `categories/<slug>.yaml` + `images/`; `products/<slug>/` with `product.yaml`, `description.html`, `images/` |
+| `store/catalog/` | `categories/<slug>.yaml` + `images/`; `products/<slug>/` with `product.yaml`, `description.html`, `images/`; `size-charts/` (shared size data + chart images) |
 | `store/pages/` | `<slug>.yaml` + `<slug>.html` per page |
 | `store/shipping/` | `shipping.yaml` (price per governorate) |
 | `store/marketing/` | coupons, offers/bundles, pixels, funnels, landing pages |
@@ -501,3 +502,8 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-10: Repository published as `github.com/AhmedUKamel/redline-wear` (public). Full-history secret audit passed (gitleaks
   0 findings; `.env` and `private/` never tracked). One commit message reworded, file contents unchanged; branch renamed to `main`.
   Added README, CHANGELOG, LICENSE, NOTICE, SECURITY, secret-scan workflow, Cairo OFL; tags v0.1.0-v1.4.1 with releases.
+- 2026-12-10: Phase E specified (size charts, nothing changed live): owner charts replace the generated size data, hoodie M-3XL and
+  the other 4 products M-2XL, height column dropped, one size-chart image per piece (suits get 2) built by the new
+  `scripts/size-charts.sh` from `store/catalog/size-charts/size-charts.yaml` (images approved by the owner), size popup to show
+  both suit tables, hero slides 2-3 without «لحد 3XL», suits thumbnail badge removed. Decisions D44-D49; open point E-1
+  (crewneck M/L weights overlap).

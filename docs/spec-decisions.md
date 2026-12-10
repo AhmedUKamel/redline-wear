@@ -92,3 +92,13 @@ Price notes kept for later: hoodie 2 pcs w/ 15% off 2nd = 1,571; cross-sell add-
 | D41 | Store phone | **Changed to +201129236728** everywhere (Store Info phone, return policy, exchange page). The number **has WhatsApp** (owner). **Footer WhatsApp icon added** linking `wa.me/201129236728` (owner) |
 | D42 | Mobile menu "shows no categories" | Root cause: empty header text colour (dark text on dark drawer). **Fix:** palette `hd_text #FFFFFF` + «بحث» label + 44 px ☰ tap area |
 | D43 | Shipping | **Flat 100 EGP** for all governorates; **free for orders ≥ 1,500 EGP**; **announced in the announcement bar**. Replaces D27 (free everywhere) and D30 (not advertised). Price and bar line go live only with a working threshold |
+
+## Round 12: size charts (2026-12-10)
+| # | Point | Decision |
+|---|---|---|
+| D44 | Size range | **Hoodie M–3XL; the other 4 products M–2XL** (the hoodie tracksuit too: its pants stop at 2XL). Replaces D20 for those 4 |
+| D45 | Size data | **The owner's 3 charts replace the generated data** (D35/D37). The height column is dropped (not in the charts). Crewneck M/L weight overlap is open point E-1 |
+| D46 | Size-chart images | **One template for the 3 charts**, regenerated in the brand style with the website's names; 1 image on single products, 2 on suits (top + pants), last in the gallery; **approved 2026-12-10** |
+| D47 | Suits tables | **Two tables** (top + pants), each with its own weight column; the size popup shows both |
+| D48 | Hero sublines | Slides 2–3 go back to the sublines without «لحد 3XL» |
+| D49 | Suits thumbnail badge | **Removed**; the homepage saving banner carries the saving message. Replaces D9 |

@@ -1,0 +1,52 @@
+# Size charts (WI-23, D44-D47): the single source for the chart images and the description tables.
+# Shared by the 5 products: hoodie -> melton-oversized-hoodie (+ hoodie tracksuit, top only up to 2XL),
+# crewneck -> melton-crewneck-sweatshirt (+ crewneck tracksuit), sweatpants -> melton-wide-leg-sweatpants (+ both tracksuits).
+# Values come from the owner's 3 charts (2026-12-10). Images: scripts/size-charts.sh -> images/size-chart-<key>.webp.
+# Image upload is a dashboard step; record the URL in remote_url after upload.
+_sync: { method: dashboard, route: "Products > (any) > Images (upload once, reuse the URL)", remote_id: null, status: ready, last_synced: null }   # images approved 2026-12-10, upload pending (E2)
+_open: [crewneck_weights_m_l]
+_assumptions:   # local_only
+  crewneck_weights_m_l: >-
+    The owner's crewneck chart has M 65-75 kg and L 70-85 kg (they overlap by 5 kg). Kept as given until the owner confirms.
+
+charts:
+  hoodie:
+    title_word: "الهودي"                 # «جدول مقاسات الهودي»
+    kicker: "MELTON OVERSIZED HOODIE"
+    garment: hoodie
+    columns: ["المقاس", "العرض", "الطول", "الوزن المناسب"]
+    desc_columns: ["المقاس", "عرض الهودي", "طول الهودي", "الوزن المناسب"]
+    rows:
+      - ["M",   58, 68, "من 55 إلى 70 كجم"]
+      - ["L",   60, 70, "من 70 إلى 85 كجم"]
+      - ["XL",  62, 72, "من 85 إلى 100 كجم"]
+      - ["2XL", 64, 74, "من 100 إلى 110 كجم"]
+      - ["3XL", 66, 76, "من 110 إلى 120 كجم"]
+    notes: ["العرض يُقاس من تحت الإبط إلى تحت الإبط", "ملحوظة: المقاسات ± 1 سم"]
+    remote_url: null
+  crewneck:
+    title_word: "السويت شيرت"
+    kicker: "MELTON CREWNECK SWEATSHIRT"
+    garment: crewneck
+    columns: ["المقاس", "العرض", "الطول", "الوزن المناسب"]
+    desc_columns: ["المقاس", "عرض السويت شيرت", "طول السويت شيرت", "الوزن المناسب"]
+    rows:
+      - ["M",   58, 64, "من 65 إلى 75 كجم"]
+      - ["L",   60, 66, "من 70 إلى 85 كجم"]
+      - ["XL",  62, 68, "من 85 إلى 100 كجم"]
+      - ["2XL", 64, 70, "من 100 إلى 120 كجم"]
+    notes: ["العرض يُقاس من تحت الإبط إلى تحت الإبط", "ملحوظة: المقاسات ± 1 سم"]
+    remote_url: null
+  sweatpants:
+    title_word: "السويت بانتس"
+    kicker: "MELTON WIDE-LEG SWEATPANTS"
+    garment: sweatpants
+    columns: ["المقاس", "عرض الوسط", "الطول", "الوزن المناسب"]
+    desc_columns: ["المقاس", "عرض وسط البنطلون", "طول البنطلون", "الوزن المناسب"]
+    rows:
+      - ["M",   58, 102, "من 60 إلى 75 كجم"]
+      - ["L",   60, 104, "من 75 إلى 90 كجم"]
+      - ["XL",  62, 106, "من 90 إلى 105 كجم"]
+      - ["2XL", 64, 108, "من 105 إلى 120 كجم"]
+    notes: ["الطول يُقاس من الوسط لآخر الرجل", "ملحوظة: المقاسات ± 1 سم"]
+    remote_url: null

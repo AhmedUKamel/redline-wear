@@ -13,6 +13,7 @@ product_image: { size_px: [1200, 1200], ratio: "1:1", min_count: 3, background: 
 product_video: { format: mp4, max_mb: 20 }
 trust_icon:  { size_px: [96, 96], format: png, background: transparent, color: "#DC2626", master: svg }  # shown at 26px by redline-custom.css
 category_thumb: { size_px: [600, 600], ratio: "1:1" }
+size_chart:  { size_px: [1200, 1200], ratio: "1:1", format: webp, note: "WI-23: last gallery image(s), shared by the products, built by scripts/size-charts.sh" }
 slider_desktop: { size_px: [1920, 840], format: webp, note: "sharp theme: 16:7 box, min-height 420px, object-fit cover; header overlays the top ~92px (checked 2026-12-09)" }
 slider_mobile:  { size_px: [900, 1400], format: webp, note: "sharp theme: 9:14 box at <=768px (mobile_image via <picture>), header overlays the top (checked 2026-12-09)" }
 banner:      { size_px: [1920, 600], format: webp, note: "platform banner (not the theme): full width, height from the image ratio, no crop (checked 2026-12-10)" }

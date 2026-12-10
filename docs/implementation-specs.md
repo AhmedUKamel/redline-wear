@@ -472,7 +472,7 @@ intros for «قطن» and fix via dashboard if found). `product.yaml fabric` fil
 ### Final acceptance (whole project)
 - [ ] No demo content anywhere on the store.
 - [ ] Every claim (fabric, inspection, exchange, delivery, savings) matches §WI-15 and real prices.
-- [ ] Mobile product page: red buy button, sticky order bar, size popup with height, stock badge, sizes M–3XL.
+- [ ] Mobile product page: red buy button, sticky order bar, size popup, stock badge, sizes M–3XL (hoodie) or M–2XL (the other 4, phase E).
 - [ ] Order possible on the product page or landing page without `/checkout` (or a documented reason why not).
 - [ ] Checkout: 4 required + 3 optional fields, COD only, shipping free.
 - [ ] Homepage order: hero → trust → categories → suits saving + suits → collection (fabric section: open point I-3).
@@ -622,3 +622,159 @@ All done and verified 2026-12-10. WI-22 used path 2a: an automatic free-shipping
 | D8 | WI-22 bar | Announcement line «🚚 شحن مجاني للطلبات فوق 1,500 ج.م» | Dashboard Home Builder | Approval; D7 verified |
 | D9 | WI-22 test | 2 test orders (949 / 1,698), read via API, cancel | Phone + API | Owner places; approval to cancel |
 | D10 | all | Verify both domains, `synced`, change log, commit `store: phase D` | — | — |
+
+## Phase E: size charts (2026-12-10)
+
+Owner request 2026-12-10: replace the generated size data (D35/D37) with the owner's 3 charts (hoodie, crewneck sweatshirt,
+wide-leg sweatpants), limit 3XL to the hoodie, add a size-chart image to every product, update every area that mentions the
+size range, and remove the red badge from the suits thumbnail. Decisions D44–D49 in `spec-decisions.md` Round 12. Same rules
+as phases A–D: local file first → diff → approval per change → apply → verify on both domains → `synced` → change log → commit.
+
+| WI | Work item | Decision | Sync | Status |
+|---|---|---|---|---|
+| WI-23 | Size range + new size tables + size-chart images on all 5 products | D44, D45, D46, D47 | Dashboard upload + API (full-object PATCH) | Images approved, not applied |
+| WI-24 | Size popup (WI-10 F2) shows every table of a product (suits have 2) | D47 | Dashboard upload + Header Code | Not started |
+| WI-25 | Hero slides 2–3: drop «مقاسات لحد 3XL» | D48 | Local image + dashboard upload | Not started |
+| WI-26 | Suits category thumbnail without the «الأكثر توفيرًا» badge | D49 | Local image + dashboard upload | Not started |
+
+### Source data (owner charts, 2026-12-10)
+Single source: `store/catalog/size-charts/size-charts.yaml`. The images and the description tables are both built from it;
+if a value changes, edit the YAML, re-run `scripts/size-charts.sh`, and update the 5 descriptions.
+
+**Hoodie** (M–3XL). Width is measured armpit to armpit.
+
+| المقاس | عرض الهودي | طول الهودي | الوزن المناسب |
+|---|---|---|---|
+| M | 58 سم | 68 سم | من 55 إلى 70 كجم |
+| L | 60 سم | 70 سم | من 70 إلى 85 كجم |
+| XL | 62 سم | 72 سم | من 85 إلى 100 كجم |
+| 2XL | 64 سم | 74 سم | من 100 إلى 110 كجم |
+| 3XL | 66 سم | 76 سم | من 110 إلى 120 كجم |
+
+**Crewneck sweatshirt** (M–2XL). Width is measured armpit to armpit. Lengths are 4 cm shorter than the old table (64–70, was 68–74).
+
+| المقاس | عرض السويت شيرت | طول السويت شيرت | الوزن المناسب |
+|---|---|---|---|
+| M | 58 سم | 64 سم | من 65 إلى 75 كجم ⚠ |
+| L | 60 سم | 66 سم | من 70 إلى 85 كجم ⚠ |
+| XL | 62 سم | 68 سم | من 85 إلى 100 كجم |
+| 2XL | 64 سم | 70 سم | من 100 إلى 120 كجم |
+
+⚠ Open point E-1: M and L overlap (70–75 kg fits both). Kept exactly as the owner's chart until confirmed (`size-charts.yaml _open`).
+
+**Wide-leg sweatpants** (M–2XL). Same values as the live table, without 3XL.
+
+| المقاس | عرض وسط البنطلون | طول البنطلون | الوزن المناسب |
+|---|---|---|---|
+| M | 58 سم | 102 سم | من 60 إلى 75 كجم |
+| L | 60 سم | 104 سم | من 75 إلى 90 كجم |
+| XL | 62 سم | 106 سم | من 90 إلى 105 كجم |
+| 2XL | 64 سم | 108 سم | من 105 إلى 120 كجم |
+
+What differs from the live tables: the «الطول المناسب» (height) column is removed (not in the owner's charts, D45); hoodie
+weights change (55–70 … 110–120); crewneck lengths and weights change; 3XL rows stay only on the hoodie. Column order follows
+the charts: size, width, length, weight. Names follow the website: «الهودي», «السويت شيرت», «السويت بانتس» / «البنطلون»
+(the owner's draft charts said «الكرونيك» and «شروال وايد ليج», which the store does not use).
+
+### Size-chart images (D46)
+`scripts/size-charts.sh` → `store/catalog/size-charts/images/size-chart-{hoodie,crewneck,sweatpants}.webp` (+ `-master.png`).
+One template for all three: 1200x1200 (1:1, same as the product photos, so the gallery does not jump), charcoal `#111111`
+with a faint diagonal stripe, red `#DC2626` corner accents, white RED Line logo top-left, English kicker top-right, title
+«جدول مقاسات <red>…</red>», flat garment drawing with the measured lines (العرض/الطول, or عرض الوسط/الطول for the pants),
+2 note pills (how it is measured; «ملحوظة: المقاسات ± 1 سم»), and the full-width table (red header row, red size column).
+Cairo only. webp ≈ 60 KB each. Approved by the owner before this spec was committed.
+
+| Product | Gallery images added (last, in this order) | Sizes | Variants before → after |
+|---|---|---|---|
+| melton-oversized-hoodie | hoodie chart | M–3XL (unchanged) | 40 → 40 |
+| melton-crewneck-sweatshirt | crewneck chart | M–2XL | 25 → 20 |
+| melton-wide-leg-sweatpants | sweatpants chart | M–2XL | 30 → 24 |
+| melton-oversized-hoodie-tracksuit | hoodie chart, sweatpants chart | M–2XL | 30 → 24 |
+| melton-crewneck-sweatshirt-tracksuit | crewneck chart, sweatpants chart | M–2XL | 20 → 16 |
+
+The hoodie tracksuit stops at 2XL because its pants stop at 2XL (one size selector covers both pieces, as today). Each image is
+uploaded **once** in the dashboard (on its single-piece product) and the suits reuse the same `files.easy-orders.net` URL through
+the API. In `product.yaml` the chart is listed in `images` by its shared path `../../size-charts/images/size-chart-<key>.webp`
+(the only shared media; each URL is recorded once, in `size-charts.yaml remote_url`).
+
+### WI-23: product updates (D44–D47)
+One full-object `PATCH /products/:id` per product (5 calls, one approval each), body built from a fresh `GET` (drop
+`created_at`, `updated_at`, `parsed_categories`), existing variant ids kept for the sizes that stay.
+
+**Changes per product:**
+1. **Sizes:** 4 products drop the 3XL size option and its variants (one per colour). The hoodie keeps M–3XL. Prices, colours,
+   colour order and Advanced Settings unchanged.
+2. **Images:** chart image(s) appended after the colour photos (table above). Thumb and colour photos unchanged.
+3. **Description:** features bullet «المقاسات: M، L، XL، 2XL» (hoodie: «… 2XL، 3XL»); the size section is rebuilt from
+   `size-charts.yaml` in the bold-first-row format (no `<thead>`, the dashboard editor keeps it):
+   ```html
+   <h3>جدول المقاسات</h3>
+   <table>
+     <tbody>
+       <tr><td><strong>المقاس</strong></td><td><strong>عرض الهودي</strong></td><td><strong>طول الهودي</strong></td><td><strong>الوزن المناسب</strong></td></tr>
+       <tr><td>M</td><td>58 سم</td><td>68 سم</td><td>من 55 إلى 70 كجم</td></tr>
+       …
+     </tbody>
+   </table>
+   <p>عرض الهودي يُقاس من تحت الإبط إلى تحت الإبط.</p>
+   <p>ملحوظة: المقاسات ± 1 سم. لو وزنك بين مقاسين، اختار المقاس الأكبر لو بتحب اللبس الواسع.</p>
+   <p>وصورة جدول المقاسات موجودة في آخر صور المنتج.</p>
+   ```
+   **Suits (D47):** two tables under one «جدول المقاسات» heading, each with its own caption paragraph
+   `<p><strong>الهودي</strong></p>` (or `<p><strong>السويت شيرت</strong></p>`) then `<p><strong>البنطلون</strong></p>`, each table
+   with its own weight column (the top and pants weight ranges differ). The pants table on the suits has 4 rows (M–2XL).
+4. Everything else in the description (English subtitle, saving line on suits, features) unchanged.
+
+**Removing variants:** sending the full object without the 3XL variants and without the 3XL prop has not been tried yet
+(adding variants this way is proven). The first PATCH (E4, `melton-crewneck-sweatshirt`) is the pilot: right after it,
+`GET /products/:id` must show 20 variants, no 3XL, and the 20 old variant ids. If the 3XL variants are still there, stop:
+remove the 3XL option in the dashboard instead, then send a full PATCH to restore the description (a dashboard save rewrites it).
+No open order uses 3XL (only cancelled test orders exist); a 3XL item left in a visitor's cart would fail at checkout.
+
+**Local files:** `product.yaml` (variations, variants, `images`, `remote_urls`; the hoodie tracksuit closes
+`_open: size_guide_images`), `description.html`. `_sync.status: changed` → `synced` after verification.
+**Accept (per product):** API: sizes in order (M→2XL, hoodie M→3XL), variant count as in the table, old variant ids kept,
+prices/colours/thumb/colour photos/categories/Advanced Settings unchanged, chart URLs last in `images`. Live at 390 and 1440 px on
+both domains: size buttons, chart image(s) in the gallery and opening full size, description table(s) with a bold header row,
+no «3XL» on the 4 products.
+
+### WI-24: size popup with every table (D47)
+`redline-custom.js` F2 copies only the first `.product_description table`; on the suits it would show only the top table.
+Change: copy every table in the description, each preceded by its caption (the `<p><strong>` just before it, if any), stacked
+in the popup. Single products are unchanged (one table, no caption). The CSS rule that shrinks 6+ column tables on phones
+(WI-11) no longer matches anything (all tables now have 4 columns); remove it in the same upload.
+Ships before WI-23 on the suits (works with one or two tables). Preview with `LOCAL=1`, upload both files, update Header Code,
+verify byte-identical on both domains, `mobile-menu-check.sh` and the product-page regression (buy button, badge, popup,
+sticky bar, phone check, add-to-cart) on all 5 products.
+
+### WI-25: hero sublines (D48)
+Slides 2 (hoodies) and 3 (sweatpants) say «ألوان كتير ومقاسات لحد 3XL»; after WI-23 only the hoodie reaches 3XL. Rebuild
+them with the default sublines of `scripts/hero-slides.sh` (no `SIZES_3XL`): «هودي وسويت شيرت أوفر سايز بألوان كتير تناسب كل ذوق»
+and «قَصّة واسعة مريحة، وخامة ميلتون مبطنة ضد الوبر». Remove the `SIZES_3XL` switch from the script. Slide 1 unchanged.
+4 images re-uploaded in the Home Builder; verify byte-identical from a rendered page on both domains (the slider loads
+client-side), links unchanged, 390 and 1440 px. Ship together with or after the WI-23 PATCHes.
+
+### WI-26: suits thumbnail without the badge (D49)
+The suits saving banner on the homepage already carries the saving message, so the «الأكثر توفيرًا» tag on the
+`melton-tracksuits` thumbnail is removed: drop `--badge "الأكثر توفيرًا"` from its `build` line in `scripts/category-thumbs.sh`
+(keep the option for later use), rebuild, upload in the dashboard, verify byte-identical via `GET /categories/:id`, on the
+category page and in the homepage tiles on both domains at 390 and 1440 px (the custom domain can serve the old thumb for about
+a minute). The hoodies and sweatpants thumbnails do not change.
+
+### Other places checked (no change needed)
+Category intros and SEO texts say «مقاسات متعددة» (no range); suits saving banner, trust bar, announcement bar, policies and
+WhatsApp templates mention no size. Not changed.
+
+### Phase E steps (one approval per step)
+| Step | WI | Change | Where | Needs |
+|---|---|---|---|---|
+| E1 | all | Images approved; local edits: 5 `product.yaml` + `description.html`, JS/CSS (WI-24), hero script, thumbs script | Local | Owner approved the images |
+| E2 | WI-23 | Upload the 3 chart images, one per single-piece product, as the last gallery image; record URLs, check byte-identical | Dashboard (owner) | Approval |
+| E3 | WI-24 | Popup JS/CSS upload + Header Code | Dashboard upload | Approval |
+| E4 | WI-23 | Pilot PATCH `melton-crewneck-sweatshirt` (3XL removed, chart, description); check the variant removal | API | Approval |
+| E5 | WI-23 | PATCH the other 4 products (one approval each) | API | Approval; E4 passed |
+| E6 | WI-25 | Hero slides 2–3 rebuilt and uploaded | Dashboard Home Builder | Approval |
+| E7 | WI-26 | Suits thumbnail without badge uploaded | Dashboard category | Approval |
+| E8 | all | Verify both domains (API + 390/1440 px), `synced`, change log, commit `store: phase E` | — | — |
+
+Phase-C acceptance line «sizes M–3XL» now reads: hoodie M–3XL, the other 4 products M–2XL.
