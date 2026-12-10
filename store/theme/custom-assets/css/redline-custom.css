@@ -109,3 +109,20 @@ header:has(> .checkout_header) { background: #111111 !important; border-color: #
 
 /* Cart drawer «متابعة التسوق»: the platform colors it with the store's Website Color (#FFFFFF), white on white. */
 [data-cart="continue-shopping"] { color: #111111 !important; }
+
+/* Category intro (static content): the theme shows it as grey 12px text against the header and the screen edge.
+   Styled as a light card with a red accent line, readable size, spaced from the header and the page title. */
+main.collection_container > .ql-editor {
+  box-sizing: border-box; margin: 20px 12px 8px !important; padding: 14px 18px !important;
+  background: #F5F5F5; border-inline-start: 4px solid #DC2626; border-radius: 6px;
+  font-family: Cairo, sans-serif; text-align: start;
+}
+main.collection_container > .ql-editor p {
+  margin: 0 !important; padding: 0 !important; font-size: 14px !important; line-height: 1.85 !important; color: #333333 !important;
+}
+main.collection_container > .ql-editor p + p { margin-top: 6px !important; }
+main.collection_container > .ql-editor strong { color: #111111 !important; font-weight: 700; }
+@media (min-width: 1024px) {
+  main.collection_container > .ql-editor { max-width: none; margin: 28px 12px 12px !important; padding: 18px 24px !important; }
+  main.collection_container > .ql-editor p { font-size: 16px !important; }
+}

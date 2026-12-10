@@ -487,3 +487,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   drawer. Fixed in `redline-custom.css` (`#111111`), previewed with a simulated cart. Upload pending; `assets.yaml` `ready`.
 - 2026-12-10: Cart color fix live: the owner uploaded the CSS and updated Header Code. Byte-identical on both domains, and
   «متابعة التسوق» renders `#111111` in the cart drawer (simulated cart, 390 px). `assets.yaml` `synced`.
+- 2026-12-10: Category intro (static content) was shown as grey 12px text against the header and screen edge. `redline-custom.css` now
+  styles it (`main.collection_container > .ql-editor`) as a light card with a red accent line, 14/16 px dark text, spaced from header
+  and title. Previewed locally on the category pages at 390 and 1440 px; mobile menu check passes. Upload pending; `assets.yaml` `ready`.
