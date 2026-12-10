@@ -374,3 +374,14 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   spec error text). Re-uploaded and linked in Header Code; byte-identical and verified on both domains. The owner placed test order #1 on a
   phone (hoodie, 849 EGP, no shipping charge, `cod`, all 7 fields stored incl. maps link, alt phone, notes; no `/checkout` step). Cancelled via API
   with user approval (`canceled`, private note «test»). `checkout-fields.yaml`, `payment-methods.yaml`, `assets.yaml` `synced`. Next is B6.
+- 2026-12-10: Phase B6: phase B verified end to end (read-only). Custom domain and native URL serve identical settings (197 keys,
+  0 differences); http and www redirect 301 to https apex. Local vs live: theme (22 palette keys, 50 theme_data keys, announcement,
+  header/footer config, theme files), Header Code and both custom files (CSS/JS byte-identical) match. API: 4 categories (position,
+  header flag, hidden, thumbs) and 5 products (price, categories, variant counts) match local. Rendered on both domains at 390 and
+  1440 px with every non-GET request blocked: home order hero (3 slides, links to the 3 categories) -> trust bar (4 icons) ->
+  categories (suits / hoodies / sweatpants) -> suits saving banner -> «الأطقم الكاملة» -> «تشكيلة الشتاء» grid, all 12 home
+  images match `home-builder.yaml`; on all 5 products the red «اطلب الآن الدفع عند الاستلام» button, stock badge, size popup
+  (opens with the table, closes), sticky bar after scrolling past the form, free shipping, no «أضف للسلة»; only Cairo loads, no
+  «قطن» / «الأكثر مبيعًا» / demo text. Policy pages 200, demo pages 410. The only console error («n») is thrown by the platform's
+  minified code while the test tab leaves a page with its analytics POSTs blocked; a fresh page load has none. Phase B closed;
+  next is phase C (C1 product PATCHes; C2 waits for open point I-4).
