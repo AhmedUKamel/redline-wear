@@ -15,6 +15,7 @@ photographs, or the store's marketing and policy copy, including the files in:
   store/settings/store-info.yaml
   reports/
   docs/reference/
+  .github/social-preview.png
 
 These are (c) 2026 RED Line, all rights reserved, and may not be reused without
 written permission.
