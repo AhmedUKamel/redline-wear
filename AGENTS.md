@@ -403,3 +403,15 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   the sweatpants line drops the fabric phrase, which stays on the trust bar and product pages). Slide 1 unchanged. The 4 images were
   uploaded in the Home Builder and verified byte-identical on both domains (the slider loads client-side: read it from a rendered
   page, not the HTML), links unchanged, checked at 390 and 1440 px. `home-builder.yaml` `synced`.
+- 2026-12-10: Phase C4 final audit (read-only, every non-GET request blocked in the browser). Cloudflare: token active, the 2 apex/www
+  CNAMEs unchanged, SSL Full, Always Use HTTPS on; http and www redirect 301 to https apex. Custom domain and native URL serve
+  identical settings (197 keys, 0 differences). Local vs live, 267 checks, 0 differences: 4 categories (name, slug, position, header
+  flag, hidden, thumb, intro text), 5 products (price, categories, thumb + images in order, Advanced Settings, buy text, colour/size
+  props in order, 25-40 variants with prices, description HTML), Store Settings, SEO, theme (palette, announcement, header/footer
+  links, 50 theme_data keys, theme files), Header Code, custom CSS/JS byte-identical. All 45 uploaded images match local
+  (41 byte-identical, 4 trust PNGs pixel-identical after the server re-encode). Rendered on both domains at 390 and 1440 px: home
+  (all 12 home images, trust texts) and all 5 products (red «اطلب الآن — الدفع عند الاستلام» button, sizes M-3XL, stock badge,
+  7-field form, size popup with 3XL that fits and closes, sticky bar on mobile only); only Cairo loads; no «قطن» / «الأكثر مبيعًا» /
+  «أضف للسلة» / demo text. Policy pages 200, demo pages and old slugs 410. Console error «n» appears only after leaving a page with
+  blocked analytics POSTs; fresh loads have none. Still open: C2 pixels/CAPI (I-4), C3 reviews (first deliveries), fabric banner
+  (I-3), social links, and the throttled-4G load-time measurement from the final acceptance list.
