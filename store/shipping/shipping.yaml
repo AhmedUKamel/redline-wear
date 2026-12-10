@@ -1,7 +1,7 @@
 # Shipping (API: PATCH /shipping, dashboard #/shipping). Prices per governorate.
 # Spec: WI-22 (D43): flat 100 EGP (Store Settings Shipping Price), free from 1,500 EGP (marketing/coupons.yaml).
 # Zone prices may come later: fill governorates, then PATCH /shipping (separate approval).
-_sync: { method: api, route: "PATCH /shipping", status: ready, last_synced: "2026-12-10" }  # no API call: matches live (default_shipping_price 0, verified via live-settings.py)
+_sync: { method: api, route: "PATCH /shipping", status: synced, last_synced: "2026-12-10" }  # no API call: matches live (default_shipping_price 0, verified via live-settings.py)
 country: "EG"          # [not public]
 is_active: true
 shipping_company_integration: false   # dashboard-only

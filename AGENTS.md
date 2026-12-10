@@ -447,4 +447,9 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   shows the Store Info phone (new number) and email. `theme.yaml` `synced`. WI-20 closed. Next: D6 (find a free-shipping threshold).
   Headless checks that block writes must still allow `OPTIONS`: blocking CORS preflights hides the footer and homepage product
   sections.
+- 2026-12-10: Phase D6+D7 (WI-22): `#/shipping` has no threshold; the native rule is an automatic free-shipping discount (Marketing
+  Tools → Coupons, «شحن مجاني فوق 1500», min order 1,500). Owner created it, turned coupons on and set Default Shipping Cost 0 -> 100.
+  Verified on both domains (hoodie page, 390 px): 1 piece 849 + 100 = 949, 2 pieces 1,698 with free shipping. Side effect: a
+  discount-code box now shows on the order form (no codes exist). `general.yaml`, `shipping.yaml`, `coupons.yaml` `synced`.
+  Next: D8 (announcement line), D9 (test orders).
 

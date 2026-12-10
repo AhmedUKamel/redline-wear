@@ -63,7 +63,12 @@ typography need custom CSS (upload via `#/upload-assets`, link from header code)
 **Free-shipping threshold: `#/shipping` has none (owner screenshots, 2026-12-10, dashboard v2.4.54).** Three tabs: Shipping
 settings (enable toggle, currently **off**, and country), Shipping cities (price per city, needs the toggle on), Shipping Options
 (customer-chosen methods: active, default, icon, name, description, price, position; no minimum order or quantity; the chosen
-option's price replaces the city price). An option priced 0 is not a threshold: any customer could pick it. Still to check: Apps.
+option's price replaces the city price). An option priced 0 is not a threshold: any customer could pick it.
+
+**Threshold that works: Marketing Tools → Coupons → Add Discount → Free shipping** (live 2026-12-10). Automatic discount + minimum
+order value; «Free shipping if shipping cost is less than» must be above the shipping price (0 = never applies). It does nothing
+until **Activate Coupons for Your Store** is on, which also adds a discount-code box to the order form. The storefront computes it with
+`POST api.easy-orders.net/api/v1/coupons/validate` (calculation only): headless checks must let that one POST through.
 
 ## 5. Operations
 | Area | Route | What you can do | Sync | Local file |

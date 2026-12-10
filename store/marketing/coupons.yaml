@@ -1,5 +1,5 @@
 # Coupons (dashboard Marketing Tools -> Coupons -> Add Discount). Dashboard-only.
-_sync: { method: dashboard, route: "Marketing Tools -> Coupons", status: ready, last_synced: "" }
+_sync: { method: dashboard, route: "Marketing Tools -> Coupons", status: synced, last_synced: "2026-12-10" }
 coupons: []
 # WI-22 (D43): automatic discount, no code.
 automatic_discounts:
@@ -12,7 +12,7 @@ automatic_discounts:
     combine_with: []
     starts: "2026-12-10"                # 18:20 Africa/Cairo
     ends: ""
-    # 2026-12-10: saved in the dashboard (owner). Activation not confirmed: public /coupons/settings says "record not found".
+    # 2026-12-10: live, coupons activated for the store. Verified on both domains: 1 hoodie shipping 100, 2 hoodies free.
 #  - code: ""
 #    type: ""          # percent | fixed (confirm options in dashboard)
 #    value: null
