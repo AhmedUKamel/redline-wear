@@ -463,3 +463,8 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   bar, free-shipping announcement, footer WhatsApp link, new phone number, only Cairo. Mobile menu check passes, custom CSS/JS
   byte-identical, policy pages 200, http/www 301. The only console error is the known «n». Phase D closed. Open: hide the discount-code
   box (owner undecided), pixels/CAPI (I-4), reviews, fabric banner (I-3), social links, throttled-4G load-time measurement.
+- 2026-12-10: Add-to-cart on product pages (owner request: both the form and «أضف للسلة»): the owner turned «Skip Cart» off on
+  `melton-oversized-hoodie`; the button still does not show (the same-page form hides it). The dashboard save also rewrote the
+  description (numbered list over the text, right alignment lost). Form, buy button, badge, size popup and sticky bar still work.
+  Restore (description + Skip Cart on) pending approval; `product.yaml` `changed`.
+

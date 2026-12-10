@@ -120,6 +120,10 @@ the storefront JS bundle, the theme docs (`developers-docs.easyorders.ai/themes/
 - Known styling gaps (fixed by CSS in WI-10): the button above the form has no background, the form button text is black
   instead of white, and the quantity counter appears twice (once outside the form, once inside as «عدد القطع»). Fixed 2026-12-10 in `redline-custom.css` (WI-10); the theme's own `!important` rules need `!important` + longer selectors to beat.
 
+- **Tested 2026-12-10:** with the same-page form on, turning «Skip Cart» off does **not** bring «أضف للسلة» back (hoodie, both
+  domains, 390 and 1440 px). Saving a product in the dashboard also rewrites its description in the editor (bullets become an
+  `<ol>` that renders numbered over the text, right alignment lost), so change product settings by full-object API `PATCH`.
+
 ## 9. Homepage sections and categories (WI-08 findings, 2026-12-10)
 - The Home Builder section config is public: `GET https://api.easy-orders.net/api/v1/pages/home` (storefront, read-only).
   Types: `slider`, `banner`, `categories`, `products-list` (carousel), `products-grid`, `features-products`, `custom-home-section`.
