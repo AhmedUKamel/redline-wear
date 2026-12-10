@@ -508,7 +508,8 @@ the number has WhatsApp, so the policy line «كلمنا على واتساب» s
 | 3 | Page `exchange-return-policy`, last bullet | `pages/exchange-return-policy.html` | Yes (2 hits in page HTML) | Dashboard `#/simple-pages` |
 | 4 | Approved text quoted in this spec §WI-15 | `docs/implementation-specs.md` | No | Local edit |
 
-Not affected (checked): home and product page HTML, footer (no phone rendered; `footer_phone_label` exists but no phone shows),
+Not affected (checked): home and product page HTML (the footer «تواصل معنا» column, loaded client-side, shows the Store Info phone
+and email, so it follows #1; corrected 2026-12-10),
 theme settings, `operations/whatsapp-templates.md` (no number in it), announcement bar, Header Code.
 
 **Footer WhatsApp icon (approved by the owner 2026-12-10):** theme footer social link

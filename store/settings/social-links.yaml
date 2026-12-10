@@ -9,3 +9,4 @@ linkedin:  { url: "", active: false }
 tiktok:    { url: "", active: false }
 youtube:   { url: "", active: false }
 # Theme footer also supports snapchat and whatsapp (see theme/theme.yaml footer.social)
+# WhatsApp is set there (D41), not on this dashboard page.

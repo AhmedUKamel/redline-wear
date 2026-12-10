@@ -16,7 +16,7 @@ palette:       # from remote 2026-12-08. hex colors; empty = theme default. Name
   ann_bg: "#111111"             # announcement bar background
   ann_text: "#FFFFFF"           # announcement bar text
   ft_bg: "#111111"              # footer background
-  ft_text: ""                   # footer text
+  ft_text: "#FFFFFF"   # set by the owner 2026-12-10, verified live
   buy_btn_bg: "#DC2626"         # WI-01 (D1), synced 2026-12-10: buy button background
   buy_btn_text: "#FFFFFF"
   buy_btn_border: "#DC2626"
@@ -58,7 +58,8 @@ footer:
   logo: ""
   categories: [melton-tracksuits, melton-hoodies, melton-sweatpants]   # from remote 2026-12-09 (Shop column)
   pages: [exchange-return-policy, shipping-policy]   # WI-15 (A8), synced 2026-12-10: «روابط مهمة» column, verified on both domains
-  social: []                    # - { type: facebook|instagram|twitter|linkedin|tiktok|youtube|snapchat|whatsapp, url: "" }
+  social:                       # types: facebook|instagram|twitter|linkedin|tiktok|youtube|snapchat|whatsapp
+    - { type: whatsapp, url: "https://wa.me/201129236728" }   # WI-20 (D5), synced 2026-12-10, verified on both domains
   payment_img: ""               # payment methods image
 
 # Custom-theme settings ("sharp" theme_data). Labels: CHANGE = Arabic translation of the live English text

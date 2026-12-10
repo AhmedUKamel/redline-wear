@@ -441,3 +441,10 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-10: Phase D4 (WI-20): the `exchange-return-policy` page contact bullet changed to `01129236728` (spec §WI-15 quote
   updated). Verified on both domains: page HTML has the new number and not the old one, all 5 bullets match local. Page `synced`.
   Next: D5 (footer WhatsApp icon).
+- 2026-12-10: Phase D5 (WI-20): footer WhatsApp icon `https://wa.me/201129236728` added in the theme footer; the owner also set palette
+  `ft_text` to `#FFFFFF` (was empty, same look). Verified: custom domain and native URL identical, palette / 50 theme_data keys /
+  announcement match local, icon visible and white at 390 and 1440 px (home + product), opens in a new tab, only Cairo. The footer also
+  shows the Store Info phone (new number) and email. `theme.yaml` `synced`. WI-20 closed. Next: D6 (find a free-shipping threshold).
+  Headless checks that block writes must still allow `OPTIONS`: blocking CORS preflights hides the footer and homepage product
+  sections.
+
