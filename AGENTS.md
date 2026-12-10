@@ -453,3 +453,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   discount-code box now shows on the order form (no codes exist). `general.yaml`, `shipping.yaml`, `coupons.yaml` `synced`.
   Next: D8 (announcement line), D9 (test orders).
 
+- 2026-12-10: Phase D8 (WI-22): announcement line «🚚 شحن مجاني للطلبات فوق 1,500 ج.م» added, first of 4 (it was saved last at first,
+  then moved). Verified on both domains: lines match `theme.yaml`, shown at 390 and 1440 px, theme otherwise unchanged. `theme.yaml`
+  `synced`. Next: D9 (test orders 949 / 1,698), then D10.
