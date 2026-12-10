@@ -483,3 +483,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   the new files (byte-identical). Verified with a simulated cart (nothing written to the store): all 5 products add the selected colour,
   size and quantity once, failure message, cart count after «كمّل تسوّق», mixed cart 1,639 with free shipping on `/checkout`; mobile
   menu check and 24-view regression pass. `assets.yaml` `synced`. Open: one real cart test by the owner on a phone.
+- 2026-12-10: Cart drawer «متابعة التسوق» was invisible: the platform colors it with the Website Color (`#FFFFFF`) on a white
+  drawer. Fixed in `redline-custom.css` (`#111111`), previewed with a simulated cart. Upload pending; `assets.yaml` `ready`.

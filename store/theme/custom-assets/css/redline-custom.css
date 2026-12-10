@@ -106,3 +106,6 @@ html.rl-lock, html.rl-lock body { overflow: hidden; }
 
 /* Checkout header: the store logo is white, so the bar behind it must be dark. */
 header:has(> .checkout_header) { background: #111111 !important; border-color: #111111 !important; }
+
+/* Cart drawer «متابعة التسوق»: the platform colors it with the store's Website Color (#FFFFFF), white on white. */
+[data-cart="continue-shopping"] { color: #111111 !important; }
