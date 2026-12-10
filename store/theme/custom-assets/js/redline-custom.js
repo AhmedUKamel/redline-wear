@@ -1,6 +1,7 @@
 /* RED Line storefront script (spec WI-10, WI-12, WI-21). Loaded from Header Code. Vanilla JS.
    F1 sticky order bar (mobile), F2 size-chart popup, F3 stock badge (product pages only);
    F4 phone check on every order form (product page and /checkout);
+   F5 «أضف للسلة» next to the one-page order form (the platform hides its own there);
    Arabic labels in the mobile menu (every page). Each feature quits silently if its anchors are missing.
    Source: store/theme/custom-assets/js/redline-custom.js */
 (function () {
@@ -12,7 +13,11 @@
   var BADGE = '✅ متوفر في المخزن — جاهز للشحن';
   var OOS = /نفذ|نفد|غير متوفر|out of stock|sold out/i;
   var MOBILE = window.matchMedia('(max-width: 768px)');
-  var bar, pop, lastFocus, queued;
+  var CART_BTN = 'أضف للسلة';
+  var CART_OK = '✅ اتضافت للسلة';
+  var CART_FAIL = 'حصلت مشكلة ومتضافتش للسلة. جرّب تاني، أو اطلب على طول من الزرار الأحمر.';
+  var CART_URL = 'https://api.easy-orders.net/api/v1/cart-items/guest';
+  var bar, pop, cartPop, lastFocus, queued, adding, products = {};
 
   function $(s, r) { return (r || document).querySelector(s); }
   function isProduct() { return /^\/(?:[a-z]{2}\/)?products\//.test(location.pathname); }
@@ -38,6 +43,7 @@
     var show = isProduct() && MOBILE.matches && !!d && !pop &&
       !inView($('.product_form_checkout', d), 0, vh) &&          // the form is on screen
       !inView($('.checkout_btn', d), vh - h - 8, vh) &&           // the buy button would sit under the bar
+      !inView($('.rl-cart-btn', d), vh - h - 8, vh) && !cartPop &&
       !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
     bar.classList.toggle('is-visible', show);
     bar.setAttribute('aria-hidden', show ? 'false' : 'true');
@@ -97,6 +103,114 @@
     var form = $('form', d), btn = $('.checkout_btn', d) || $('.form_checkout_btn', d);
     var oos = (btn && btn.disabled) || (form && OOS.test(form.textContent || ''));
     b.hidden = !!oos;
+  }
+
+  /* F5: add to cart. With the one-page form on, the platform renders no «أضف للسلة», so this one adds the selected
+     variant through the same storefront call the platform uses (undocumented: if it changes, only this button fails). */
+  function slug() { return decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop()); }
+  function pageData(doc) {
+    var s = doc.getElementById('__NEXT_DATA__');
+    return s ? JSON.parse(s.textContent).props.pageProps : null;
+  }
+  // The data in the page is only for the first product opened; after in-app navigation, read the new page's.
+  function loadProduct() {
+    var key = slug();
+    if (products[key]) return Promise.resolve(products[key]);
+    var d = pageData(document);
+    if (d && d.product && d.product.slug === key) return Promise.resolve(products[key] = d);
+    return fetch(location.pathname).then(function (r) { return r.text(); }).then(function (html) {
+      var n = pageData(new DOMParser().parseFromString(html, 'text/html'));
+      if (!n || !n.product || n.product.slug !== key) throw new Error('product');
+      return (products[key] = n);
+    });
+  }
+  // The picker shows each choice as «اللون: اسود». Wrappers repeat the label followed by every option, so the
+  // shortest visible match is the label itself.
+  function chosen(name) {
+    var all = details().querySelectorAll('*'), best = '';
+    for (var i = 0; i < all.length; i++) {
+      var t = all[i].textContent.trim();
+      if (t.indexOf(name + ':') === 0 && t.length > name.length + 1 && (!best || t.length < best.length) && all[i].offsetHeight) best = t;
+    }
+    return best.slice(name.length + 1).trim();
+  }
+  function quantity() { var q = $('.in-product-quantity-counter p', details()); return Math.max(1, parseInt(q && q.textContent, 10) || 1); }
+  function addToCart() {
+    if (adding) return;
+    adding = true;
+    var btn = $('.rl-cart-btn', details());
+    if (btn) btn.disabled = true;
+    var qty = quantity(), summary = '';
+    loadProduct().then(function (data) {
+      var p = data.product, picks = {};
+      (p.variations || []).forEach(function (v) { picks[v.name] = chosen(v.name); });
+      var variant = (p.variants || []).filter(function (v) {
+        return v.variation_props.every(function (x) { return picks[x.variation] === x.variation_prop; });
+      })[0];
+      if ((p.variants || []).length && !variant) throw new Error('variant');
+      var guest = JSON.parse(localStorage.getItem('guest-id')).state.guestId;
+      if (!guest) throw new Error('guest');
+      var body = { product_id: p.id, quantity: qty, guest_id: guest, metadata: {} };
+      if (variant) body.variant_id = variant.id;
+      var headers = { 'Content-Type': 'application/json' };
+      if (data.currencyId) { headers['Currency-Id'] = data.currencyId; headers.currencyId = data.currencyId; }
+      summary = [p.name].concat(Object.keys(picks).map(function (k) { return k + ': ' + picks[k]; }), 'العدد: ' + qty).join(' • ');
+      return fetch(CART_URL, { method: 'POST', headers: headers, body: JSON.stringify(body) });
+    }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      cartSheet(true, summary);
+    }).catch(function () {
+      cartSheet(false, CART_FAIL);                                  // never retried automatically
+    }).then(function () { adding = false; if (btn) btn.disabled = false; });
+  }
+  // The store's cart counter only updates on a page load, so closing a successful add reloads the page.
+  function cartSheet(ok, text) {
+    if (cartPop) return;
+    var title = ok ? CART_OK : 'لم تتم الإضافة';
+    cartPop = el('div', 'rl-pop');
+    var sheet = el('div', 'rl-pop-sheet rl-cart-sheet');
+    sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', title);
+    var head = el('div', 'rl-pop-head'), close = el('button', 'rl-pop-close', '✕');
+    close.type = 'button'; close.setAttribute('aria-label', 'إغلاق');
+    head.appendChild(el('h2', 'rl-pop-title', title)); head.appendChild(close);
+    sheet.appendChild(head); sheet.appendChild(el('p', 'rl-pop-note', text));
+    function done() {
+      cartPop.remove(); cartPop = null;
+      document.documentElement.classList.remove('rl-lock');
+      document.removeEventListener('keydown', esc);
+      if (ok) location.reload(); else updateBar();
+    }
+    function esc(e) { if (e.key === 'Escape') done(); }
+    if (ok) {
+      var go = el('button', 'rl-cart-go', 'إتمام الطلب'), more = el('button', 'rl-cart-more', 'كمّل تسوّق');
+      go.type = more.type = 'button';
+      go.addEventListener('click', function () { location.href = '/checkout'; });
+      more.addEventListener('click', done);
+      sheet.appendChild(go); sheet.appendChild(more);
+    }
+    close.addEventListener('click', done);
+    cartPop.addEventListener('click', function (e) { if (e.target === cartPop) done(); });
+    document.addEventListener('keydown', esc);
+    cartPop.appendChild(sheet); document.body.appendChild(cartPop);
+    document.documentElement.classList.add('rl-lock');
+    close.focus();
+    updateBar();
+  }
+  function ensureCartBtn() {
+    var d = details(); if (!d) return;
+    var buy = $('.checkout_btn', d);
+    if (!buy || !$('.in-product-quantity-counter', d)) return;      // only next to the one-page form
+    var b = $('.rl-cart-btn', d);
+    if (!b) {
+      var native = [].some.call(d.querySelectorAll('button'), function (x) { return x.textContent.trim() === CART_BTN; });
+      if (native) return;
+      b = el('button', 'rl-cart-btn', CART_BTN);
+      b.type = 'button';
+      b.addEventListener('click', addToCart);
+      var box = buy.parentNode;
+      box.parentNode.insertBefore(b, box.nextSibling);
+    }
+    b.hidden = !!buy.disabled;
   }
 
   /* F4: phone check (WI-12). EasyOrders only checks for at least 11 characters, so 02..., 013..., 12-digit and
@@ -171,6 +285,7 @@
     try { ensureBar(); } catch (e) {}
     try { ensureSizeBtn(); } catch (e) {}
     try { ensureBadge(); } catch (e) {}
+    try { ensureCartBtn(); } catch (e) {}
     updateBar();
   }
   function queue() { if (!queued) { queued = true; setTimeout(run, 150); } }

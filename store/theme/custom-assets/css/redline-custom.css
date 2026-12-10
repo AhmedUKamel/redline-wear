@@ -93,3 +93,16 @@ html.rl-lock, html.rl-lock body { overflow: hidden; }
 /* WI-21: 44x44 tap area for the menu button (the icon is 14x20). Equal negative margins keep the icon in place;
    more padding on the right (screen edge) than on the left, where the search icon is. */
 .ps-theme #eo-header .ps-menu-btn { box-sizing: content-box; padding: 12px 20px 12px 10px; margin: -12px -20px -12px -10px; }
+
+/* F5 «أضف للسلة»: outlined, so the red order button stays the main one; and its confirmation sheet. */
+.p_details_container .rl-cart-btn, .rl-cart-sheet .rl-cart-go, .rl-cart-sheet .rl-cart-more {
+  display: block; width: 100%; min-height: 52px; margin-top: .75rem; border-radius: 4px; cursor: pointer;
+  font: 700 16px/1.5 Cairo, sans-serif; border: 2px solid #111111; background: #FFFFFF; color: #111111;
+}
+.p_details_container .rl-cart-btn:disabled { opacity: .5; cursor: wait; }
+.p_details_container .rl-cart-btn[hidden] { display: none; }
+.rl-cart-sheet .rl-cart-go { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+.rl-cart-sheet .rl-pop-note { margin-top: 0; }
+
+/* Checkout header: the store logo is white, so the bar behind it must be dark. */
+header:has(> .checkout_header) { background: #111111 !important; border-color: #111111 !important; }

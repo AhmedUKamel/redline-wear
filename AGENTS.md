@@ -475,3 +475,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-10: Checked (simulated cart, no writes) that a custom «أضف للسلة» on product pages is feasible, and that a mixed cart ships
   free on `/checkout` (details in `docs/easyorders-guide.md` §8). Seen on the way: the white logo is nearly invisible on `/checkout`.
   Not built yet.
+- 2026-12-10: Built F5 «أضف للسلة» for product pages (`redline-custom.js` + `.css`) and a dark `/checkout` header (the logo is white).
+  Previewed locally with a simulated cart: all 5 products add the selected colour, size and quantity once, failure message, count
+  after «كمّل تسوّق», in-app navigation, mixed cart 1,639 free shipping; mobile menu check and 24-view regression pass (the old
+  "no «أضف للسلة»" rule no longer applies). Upload pending; `assets.yaml` `ready`.
