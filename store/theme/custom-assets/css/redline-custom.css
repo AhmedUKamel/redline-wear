@@ -1,5 +1,5 @@
 /* RED Line storefront overrides. Loaded from Header Code. Every rule is scoped to one section.
-   Source: store/theme/custom-assets/css/redline-custom.css (spec WI-06 / WI-10). */
+   Source: store/theme/custom-assets/css/redline-custom.css (spec WI-06 / WI-10 / WI-21). */
 
 /* Trust bar (theme section .trust-promise): 2x2 below 1024px, 4 in a row from 1024px. */
 section.trust-promise { padding-inline: 1rem; }
@@ -89,3 +89,7 @@ html.rl-lock, html.rl-lock body { overflow: hidden; }
   .product_description table:has(td:nth-child(6)) { font-size: 11px; }
   .product_description table:has(td:nth-child(6)) td { padding: .4rem .1rem; }
 }
+
+/* WI-21: 44x44 tap area for the menu button (the icon is 14x20). Equal negative margins keep the icon in place;
+   more padding on the right (screen edge) than on the left, where the search icon is. */
+.ps-theme #eo-header .ps-menu-btn { box-sizing: content-box; padding: 12px 20px 12px 10px; margin: -12px -20px -12px -10px; }

@@ -48,6 +48,7 @@ shipping) is done from here.
 - `scripts/live-settings.py`: read-only check of the live Store Settings and theme values (public storefront data, no credentials).
 - `reports/`: Arabic PDF reports for the team (`<YYYY-MM-DD_HHMM>_progress-report.pdf`, `<YYYY-MM-DD_HHMM>_open-points.pdf`), rendered from HTML with headless Chromium.
 - `scripts/rendered-fonts.sh`: read-only headless-Chromium check of the fonts the live store actually renders, plus a mobile screenshot.
+- `scripts/mobile-menu-check.sh`: read-only check of the mobile menu and header on both domains (`LOCAL=1` previews local CSS/JS).
 - `scripts/category-thumbs.sh`: rebuilds the category thumbnails (600x600 webp + 1200 master) as collages of the real product photos.
 - `scripts/hero-slides.sh`: rebuilds the homepage hero slides (1920x840 desktop, 900x1400 mobile) from product photos via headless Chromium; Cairo font files in `store/brand/assets/fonts/`.
 
@@ -428,3 +429,8 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   settings; custom domain and native URL identical. Verified on both domains at 390 and 1440 px (home + hoodie page, non-GET
   requests blocked): menu links, close × and header icons white, drawer opens and closes, desktop category links visible.
   `theme.yaml` `synced`. The drawer row still reads «Search» (D2).
+- 2026-12-10: Phase D2 (WI-21 F2+F3): mobile-menu «Search» row now «بحث» (`redline-custom.js`), ☰ tap area 44x44 px with the icon
+  unmoved (`redline-custom.css`). Both files re-uploaded and linked in Header Code; byte-identical on both domains. New read-only
+  `scripts/mobile-menu-check.sh` (`LOCAL=1` previews local CSS/JS before upload) passes on both domains at 390 and 1440 px; re-run
+  it after any theme save. Regression on all 5 products and home (buy button, badge, size popup, sticky bar, phone check, trust
+  bar 2 columns, Cairo only) passed. `assets.yaml` `synced`. WI-21 closed.

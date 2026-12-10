@@ -1,6 +1,7 @@
-/* RED Line storefront script (spec WI-10, WI-12). Loaded from Header Code. Vanilla JS.
+/* RED Line storefront script (spec WI-10, WI-12, WI-21). Loaded from Header Code. Vanilla JS.
    F1 sticky order bar (mobile), F2 size-chart popup, F3 stock badge (product pages only);
-   F4 phone check on every order form (product page and /checkout). Each feature quits silently if its anchors are missing.
+   F4 phone check on every order form (product page and /checkout);
+   Arabic labels in the mobile menu (every page). Each feature quits silently if its anchors are missing.
    Source: store/theme/custom-assets/js/redline-custom.js */
 (function () {
   'use strict';
@@ -152,8 +153,20 @@
     window.addEventListener('click', onClick, true);
   } catch (e) {}
 
+  /* WI-21: the mobile-menu rows «Search» / «Language» come from the platform, not from a theme label. Only the text
+     node's value is changed, so the store's own rendering keeps its node. */
+  var MENU_LABELS = { Search: 'بحث', Language: 'اللغة' };
+  function menuLabels() {
+    var spans = document.querySelectorAll('.ps-mobile-menu .ps-mobile-link--iconrow span');
+    for (var i = 0; i < spans.length; i++) {
+      var n = spans[i].firstChild;
+      if (n && n.nodeType === 3 && MENU_LABELS.hasOwnProperty(n.nodeValue.trim())) n.nodeValue = MENU_LABELS[n.nodeValue.trim()];
+    }
+  }
+
   function run() {
     queued = false;
+    try { menuLabels(); } catch (e) {}
     if (!isProduct()) { if (bar) bar.classList.remove('is-visible'); closePop(); return; }
     try { ensureBar(); } catch (e) {}
     try { ensureSizeBtn(); } catch (e) {}
@@ -170,6 +183,7 @@
     new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    document.addEventListener('click', queue);                  // opening the menu re-checks its labels
     document.addEventListener('focusin', onScroll);
     document.addEventListener('focusout', function () { setTimeout(updateBar, 50); });
   }
