@@ -485,3 +485,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   menu check and 24-view regression pass. `assets.yaml` `synced`. Open: one real cart test by the owner on a phone.
 - 2026-12-10: Cart drawer «متابعة التسوق» was invisible: the platform colors it with the Website Color (`#FFFFFF`) on a white
   drawer. Fixed in `redline-custom.css` (`#111111`), previewed with a simulated cart. Upload pending; `assets.yaml` `ready`.
+- 2026-12-10: Cart color fix live: the owner uploaded the CSS and updated Header Code. Byte-identical on both domains, and
+  «متابعة التسوق» renders `#111111` in the cart drawer (simulated cart, 390 px). `assets.yaml` `synced`.
