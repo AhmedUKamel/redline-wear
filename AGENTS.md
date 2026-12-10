@@ -438,3 +438,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   `01129236728`. The first save used `+20 11 29236728`, which rendered backwards in Arabic (the invisible left-to-right mark is lost
   on copy), so write phone numbers in Arabic texts in the local format, without spaces. Verified on all 5 products on both domains.
   `store-info.yaml` `synced`. The `exchange-return-policy` page still has the old number (D4).
+- 2026-12-10: Phase D4 (WI-20): the `exchange-return-policy` page contact bullet changed to `01129236728` (spec §WI-15 quote
+  updated). Verified on both domains: page HTML has the new number and not the old one, all 5 bullets match local. Page `synced`.
+  Next: D5 (footer WhatsApp icon).
