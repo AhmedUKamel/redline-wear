@@ -490,3 +490,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-10: Category intro (static content) was shown as grey 12px text against the header and screen edge. `redline-custom.css` now
   styles it (`main.collection_container > .ql-editor`) as a light card with a red accent line, 14/16 px dark text, spaced from header
   and title. Previewed locally on the category pages at 390 and 1440 px; mobile menu check passes. Upload pending; `assets.yaml` `ready`.
+- 2026-12-10: Category intro card live: the owner uploaded the CSS and updated Header Code. Byte-identical on both domains; all 3
+  category pages render the card (14 px mobile / 16 px desktop, `#333333`) at 390 and 1440 px on both domains; mobile menu check
+  passes. `assets.yaml` `synced`.

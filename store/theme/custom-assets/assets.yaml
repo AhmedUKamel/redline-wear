@@ -1,6 +1,6 @@
-_sync: { method: dashboard, route: "#/upload-assets", status: ready, last_synced: "2026-12-10" }
+_sync: { method: dashboard, route: "#/upload-assets", status: synced, last_synced: "2026-12-10" }
 # Files uploaded through #/upload-assets and loaded from theme/header-code.html (spec WI-10).
 # Each upload gets a new URL: after re-uploading a file, update remote_url here and in header-code.html.
 files:
-  - { file: css/redline-custom.css, remote_url: "https://files.easy-orders.net/1796927128260560203redline-custom.css" }   # trust bar (WI-06) + product page (WI-10: form gaps, sticky bar, size popup, stock badge). 2026-12-10: wide size tables (6+ columns) shrink on phones (WI-11). 2026-12-10: 44px menu button (WI-21). F5 add-to-cart styles + dark checkout header (2026-12-10). Cart drawer «متابعة التسوق» color fix (2026-12-10). Category intro card (2026-12-10, upload pending).
+  - { file: css/redline-custom.css, remote_url: "https://files.easy-orders.net/1796928069779843904redline-custom.css" }   # trust bar (WI-06) + product page (WI-10: form gaps, sticky bar, size popup, stock badge). 2026-12-10: wide size tables (6+ columns) shrink on phones (WI-11). 2026-12-10: 44px menu button (WI-21). F5 add-to-cart styles + dark checkout header (2026-12-10). Cart drawer «متابعة التسوق» color fix (2026-12-10). Category intro card (2026-12-10).
   - { file: js/redline-custom.js, remote_url: "https://files.easy-orders.net/1796925785821045711redline-custom.js" }   # WI-10 F1 sticky bar, F2 size popup, F3 stock badge; WI-12 F4 phone check; WI-21 Arabic menu labels. F5 add-to-cart button (2026-12-10)
