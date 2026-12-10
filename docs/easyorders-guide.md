@@ -60,6 +60,11 @@ typography need custom CSS (upload via `#/upload-assets`, link from header code)
 | Bundles / offers, upsell (app) | `#/plugins` | Quantity offers and cross-sell | Dashboard | `marketing/offers-bundles.yaml` |
 | Pixels, Conversion API, GTM (apps) | `#/plugins` | Facebook, TikTok, Snapchat pixels; Meta/TikTok Conversion API; GTM | Dashboard | `marketing/pixels/pixels.yaml` |
 
+**Free-shipping threshold: `#/shipping` has none (owner screenshots, 2026-12-10, dashboard v2.4.54).** Three tabs: Shipping
+settings (enable toggle, currently **off**, and country), Shipping cities (price per city, needs the toggle on), Shipping Options
+(customer-chosen methods: active, default, icon, name, description, price, position; no minimum order or quantity; the chosen
+option's price replaces the city price). An option priced 0 is not a threshold: any customer could pick it. Still to check: Apps.
+
 ## 5. Operations
 | Area | Route | What you can do | Sync | Local file |
 |---|---|---|---|---|
