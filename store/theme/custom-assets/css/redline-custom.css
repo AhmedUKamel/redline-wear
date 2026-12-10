@@ -68,6 +68,8 @@ html.rl-lock, html.rl-lock body { overflow: hidden; }
 .rl-pop-table tr:first-child td { background: #111111; color: #FFFFFF; font-weight: 700; }
 .rl-pop-table tr:first-child strong { color: inherit; }
 .rl-pop-table tr:nth-child(even) td { background: #F9FAFB; }
+.rl-pop-cap { margin: 1rem 0 .4rem; font-size: 15px; font-weight: 700; color: #DC2626; }
+.rl-pop-cap:first-child { margin-top: 0; }
 .rl-pop-note { margin: .85rem 0 0; font-size: 13px; line-height: 1.7; color: #374151; }
 @media (min-width: 769px) {
   .rl-pop { align-items: center; padding: 1rem; }
@@ -81,14 +83,8 @@ html.rl-lock, html.rl-lock body { overflow: hidden; }
 }
 .rl-stock-badge[hidden] { display: none; }
 
-/* WI-11: suit size tables have 7 columns (height added); shrink wide tables on phones so the last column is not cut off */
-@media (max-width: 768px) {
-  .rl-pop-body { overflow-x: auto; }
-  .rl-pop-table:has(td:nth-child(6)) { font-size: 11px; }
-  .rl-pop-table:has(td:nth-child(6)) td { padding: .45rem .1rem; }
-  .product_description table:has(td:nth-child(6)) { font-size: 11px; }
-  .product_description table:has(td:nth-child(6)) td { padding: .4rem .1rem; }
-}
+/* Phones: let a wide size table scroll inside the popup instead of being cut off (all tables have 4 columns since WI-23). */
+@media (max-width: 768px) { .rl-pop-body { overflow-x: auto; } }
 
 /* WI-21: 44x44 tap area for the menu button (the icon is 14x20). Equal negative margins keep the icon in place;
    more padding on the right (screen edge) than on the left, where the search icon is. */
@@ -102,7 +98,9 @@ html.rl-lock, html.rl-lock body { overflow: hidden; }
 .p_details_container .rl-cart-btn:disabled { opacity: .5; cursor: wait; }
 .p_details_container .rl-cart-btn[hidden] { display: none; }
 .rl-cart-sheet .rl-cart-go { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
-.rl-cart-sheet .rl-pop-note { margin-top: 0; }
+.rl-cart-sheet .rl-pop-cap { margin: 1rem 0 .4rem; font-size: 15px; font-weight: 700; color: #DC2626; }
+.rl-pop-cap:first-child { margin-top: 0; }
+.rl-pop-note { margin-top: 0; }
 
 /* Checkout header: the store logo is white, so the bar behind it must be dark. */
 header:has(> .checkout_header) { background: #111111 !important; border-color: #111111 !important; }

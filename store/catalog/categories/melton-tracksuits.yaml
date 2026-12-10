@@ -1,12 +1,13 @@
 # Category -> POST/PATCH /categories (API) | dashboard #/categories
 # 2026-12-08: existing live category (was slug "full-melton-suits", name "سوتس ميلتون كاملة"), renamed and reordered at the user's request.
 # 2026-12-08: name, slug, position, show_in_header synced via API; thumb uploaded in dashboard; all verified live.
-_sync: { method: api, route: "/categories", remote_id: "58d455cf-2195-40fe-973e-27cc1ddeec02", status: synced, last_synced: "2026-12-10" }
+_sync: { method: api, route: "/categories", remote_id: "58d455cf-2195-40fe-973e-27cc1ddeec02", status: changed, last_synced: "2026-12-10" }
 name: "أطقم ميلتون كاملة"
 slug: "melton-tracksuits"                      # = file name
 parent: ""                    # parent category slug, empty = top level
 thumb: "images/melton-tracksuits.webp"   # 600x600 webp collage of real product photos (2026-12-09, scripts/category-thumbs.sh), master: images/melton-tracksuits-master.png
                                          # 2026-12-10 WI-07 (D9): red «الأكثر توفيرًا» tag added (--badge), top-right of the always-visible tile area; uploaded and verified 2026-12-10
+                                         # 2026-12-10 WI-26 (D49): badge removed again (no --badge); upload pending, then update thumb_remote_url
 thumb_remote_url: "https://files.easy-orders.net/1796860487469884073.webp"   # uploaded 2026-12-10 (WI-07 badge), byte-identical to local
 show_in_header: true
 hidden: false

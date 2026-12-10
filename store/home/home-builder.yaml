@@ -1,5 +1,5 @@
 # Homepage (dashboard #/home-builder). Dashboard-only. Order of `sections` = order on the page.
-_sync: { method: dashboard, route: "#/home-builder", status: synced, last_synced: "2026-12-10" }
+_sync: { method: dashboard, route: "#/home-builder", status: changed, last_synced: "2026-12-10" }
 # Open points: fields the user deferred. Remove an entry once its value is provided.
 _open: [fabric_banner_image]  # inside-fabric close-up for the fabric section (docs/implementation-specs.md WI-08, I-3)
 sections:
@@ -7,6 +7,7 @@ sections:
   #    One slide per category (owner request 2026-12-09: the hoodies+sweatpants slide split in two).
   #    2026-12-10: WI-11 live, slides 2-3 rebuilt with SIZES_3XL=1 (sublines mention 3XL); slide 1 unchanged (byte-identical).
   #    The 4 new hoodies/sweatpants images uploaded in the dashboard, byte-identical on both domains, links unchanged, checked at 390/1440px.
+  #    2026-12-10: WI-25 (D48): slides 2-3 rebuilt without «لحد 3XL» (SIZES_3XL switch removed); upload of the 4 images pending.
   #    2026-12-09: first upload (1920x700 / 800x1000) was cropped by the theme (16:7 desktop, 9:14 mobile);
   #    re-exported at 1920x840 / 900x1400 and re-uploaded; byte-identical, checked at 390/820/1440px.
   #    Live alt is empty (the theme renders slide.alt; fill it if the dashboard slide gets an alt field).

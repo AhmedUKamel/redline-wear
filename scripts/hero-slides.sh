@@ -10,8 +10,7 @@
 #   band is plain charcoal (white logo stays readable). Text keeps a side margin for the
 #   min-height crop between 769-960px.
 # Slides: suits, hoodies, sweatpants (one per category).
-# Usage: scripts/hero-slides.sh            (slides 2-3 sublines: pre-3XL text)
-#        SIZES_3XL=1 scripts/hero-slides.sh (after WI-11 is live)
+# Usage: scripts/hero-slides.sh   (WI-25: the sublines name no size range, only the hoodie reaches 3XL)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/store/home/media/slider"; P="$ROOT/store/catalog/products"; F="$ROOT/store/brand/assets/fonts"
@@ -25,10 +24,6 @@ SP=$P/melton-wide-leg-sweatpants/images/melton-wide-leg-sweatpants
 
 SUB2="هودي وسويت شيرت أوفر سايز بألوان كتير تناسب كل ذوق"
 SUB3="قَصّة واسعة مريحة، وخامة ميلتون مبطنة ضد الوبر"
-if [ "${SIZES_3XL:-0}" = 1 ]; then
-  SUB2="هودي وسويت شيرت أوفر سايز، ألوان كتير ومقاسات لحد 3XL"
-  SUB3="قَصّة واسعة مريحة، ألوان كتير ومقاسات لحد 3XL"
-fi
 
 # render NAME W H MODE(desktop|mobile) KICKER HEADLINE SUB BTN_TEXT BTN_BG BTN_BORDER PHOTO1 POS1 PHOTO2 POS2 PHOTO3 POS3
 render() {

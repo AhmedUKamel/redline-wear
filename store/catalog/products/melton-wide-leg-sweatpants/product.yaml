@@ -1,10 +1,11 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "e0411abc-2694-4785-af0c-8a1ce5c162ec", status: synced, last_synced: "2026-12-10" }
+_sync: { method: api, route: "/products", remote_id: "e0411abc-2694-4785-af0c-8a1ce5c162ec", status: changed, last_synced: "2026-12-10" }
 # 2026-12-09: created via API (24 variants, colour and size order verified live). Temporary thumb = melton-sweatpants category image; photos uploaded in dashboard 2026-12-09, verified byte-identical to local.
 # 2026-12-09: the dashboard save rewrote description.html (Quill): the size-table header row is merged into one cell. Fixed 2026-12-09: header row is now a bold first <td> row (survives dashboard saves), sent via full-object PATCH and verified live.
 # 2026-12-09: sweatpants only (no top), category melton-sweatpants. 6 photos from the user (1086x1448 / 1078x1351),
 # exported 1200x1200 WebP (scaled to 1200 high, sides padded by stretching the edge pixels, so the background gradient carries on).
 # 2026-12-10: WI-11/WI-19 full-object PATCH: 3XL added (24 -> 30 variants, old variant ids kept), English subtitle, fabric line, size table with height + 3XL, buy_now_text with dash. Verified via API and live. The storefront kept serving the old page on both domains for 13 min; a no-change full-object PATCH (built from the current live product) refreshed it at once.
+# 2026-12-10: WI-23 (phase E, local, PATCH pending): 3XL removed, size table(s) from size-charts.yaml (no height column), size-chart image(s) appended to the gallery.
 _open: []
 
 # --- basics ---
@@ -30,6 +31,7 @@ images:                       # images/<file> list; first after thumb
   - "images/melton-wide-leg-sweatpants-olive.webp"
   - "images/melton-wide-leg-sweatpants-black.webp"
   - "images/melton-wide-leg-sweatpants-petrol.webp"
+  - "../../size-charts/images/size-chart-sweatpants.webp"   # WI-23 size chart (shared, URL in size-charts.yaml)
 remote_urls:   # dashboard upload 2026-12-09, same order as thumb + images
   thumb: "https://files.easy-orders.net/1796776419801097223.webp"
   images:
@@ -81,7 +83,6 @@ variations:
       - { name: "L", value: "L" }
       - { name: "XL", value: "XL" }
       - { name: "2XL", value: "2XL" }
-      - { name: "3XL", value: "3XL" }
 
 # --- variants: 6 colors x 5 sizes = 30, all 790 EGP ---
 variants:
@@ -109,12 +110,6 @@ variants:
   - { options: { "اللون": "جنزاري", "المقاس": "L" }, price: 790, sale_price: null, quantity: null, sku: "" }
   - { options: { "اللون": "جنزاري", "المقاس": "XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
   - { options: { "اللون": "جنزاري", "المقاس": "2XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
-  - { options: { "اللون": "رصاصي فاتح", "المقاس": "3XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
-  - { options: { "اللون": "كافيه", "المقاس": "3XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
-  - { options: { "اللون": "بني", "المقاس": "3XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
-  - { options: { "اللون": "زيتي", "المقاس": "3XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
-  - { options: { "اللون": "اسود", "المقاس": "3XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
-  - { options: { "اللون": "جنزاري", "المقاس": "3XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
 
 # --- per-product pixels (dashboard-only #/products/create/8): ids only, never full code ---
 pixels: []                    # - { type: facebook|tiktok|snapchat, id: "" }

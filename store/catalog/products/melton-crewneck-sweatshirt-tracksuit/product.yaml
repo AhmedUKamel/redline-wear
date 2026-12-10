@@ -1,8 +1,9 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "b6e181e0-36ab-40cf-be6e-69ff2d936197", status: synced, last_synced: "2026-12-10" }
+_sync: { method: api, route: "/products", remote_id: "b6e181e0-36ab-40cf-be6e-69ff2d936197", status: changed, last_synced: "2026-12-10" }
 # 2026-12-09: audit found the dashboard photo save had merged the size-table <thead> row into one cell. Fixed: header is now a bold first <td> row; sent via full-object PATCH and size buttons reordered (live was XL, M, L, 2XL), verified via API and live (variant ids, prices, photos unchanged).
 # 2026-12-09: created via API (16 variants verified live). Photos uploaded in dashboard 2026-12-09, verified pixel-identical to local.
 # 2026-12-10: WI-11/WI-19 full-object PATCH: 3XL added (16 -> 20 variants, old variant ids kept), English subtitle, fabric line, size table with height + 3XL, buy_now_text with dash. Verified via API and live.
+# 2026-12-10: WI-23 (phase E, local, PATCH pending): 3XL removed, size table(s) from size-charts.yaml (no height column), size-chart image(s) appended to the gallery.
 _open: []
 
 # --- basics ---
@@ -26,6 +27,8 @@ images:                       # images/<file> list; first after thumb
   - "images/melton-crewneck-sweatshirt-tracksuit-brown.webp"
   - "images/melton-crewneck-sweatshirt-tracksuit-petrol.webp"
   - "images/melton-crewneck-sweatshirt-tracksuit-black.webp"
+  - "../../size-charts/images/size-chart-crewneck.webp"   # WI-23 size chart (shared, URL in size-charts.yaml)
+  - "../../size-charts/images/size-chart-sweatpants.webp"   # WI-23 size chart (shared, URL in size-charts.yaml)
 remote_urls:   # dashboard upload 2026-12-09, same order as thumb + images
   thumb: "https://files.easy-orders.net/1796774769376075635.webp"
   images:
@@ -73,7 +76,6 @@ variations:
       - { name: "L", value: "L" }
       - { name: "XL", value: "XL" }
       - { name: "2XL", value: "2XL" }
-      - { name: "3XL", value: "3XL" }
 
 # --- variants: 4 colors x 5 sizes = 20, all 1249 EGP ---
 variants:
@@ -93,10 +95,6 @@ variants:
   - { options: { "اللون": "اسود", "المقاس": "L" }, price: 1249, sale_price: null, quantity: null, sku: "" }
   - { options: { "اللون": "اسود", "المقاس": "XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
   - { options: { "اللون": "اسود", "المقاس": "2XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
-  - { options: { "اللون": "رصاصي فاتح", "المقاس": "3XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
-  - { options: { "اللون": "بني", "المقاس": "3XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
-  - { options: { "اللون": "جنزاري", "المقاس": "3XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
-  - { options: { "اللون": "اسود", "المقاس": "3XL" }, price: 1249, sale_price: null, quantity: null, sku: "" }
 
 # --- per-product pixels (dashboard-only #/products/create/8): ids only, never full code ---
 pixels: []                    # - { type: facebook|tiktok|snapchat, id: "" }

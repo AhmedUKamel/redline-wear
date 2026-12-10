@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var BAR_TEXT = 'اطلب الآن — الدفع عند الاستلام';
-  var SIZE_BTN = '📏 جدول المقاسات بالوزن والطول';
+  var SIZE_BTN = '📏 جدول المقاسات بالوزن';
   var POP_TITLE = 'اختار مقاسك';
   var POP_NOTE = 'لو وزنك بين مقاسين، اختار المقاس الأكبر لو بتحب اللبس الواسع.';
   var BADGE = '✅ متوفر في المخزن — جاهز للشحن';
@@ -50,8 +50,10 @@
     bar.tabIndex = show ? 0 : -1;
   }
 
-  /* F2: size-chart popup (copies the table from the product description) */
+  /* F2: size-chart popup (copies every table from the product description; suits have 2, each with a
+     <p><strong> caption just before it, WI-24) */
   function sizeTable() { var d = details(); return d && $('.product_description table', d); }
+  function sizeTables() { var d = details(); return d ? Array.prototype.slice.call(d.querySelectorAll('.product_description table')) : []; }
   function ensureSizeBtn() {
     var d = details(); if (!d || $('.rl-size-btn', d)) return;
     var sizes = $('.button_variations_container', d), table = sizeTable();
@@ -73,9 +75,13 @@
     close.type = 'button'; close.setAttribute('aria-label', 'إغلاق');
     close.addEventListener('click', closePop);
     head.appendChild(el('h2', 'rl-pop-title', POP_TITLE)); head.appendChild(close);
-    var body = el('div', 'rl-pop-body'), t = table.cloneNode(true);
-    t.className = 'rl-pop-table';
-    body.appendChild(t); body.appendChild(el('p', 'rl-pop-note', POP_NOTE));
+    var body = el('div', 'rl-pop-body'), tables = sizeTables();
+    tables.forEach(function (tb) {
+      var cap = tb.previousElementSibling;
+      if (tables.length > 1 && cap && cap.tagName === 'P' && cap.querySelector('strong')) body.appendChild(el('h3', 'rl-pop-cap', cap.textContent.trim()));
+      var t = tb.cloneNode(true); t.className = 'rl-pop-table'; body.appendChild(t);
+    });
+    body.appendChild(el('p', 'rl-pop-note', POP_NOTE));
     sheet.appendChild(head); sheet.appendChild(body); pop.appendChild(sheet);
     pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
     document.body.appendChild(pop);

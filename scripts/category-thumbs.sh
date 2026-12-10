@@ -52,7 +52,8 @@ HO=melton-oversized-hoodie/images/melton-oversized-hoodie
 CS=melton-crewneck-sweatshirt/images/melton-crewneck-sweatshirt
 SP=melton-wide-leg-sweatpants/images/melton-wide-leg-sweatpants
 
-build melton-tracksuits row3 --badge "الأكثر توفيرًا" \
+# WI-26: no badge on the suits thumbnail any more (the homepage saving banner carries the message)
+build melton-tracksuits row3 \
   "$HT-brown-master.jpeg"  480 1440 270 8 \
   "$CT-black-master.jpeg"  400 1200 250 0 \
   "$HT-petrol-master.jpeg" 480 1440 303 8
