@@ -18,7 +18,7 @@ _assumptions:   # local_only: generated values; confirm or correct, then remove 
 name: "سويت شيرت ميلتون رقبة دائرية أوفر سايز"
 slug: "melton-crewneck-sweatshirt"                      # = folder name, English, unique ("Product Link (SEO)")
 sku: ""
-categories: [melton-hoodies]   # category slugs
+categories: [winter-collection, melton-hoodies]   # category slugs
 description_file: description.html   # HTML; may include YouTube iframe
 tags_local_only: [sweatshirt, crewneck, oversized, winter]           # for our organization only; EO has no tags field
 

@@ -19,7 +19,7 @@ _assumptions:   # local_only: generated values; confirm or correct, then remove 
 name: "سويت بانتس ميلتون وايد ليج"
 slug: "melton-wide-leg-sweatpants"                      # = folder name, English, unique ("Product Link (SEO)")
 sku: ""
-categories: [melton-sweatpants]   # category slugs
+categories: [winter-collection, melton-sweatpants]   # category slugs
 description_file: description.html   # HTML; may include YouTube iframe
 tags_local_only: [sweatpants, wide-leg, winter]           # for our organization only; EO has no tags field
 

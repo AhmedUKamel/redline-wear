@@ -1,0 +1,20 @@
+# Category -> POST/PATCH /categories (API) | dashboard #/categories
+# 2026-12-10: helper category for the homepage grid «تشكيلة الشتاء» (WI-08 section 5, owner decision option A).
+# Product sections in the sharp theme need a category (no "newest"/"all"), so every product gets this as a second category.
+# Hidden everywhere: not in header, not in the categories section (fixed selection), not in the footer (explicit links).
+# Members: melton-oversized-hoodie, melton-crewneck-sweatshirt, melton-wide-leg-sweatpants (single pieces only).
+# Not on the suits: the theme breadcrumb shows the product's LAST category, and the API lists a product's categories by
+# category id (not by the order sent, not by position). The suits category id (58d4...) sorts before this one (82ba...),
+# so a suit would show «تشكيلة الشتاء» as its breadcrumb. Hoodies (da4c...) and sweatpants (8390...) sort after it: fine.
+# A full PATCH /categories/:id also drops the category's product links: re-add them on the products after any category PATCH.
+# Tick it on new single-piece products (check their category id sorts after 82ba...), so they show in the homepage grid.
+_sync: { method: api, route: "/categories", remote_id: "82ba203c-e6ef-4b17-8e18-37e853921429", status: synced, last_synced: "2026-12-10" }
+name: "تشكيلة الشتاء"
+slug: "winter-collection"                      # = file name
+parent: ""                    # parent category slug, empty = top level
+thumb: "images/winter-collection.webp"   # 600x600 collage (scripts/category-thumbs.sh), master: images/winter-collection-master.png
+thumb_remote_url: "https://files.easy-orders.net/1796862838294124781.webp"   # uploaded in the dashboard 2026-12-10, byte-identical
+show_in_header: false
+hidden: true                  # API returned null after POST; true after the dashboard check (verified via GET)
+position: 0                   # set 0 on 2026-12-10 (no effect on order: product categories are listed by category id)
+static_content_html: ""       # dashboard-only: content above products (HTML editor)

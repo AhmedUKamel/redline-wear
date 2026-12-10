@@ -65,3 +65,8 @@ build melton-sweatpants row3 \
   "$SP-black-master.jpeg"  480 1440 90 8 \
   "$SP-cafe-master.jpeg"   440 1320 260 20 \
   "$SP-olive-master.jpeg"  480 1440 300 8
+# Hidden helper category for the homepage grid «تشكيلة الشتاء» (WI-08 section 5): never shown as a tile.
+build winter-collection row3 \
+  "$HT-olive-master.jpeg"      480 1440 270 8 \
+  "$CT-light-grey-master.jpeg" 400 1200 250 0 \
+  "$HT-cafe-master.jpeg"       480 1440 270 8

@@ -109,3 +109,16 @@ the storefront JS bundle, the theme docs (`developers-docs.easyorders.ai/themes/
   with the 4 required and 3 optional checkout fields, «شحن مجاني», and only Cairo loading.
 - Known styling gaps (fixed by CSS in WI-10): the button above the form has no background, the form button text is black
   instead of white, and the quantity counter appears twice (once outside the form, once inside as «عدد القطع»). Fixed 2026-12-10 in `redline-custom.css` (WI-10); the theme's own `!important` rules need `!important` + longer selectors to beat.
+
+## 9. Homepage sections and categories (WI-08 findings, 2026-12-10)
+- The Home Builder section config is public: `GET https://api.easy-orders.net/api/v1/pages/home` (storefront, read-only).
+  Types: `slider`, `banner`, `categories`, `products-list` (carousel), `products-grid`, `features-products`, `custom-home-section`.
+- `banner` is drawn by the platform even with the `sharp` custom theme: full-width image, no crop, `mobile_image` at <= 425px,
+  alt fixed to "banner", click navigates to the destination (no `<a>` in the DOM).
+- Product sections (list, grid, featured) all need a category: there is no newest/bestsellers source. For a mixed list use a
+  hidden helper category (`winter-collection`). The grid always shows «عرض الكل» to the category page.
+- The categories section with "show all" sorts by `position` DESC; turn it off and select the categories to fix the order.
+- Product page breadcrumb (`breadcrumbs_template`) shows the product's **last** category. The API orders a product's categories
+  by category id, whatever order is sent and whatever the position. A second category can therefore replace the breadcrumb.
+- `PATCH /categories/:id` (full object) also clears the category's product links; re-add the category on its products afterwards.
+- `POST /categories` returns `hidden: null` even when `hidden: true` is sent; check the flag in the dashboard.

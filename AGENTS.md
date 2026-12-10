@@ -157,6 +157,9 @@ Endpoints:
   set `name` to null and `show_in_header` to false). `thumb` and `slug` are required (400 otherwise).
   Renaming a slug makes the old `/collections/<old-slug>` return 410, and the theme header keeps the old link until
   it is re-saved in the dashboard.
+- A full `PATCH /categories/:id` also **clears the category's product links**: re-add the category on its products after it
+  (verified 2026-12-10). A product's categories come back sorted by category id, not in the order sent; the theme
+  breadcrumb shows the last one.
 - `GET /orders/:uuid`, `GET /orders/short/:short_id`, `POST /orders`, update status, add notes.
   There is **no** "list all orders" endpoint.
 - `PATCH /shipping` with body `{"is_active":true,"cities":"cairo:30,alexander:40"}`
@@ -353,3 +356,13 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   real corner. Hoodies and sweatpants thumbnails unchanged. Uploaded in the dashboard; verified byte-identical via `GET /categories/:id`, on
   the category page and in the homepage tiles on both domains at 390 and 1440 px (the custom domain served the old thumb for about a
   minute after the save). `melton-tracksuits` `synced`.
+- 2026-12-10: Phase B4 (WI-08) homepage sections 3-5 live: «تسوّق حسب القسم» (fixed selection suits / hoodies / sweatpants;
+  "show all" sorted by position DESC), suits saving banner (new `scripts/home-banners.sh`, 1920x600 + 900x850, real prices
+  1,639 -> 1,299 and 1,580 -> 1,249), «الأطقم الكاملة» carousel, «تشكيلة الشتاء» grid. Product sections need a category, so a
+  hidden helper category `winter-collection` was created via API with user approval (id `82ba203c-e6ef-4b17-8e18-37e853921429`,
+  own thumbnail uploaded in the dashboard) and added to the 3 single-piece products (full-object PATCH, each verified identical
+  to its snapshot except categories). Not on the suits: the breadcrumb shows a product's last category and the API sorts
+  categories by id, so a suit would read «تشكيلة الشتاء» (tried on the hoodie tracksuit, then removed; it matches its snapshot).
+  A full category PATCH (position 4 -> 0) cleared its product links (re-added). Verified on both domains at 390 and 1440 px: section
+  order, banner and thumbnail byte-identical, banner click, hero links, colour dots, grid 2 columns on mobile, no «الأكثر مبيعًا».
+  Section 6 (fabric) stays an open point. `home-builder.yaml` and `winter-collection.yaml` `synced`.

@@ -17,7 +17,7 @@ _assumptions:   # local_only: generated values; confirm or correct, then remove 
 name: "هودي ميلتون أوفر سايز"
 slug: "melton-oversized-hoodie"                      # = folder name, English, unique ("Product Link (SEO)")
 sku: ""
-categories: [melton-hoodies]   # category slugs
+categories: [winter-collection, melton-hoodies]   # category slugs
 description_file: description.html   # HTML; may include YouTube iframe
 tags_local_only: [hoodie, oversized, winter]           # for our organization only; EO has no tags field
 
