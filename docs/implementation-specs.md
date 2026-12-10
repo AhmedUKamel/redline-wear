@@ -511,12 +511,16 @@ the number has WhatsApp, so the policy line «كلمنا على واتساب» s
 Not affected (checked): home and product page HTML, footer (no phone rendered; `footer_phone_label` exists but no phone shows),
 theme settings, `operations/whatsapp-templates.md` (no number in it), announcement bar, Header Code.
 
-**Optional (asked, not yet answered):** a WhatsApp icon in the theme footer linking `https://wa.me/201129236728`
-(`theme.yaml footer.social`, `social-links.yaml`). Step D5 below; skipped unless the owner says yes.
+**Footer WhatsApp icon (approved by the owner 2026-12-10):** theme footer social link
+`{ type: whatsapp, url: "https://wa.me/201129236728" }` (`theme.yaml footer.social`; dashboard Home Builder → theme footer →
+social). The theme footer is the only place it renders; `settings/social-links.yaml` keeps its other networks open and gets a
+pointer note. Verified with `live-settings.py` (theme footer config) and rendered at 390 / 1440 px on both domains: icon visible
+on the dark footer, link `https://wa.me/201129236728`, opens in a new tab if the theme allows. Tapping it on a phone opens a
+WhatsApp chat with the new number (owner checks once).
 
 **Accept:** `grep -rn 21593552 store docs` finds nothing outside history; the exchange page HTML on both domains contains
 `29236728` and not `21593552`; the rendered return-policy accordion on a product page (390 px) shows the new number on both
-domains; the user confirms the Store Info phone field (screenshot).
+domains; the user confirms the Store Info phone field (screenshot); the footer WhatsApp icon links `wa.me/201129236728`.
 
 ### WI-21: Mobile menu shows no categories (D42)
 **Finding (reproduced on both domains, with and without our custom CSS/JS):** tapping ☰ **does** open the drawer
@@ -609,7 +613,7 @@ The trust bar, shipping policy and WhatsApp templates are not changed (the shipp
 | D2 | WI-21 F2+F3 | «بحث» label + 44 px ☰ tap area; re-upload JS/CSS, Header Code; add `mobile-menu-check.sh` | Dashboard upload | Approval |
 | D3 | WI-20 #1–2 | Store Info phone + return-policy line | Dashboard `#/store-info` | Approval; user confirms phone field |
 | D4 | WI-20 #3–4 | `exchange-return-policy` page bullet; spec §WI-15 quote | Dashboard `#/simple-pages` + local | Approval |
-| D5 | WI-20 opt. | Footer WhatsApp icon `wa.me/201129236728` | Dashboard | Owner yes/no |
+| D5 | WI-20 footer | Footer WhatsApp icon `wa.me/201129236728` | Dashboard Home Builder (theme footer) | Approval |
 | D6 | WI-22 step 1 | Find a native threshold rule | Dashboard (read-only) | Owner in the dashboard |
 | D7 | WI-22 step 2 | Threshold 1,500 + Shipping Price 100 (same session) | Dashboard | Approval; D6 result 2a/2b |
 | D8 | WI-22 bar | Announcement line «🚚 شحن مجاني للطلبات فوق 1,500 ج.م» | Dashboard Home Builder | Approval; D7 verified |

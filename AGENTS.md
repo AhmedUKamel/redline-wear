@@ -423,3 +423,4 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-10: Phase D plan updated with the owner's answers: the new phone has WhatsApp; shipping becomes a flat 100 EGP, free for
   orders >= 1,500 EGP, announced in the announcement bar (D43 replaces D27/D30). Split into steps D1-D10; the price and the bar
   line go live only together with a working threshold (none in the API; dashboard investigation is step D6).
+- 2026-12-10: Phase D step D5 approved in the plan: footer WhatsApp icon linking `wa.me/201129236728` (theme footer social).

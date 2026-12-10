@@ -89,6 +89,6 @@ Price notes kept for later: hoodie 2 pcs w/ 15% off 2nd = 1,571; cross-sell add-
 ## Round 11: owner updates (2026-12-10)
 | # | Point | Decision |
 |---|---|---|
-| D41 | Store phone | **Changed to +201129236728** everywhere (Store Info phone, return policy, exchange page). The number **has WhatsApp** (owner). Footer WhatsApp icon: not yet answered (optional) |
+| D41 | Store phone | **Changed to +201129236728** everywhere (Store Info phone, return policy, exchange page). The number **has WhatsApp** (owner). **Footer WhatsApp icon added** linking `wa.me/201129236728` (owner) |
 | D42 | Mobile menu "shows no categories" | Root cause: empty header text colour (dark text on dark drawer). **Fix:** palette `hd_text #FFFFFF` + «بحث» label + 44 px ☰ tap area |
 | D43 | Shipping | **Flat 100 EGP** for all governorates; **free for orders ≥ 1,500 EGP**; **announced in the announcement bar**. Replaces D27 (free everywhere) and D30 (not advertised). Price and bar line go live only with a working threshold |
