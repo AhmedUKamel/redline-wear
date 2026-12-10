@@ -12,7 +12,7 @@ theme_files:     # from remote 2026-12-08: the custom theme's code, served by Ea
 
 palette:       # from remote 2026-12-08. hex colors; empty = theme default. Names match EO CSS variables (--hd-bg ...)
   hd_bg: "#111111"              # header background
-  hd_text: ""                   # header text
+  hd_text: "#FFFFFF"            # header text. WI-21 F1 (D42); live before 2026-12-10: "" synced 2026-12-10
   ann_bg: "#111111"             # announcement bar background
   ann_text: "#FFFFFF"           # announcement bar text
   ft_bg: "#111111"              # footer background

@@ -424,3 +424,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   orders >= 1,500 EGP, announced in the announcement bar (D43 replaces D27/D30). Split into steps D1-D10; the price and the bar
   line go live only together with a working threshold (none in the API; dashboard investigation is step D6).
 - 2026-12-10: Phase D step D5 approved in the plan: footer WhatsApp icon linking `wa.me/201129236728` (theme footer social).
+- 2026-12-10: Phase D1 (WI-21 F1): palette `hd_text` set to `#FFFFFF` in the dashboard. Only that value changed in the public
+  settings; custom domain and native URL identical. Verified on both domains at 390 and 1440 px (home + hoodie page, non-GET
+  requests blocked): menu links, close × and header icons white, drawer opens and closes, desktop category links visible.
+  `theme.yaml` `synced`. The drawer row still reads «Search» (D2).
