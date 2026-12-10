@@ -160,6 +160,12 @@ Endpoints:
 - A full `PATCH /categories/:id` also **clears the category's product links**: re-add the category on its products after it
   (verified 2026-12-10). A product's categories come back sorted by category id, not in the order sent; the theme
   breadcrumb shows the last one.
+- Product `PATCH /products/:id` (full object): `GET /products/:id` returns every field to send back, including the dashboard
+  Advanced Settings (`is_one_page_checkout`, `is_skip_cart`, `is_checkout_before_description`, `buy_now_text`, fake visitors/timer).
+  Build the body from a fresh GET (drop `created_at`, `updated_at`, `parsed_categories`), keep existing variant ids, and add new
+  variants without an id. If a product page still shows the old data a minute after a PATCH (EasyOrders page cache, both
+  domains), send a no-change full PATCH built from the current live product: it refreshes the page at once (verified 2026-12-10).
+  Never resend an old body that has id-less variants: it would add them twice.
 - `GET /orders/:uuid`, `GET /orders/short/:short_id`, `POST /orders`. Status: `PATCH /orders/:uuid/status` body `{"status":"canceled"}`.
   Notes: `POST /order-notes` body `{"order_id","store_id","note","type":"private"|"public"}` (public notes are shown to the customer).
   An order returns `phone_alt`, `sa_national_address` (the Google Maps link field) and `note` (checkout notes), not listed in the docs.
@@ -385,3 +391,11 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   «قطن» / «الأكثر مبيعًا» / demo text. Policy pages 200, demo pages 410. The only console error («n») is thrown by the platform's
   minified code while the test tab leaves a page with its analytics POSTs blocked; a fresh page load has none. Phase B closed;
   next is phase C (C1 product PATCHes; C2 waits for open point I-4).
+- 2026-12-10: Phase C1 (WI-11 + WI-19): all 5 products updated via full-object `PATCH /products/:id`, one user approval each: 3XL
+  added as the last size (variants 32->40, 20->25, 24->30, 24->30, 16->20; old variant ids, prices, photos, categories and Advanced
+  Settings unchanged), English subtitle first, saving line on the 2 suits (1,639 -> 1,299 / 1,580 -> 1,249), fabric bullet «خامة ميلتون
+  تقيلة، مبطنة من جوه، ضد الوبر», size table with a height column and a 3XL row, `buy_now_text` «اطلب الآن — الدفع عند الاستلام» (matches
+  the sticky bar). The sweatpants page stayed stale on both domains for 13 min; a no-change PATCH refreshed it. The suits' 7-column
+  table overflowed the popup at 390 px: `redline-custom.css` shrinks 6+ column tables on phones (re-uploaded, Header Code updated,
+  byte-identical). Verified via API and at 390 px on both domains (sizes M-3XL, texts, table, popup fits; desktop popup unchanged).
+  No «قطن» in category intros. Local files `synced`; open points `size_guide_text` and `fabric` closed. Next: C2 waits for I-4.

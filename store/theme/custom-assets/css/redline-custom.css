@@ -80,3 +80,12 @@ html.rl-lock, html.rl-lock body { overflow: hidden; }
   background: #F0FDF4; color: #15803D; font: 600 13px/1.6 Cairo, sans-serif;
 }
 .rl-stock-badge[hidden] { display: none; }
+
+/* WI-11: suit size tables have 7 columns (height added); shrink wide tables on phones so the last column is not cut off */
+@media (max-width: 768px) {
+  .rl-pop-body { overflow-x: auto; }
+  .rl-pop-table:has(td:nth-child(6)) { font-size: 11px; }
+  .rl-pop-table:has(td:nth-child(6)) td { padding: .45rem .1rem; }
+  .product_description table:has(td:nth-child(6)) { font-size: 11px; }
+  .product_description table:has(td:nth-child(6)) td { padding: .4rem .1rem; }
+}

@@ -4,16 +4,8 @@ _sync: { method: api, route: "/products", remote_id: "e0411abc-2694-4785-af0c-8a
 # 2026-12-09: the dashboard save rewrote description.html (Quill): the size-table header row is merged into one cell. Fixed 2026-12-09: header row is now a bold first <td> row (survives dashboard saves), sent via full-object PATCH and verified live.
 # 2026-12-09: sweatpants only (no top), category melton-sweatpants. 6 photos from the user (1086x1448 / 1078x1351),
 # exported 1200x1200 WebP (scaled to 1200 high, sides padded by stretching the edge pixels, so the background gradient carries on).
-_open: [size_guide_text, fabric]
-_assumptions:   # local_only: generated values; confirm or correct, then remove the key from _open
-  size_guide_text: >-
-    description.html has the pants columns (waist width/length) and weight ranges of the table in
-    melton-oversized-hoodie-tracksuit (M-2XL, hoodie columns removed). Same unconfirmed values as that
-    product; needs a confirmed, final size table.
-  fabric: >-
-    Description says only "melton" plus features visible in the photos (straight wide leg, open hem,
-    slanted side pockets, back patch pocket, front seam line). The waistband (elastic/drawstring) is hidden by the top
-    in every photo and is not mentioned. Composition, weight (GSM), lining and care are unconfirmed.
+# 2026-12-10: WI-11/WI-19 full-object PATCH: 3XL added (24 -> 30 variants, old variant ids kept), English subtitle, fabric line, size table with height + 3XL, buy_now_text with dash. Verified via API and live. The storefront kept serving the old page on both domains for 13 min; a no-change full-object PATCH (built from the current live product) refreshed it at once.
+_open: []
 
 # --- basics ---
 name: "سويت بانتس ميلتون وايد ليج"
@@ -21,6 +13,7 @@ slug: "melton-wide-leg-sweatpants"                      # = folder name, English
 sku: ""
 categories: [winter-collection, melton-sweatpants]   # category slugs
 description_file: description.html   # HTML; may include YouTube iframe
+fabric: "خامة ميلتون تقيلة، مبطنة من جوه، ضد الوبر"   # WI-19/D33 (composition % open, I-2)
 tags_local_only: [sweatpants, wide-leg, winter]           # for our organization only; EO has no tags field
 
 # --- pricing (EGP) ---
@@ -54,8 +47,8 @@ is_quantity_hidden: false
 
 # --- page behaviour ---
 hidden: false                 # dashboard-only: hide from store, direct link still works
-buy_now_text: "اطلب الآن الدفع عند الاستلام"   # WI-09/D14, set in the dashboard 2026-12-10, verified live
-is_one_page_checkout: true    # WI-09 2a, dashboard-only: "Purchase the product from the same page" (not in the API response)
+buy_now_text: "اطلب الآن — الدفع عند الاستلام"   # WI-11/D14 (matches the sticky bar), sent via API 2026-12-10, verified live
+is_one_page_checkout: true    # WI-09 2a, dashboard-only: "Purchase the product from the same page" (returned by GET /products/:id since 2026-12-10)
 is_checkout_before_description: true   # dashboard: "Make checkout form before product description"
 is_skip_cart: true            # dashboard: "Skip Cart" (hides «أضف للسلة»)
 is_fixed_bottom_buy: false    # dashboard: "Activate the Fixed Buy Button at the Bottom of the Page" (decide at B2, WI-10 F1)
@@ -65,9 +58,9 @@ is_reviews_enabled: true
 show_landing_page: false      # dashboard-only (see marketing/landing-pages)
 
 # --- urgency / social proof (optional) ---
-fake_visitors_min: null
-fake_visitors_max: null
-fake_timer_hours: null        # 1-72
+fake_visitors_min: 20           # from remote 2026-12-10
+fake_visitors_max: 70           # from remote 2026-12-10
+fake_timer_hours: 1            # 1-72, from remote 2026-12-10
 phantom_stock: null           # dashboard-only, 1-99
 
 # --- variations (same 6 colours and hex as melton-oversized-hoodie-tracksuit) ---
@@ -88,8 +81,9 @@ variations:
       - { name: "L", value: "L" }
       - { name: "XL", value: "XL" }
       - { name: "2XL", value: "2XL" }
+      - { name: "3XL", value: "3XL" }
 
-# --- variants: 6 colors x 4 sizes = 24, all 790 EGP ---
+# --- variants: 6 colors x 5 sizes = 30, all 790 EGP ---
 variants:
   - { options: { "اللون": "رصاصي فاتح", "المقاس": "M" }, price: 790, sale_price: null, quantity: null, sku: "" }
   - { options: { "اللون": "رصاصي فاتح", "المقاس": "L" }, price: 790, sale_price: null, quantity: null, sku: "" }
@@ -115,6 +109,12 @@ variants:
   - { options: { "اللون": "جنزاري", "المقاس": "L" }, price: 790, sale_price: null, quantity: null, sku: "" }
   - { options: { "اللون": "جنزاري", "المقاس": "XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
   - { options: { "اللون": "جنزاري", "المقاس": "2XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "رصاصي فاتح", "المقاس": "3XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "كافيه", "المقاس": "3XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "بني", "المقاس": "3XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "زيتي", "المقاس": "3XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "اسود", "المقاس": "3XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
+  - { options: { "اللون": "جنزاري", "المقاس": "3XL" }, price: 790, sale_price: null, quantity: null, sku: "" }
 
 # --- per-product pixels (dashboard-only #/products/create/8): ids only, never full code ---
 pixels: []                    # - { type: facebook|tiktok|snapchat, id: "" }
