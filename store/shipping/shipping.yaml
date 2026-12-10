@@ -1,11 +1,12 @@
 # Shipping (API: PATCH /shipping, dashboard #/shipping). Prices per governorate.
-# Spec: WI-14 (D27, D30). Free shipping is not advertised anywhere else (D30).
-# When the free period ends: fill governorate prices, then PATCH /shipping (separate approval).
-_sync: { method: api, route: "PATCH /shipping", status: synced, last_synced: "2026-12-10" }  # no API call: matches live (default_shipping_price 0, verified via live-settings.py)
+# Spec: WI-22 (D43): flat 100 EGP (Store Settings Shipping Price), free from 1,500 EGP (marketing/coupons.yaml).
+# Zone prices may come later: fill governorates, then PATCH /shipping (separate approval).
+_sync: { method: api, route: "PATCH /shipping", status: ready, last_synced: "2026-12-10" }  # no API call: matches live (default_shipping_price 0, verified via live-settings.py)
 country: "EG"          # [not public]
 is_active: true
 shipping_company_integration: false   # dashboard-only
-# temporarily free for all governorates (owner decision 2026-12-09)
+flat_price: 100                 # record only, applied in Store Settings (general.yaml)
+free_shipping_threshold: 1500   # record only, applied as an automatic discount (marketing/coupons.yaml)
 governorates: []
 #  - { name: "cairo", price: null }
 # API sends: {"is_active":true,"cities":"cairo:30,giza:40"}

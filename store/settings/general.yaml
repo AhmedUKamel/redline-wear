@@ -3,7 +3,7 @@
 # Fields marked [not public] cannot be read from the storefront; they are verified by the user in the dashboard.
 # 2026-12-08: public fields verified with live-settings.py; logo/favicon pixel-identical to local files;
 # [not public] fields confirmed by the user ("applied").
-_sync: { method: dashboard, route: "#/main-settings", status: synced, last_synced: "2026-12-10" }
+_sync: { method: dashboard, route: "#/main-settings", status: changed, last_synced: "2026-12-10" }
 store_language: "ar"                          # Preferred Store Language: ar | en
 store_name: "RED Line | هوديز وسويت بانتس وسوتس ميلتون في مصر"   # from remote 2026-12-09: same backend field as seo.yaml
                                               # main_site_title (the SEO save overwrites it); keep both equal. Brand name = brand.name.display
@@ -19,7 +19,7 @@ store_logo: "brand/assets/logo/redline-logo-light.png"   # = brand.logo.primary
 store_logo_remote_url: "https://files.easy-orders.net/1796760506165248157.png"
 favicon: "brand/assets/favicon/favicon-32.png"           # = brand.favicon.file
 favicon_remote_url: "https://files.easy-orders.net/1796760525932068836.png"
-default_shipping_price: 0                     # Shipping Price (0 = free). Per-governorate prices live in shipping/
+default_shipping_price: 100                   # WI-22 (D43), apply pending; live 0. Shipping Price (0 = free). Per-governorate prices live in shipping/
 font: "Cairo"                                 # Select Font
 currency: "EGP"                               # [not public] storefront shows symbol "ج.م"
 country: "Egypt"                              # [not public]

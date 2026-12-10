@@ -1,6 +1,18 @@
-# Discount Coupons app (dashboard #/plugins -> Discount Coupons). Dashboard-only.
-_sync: { method: dashboard, route: "#/plugins (Discount Coupons)", status: draft, last_synced: "" }
+# Coupons (dashboard Marketing Tools -> Coupons -> Add Discount). Dashboard-only.
+_sync: { method: dashboard, route: "Marketing Tools -> Coupons", status: ready, last_synced: "" }
 coupons: []
+# WI-22 (D43): automatic discount, no code.
+automatic_discounts:
+  - title: "شحن مجاني فوق 1500"      # shown to customers at checkout
+    type: free_shipping
+    method: automatic
+    min_order: 1500
+    shipping_cost_below: 1000           # applies only where shipping costs less than this
+    max_uses: null
+    combine_with: []
+    starts: "2026-12-10"                # 18:20 Africa/Cairo
+    ends: ""
+    # 2026-12-10: saved in the dashboard (owner). Activation not confirmed: public /coupons/settings says "record not found".
 #  - code: ""
 #    type: ""          # percent | fixed (confirm options in dashboard)
 #    value: null
