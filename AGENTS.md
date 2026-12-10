@@ -160,7 +160,9 @@ Endpoints:
 - A full `PATCH /categories/:id` also **clears the category's product links**: re-add the category on its products after it
   (verified 2026-12-10). A product's categories come back sorted by category id, not in the order sent; the theme
   breadcrumb shows the last one.
-- `GET /orders/:uuid`, `GET /orders/short/:short_id`, `POST /orders`, update status, add notes.
+- `GET /orders/:uuid`, `GET /orders/short/:short_id`, `POST /orders`. Status: `PATCH /orders/:uuid/status` body `{"status":"canceled"}`.
+  Notes: `POST /order-notes` body `{"order_id","store_id","note","type":"private"|"public"}` (public notes are shown to the customer).
+  An order returns `phone_alt`, `sa_national_address` (the Google Maps link field) and `note` (checkout notes), not listed in the docs.
   There is **no** "list all orders" endpoint.
 - `PATCH /shipping` with body `{"is_active":true,"cities":"cairo:30,alexander:40"}`
 - Query params: `filter=field||op||value` (eq, ne, gt, lt, gte, lte, $in, cont, isnull, notnull), `sort=field,DESC`, `limit`, `page`, `fields`, `join`
@@ -366,3 +368,9 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   A full category PATCH (position 4 -> 0) cleared its product links (re-added). Verified on both domains at 390 and 1440 px: section
   order, banner and thumbnail byte-identical, banner click, hero links, colour dots, grid 2 columns on mobile, no «الأكثر مبيعًا».
   Section 6 (fabric) stays an open point. `home-builder.yaml` and `winter-collection.yaml` `synced`.
+- 2026-12-10: Phase B5 test order. Dry run first (headless Chromium, every write blocked): the form fields, COD and free shipping were correct, but
+  EasyOrders only rejects phones under 11 characters (02/013 prefixes, 12 digits and Arabic digits passed), and Turnstile blocks headless
+  submits. Added WI-12 F4 phone check to `redline-custom.js` (normalizes digits/spaces, requires `^01[0125][0-9]{8}$`, blocks submit with the
+  spec error text). Re-uploaded and linked in Header Code; byte-identical and verified on both domains. The owner placed test order #1 on a
+  phone (hoodie, 849 EGP, no shipping charge, `cod`, all 7 fields stored incl. maps link, alt phone, notes; no `/checkout` step). Cancelled via API
+  with user approval (`canceled`, private note «test»). `checkout-fields.yaml`, `payment-methods.yaml`, `assets.yaml` `synced`. Next is B6.

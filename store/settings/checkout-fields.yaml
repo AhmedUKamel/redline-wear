@@ -2,7 +2,7 @@
 # Built-in fields (full name, phone, governorate, address) always exist. Extra fields below.
 # Spec: docs/implementation-specs.md WI-12 (decisions D25, D29). Email off, no postcode.
 # Not visible in public store data: verified by the user in the dashboard and on the approved test order (phase B5).
-_sync: { method: dashboard, route: "#/checkout-fields", status: ready, last_synced: "" }
+_sync: { method: dashboard, route: "#/checkout-fields", status: synced, last_synced: "2026-12-10" }
 builtin_fields:            # always on and required; labels set only if the dashboard allows editing them
   - { key: full_name,   order: 1, field_name: "الاسم بالكامل",     helper_text: "",                                      required: true }
   - { key: phone,       order: 2, field_name: "رقم الموبايل",      helper_text: "11 رقم يبدأ بـ 01",                     required: true }
@@ -34,4 +34,4 @@ phone_validation:
   pattern: "^01[0125][0-9]{8}$"
   normalize: "Arabic digits ٠-٩ to 0-9, strip spaces"
   error_text: "رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015"
-  status: custom_js        # redline-custom.js F4; live after the JS re-upload
+  status: custom_js        # redline-custom.js F4, live and verified 2026-12-10 on both domains

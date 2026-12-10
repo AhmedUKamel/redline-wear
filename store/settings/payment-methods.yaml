@@ -1,7 +1,7 @@
 # Payment Methods (dashboard #/payment-methods). Dashboard-only. Gateway credentials are NOT stored here
 # (they are secrets: enter them in the dashboard directly).
 # Spec: WI-13 (D26): cash on delivery only. Not visible in public store data: confirmed by the user, checked on the B5 test order.
-_sync: { method: dashboard, route: "#/payment-methods", status: ready, last_synced: "" }
+_sync: { method: dashboard, route: "#/payment-methods", status: synced, last_synced: "2026-12-10" }
 cod: true          # Cash on Delivery (الدفع عند الاستلام)
 paymob: false
 kashier: false
