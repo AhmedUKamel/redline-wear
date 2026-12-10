@@ -399,3 +399,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   table overflowed the popup at 390 px: `redline-custom.css` shrinks 6+ column tables on phones (re-uploaded, Header Code updated,
   byte-identical). Verified via API and at 390 px on both domains (sizes M-3XL, texts, table, popup fits; desktop popup unchanged).
   No «قطن» in category intros. Local files `synced`; open points `size_guide_text` and `fabric` closed. Next: C2 waits for I-4.
+- 2026-12-10: Hero sub-headline (WI-05 follow-up to WI-11): slides 2-3 rebuilt with `SIZES_3XL=1` («... ألوان كتير ومقاسات لحد 3XL»;
+  the sweatpants line drops the fabric phrase, which stays on the trust bar and product pages). Slide 1 unchanged. The 4 images were
+  uploaded in the Home Builder and verified byte-identical on both domains (the slider loads client-side: read it from a rendered
+  page, not the HTML), links unchanged, checked at 390 and 1440 px. `home-builder.yaml` `synced`.
