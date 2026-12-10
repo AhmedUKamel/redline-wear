@@ -693,8 +693,8 @@ Cairo only. webp ≈ 60 KB each. Approved by the owner before this spec was comm
 | melton-crewneck-sweatshirt-tracksuit | crewneck chart, sweatpants chart | M–2XL | 20 → 16 |
 
 The hoodie tracksuit stops at 2XL because its pants stop at 2XL (one size selector covers both pieces, as today). Each image is
-uploaded **once** in the dashboard (on its single-piece product) and the suits reuse the same `files.easy-orders.net` URL through
-the API. In `product.yaml` the chart is listed in `images` by its shared path `../../size-charts/images/size-chart-<key>.webp`
+uploaded **once** through `#/upload-assets` (no product save, so the dashboard editor does not rewrite any description)
+and attached to all products through the API PATCH. Done 2026-12-10 (E2), byte-identical. In `product.yaml` the chart is listed in `images` by its shared path `../../size-charts/images/size-chart-<key>.webp`
 (the only shared media; each URL is recorded once, in `size-charts.yaml remote_url`).
 
 ### WI-23: product updates (D44–D47)
@@ -769,8 +769,8 @@ WhatsApp templates mention no size. Not changed.
 | Step | WI | Change | Where | Needs |
 |---|---|---|---|---|
 | E1 | all | Images approved; local edits: 5 `product.yaml` + `description.html`, JS/CSS (WI-24), hero script, thumbs script | Local | Owner approved the images |
-| E2 | WI-23 | Upload the 3 chart images, one per single-piece product, as the last gallery image; record URLs, check byte-identical | Dashboard (owner) | Approval |
-| E3 | WI-24 | Popup JS/CSS upload + Header Code | Dashboard upload | Approval |
+| E2 | WI-23 | Upload the 3 chart images via `#/upload-assets`; record URLs, check byte-identical (done 2026-12-10) | Dashboard (owner) | Approval |
+| E3 | WI-24 | Popup JS/CSS upload + Header Code (done 2026-12-10) | Dashboard upload | Approval |
 | E4 | WI-23 | Pilot PATCH `melton-crewneck-sweatshirt` (3XL removed, chart, description); check the variant removal | API | Approval |
 | E5 | WI-23 | PATCH the other 4 products (one approval each) | API | Approval; E4 passed |
 | E6 | WI-25 | Hero slides 2–3 rebuilt and uploaded | Dashboard Home Builder | Approval |

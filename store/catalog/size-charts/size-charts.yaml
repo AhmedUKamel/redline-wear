@@ -3,7 +3,7 @@
 # crewneck -> melton-crewneck-sweatshirt (+ crewneck tracksuit), sweatpants -> melton-wide-leg-sweatpants (+ both tracksuits).
 # Values come from the owner's 3 charts (2026-12-10). Images: scripts/size-charts.sh -> images/size-chart-<key>.webp.
 # Image upload is a dashboard step; record the URL in remote_url after upload.
-_sync: { method: dashboard, route: "Products > (any) > Images (upload once, reuse the URL)", remote_id: null, status: ready, last_synced: null }   # images approved 2026-12-10, upload pending (E2)
+_sync: { method: dashboard, route: "#/upload-assets (then attached to products via PATCH)", remote_id: null, status: synced, last_synced: "2026-12-10" }   # images uploaded via #/upload-assets (E2), byte-identical
 _open: [crewneck_weights_m_l]
 _assumptions:   # local_only
   crewneck_weights_m_l: >-
@@ -23,7 +23,7 @@ charts:
       - ["2XL", 64, 74, "من 100 إلى 110 كجم"]
       - ["3XL", 66, 76, "من 110 إلى 120 كجم"]
     notes: ["العرض يُقاس من تحت الإبط إلى تحت الإبط", "ملحوظة: المقاسات ± 1 سم"]
-    remote_url: null
+    remote_url: "https://files.easy-orders.net/1796937393505515647.webp"   # #/upload-assets 2026-12-10, byte-identical
   crewneck:
     title_word: "السويت شيرت"
     kicker: "MELTON CREWNECK SWEATSHIRT"
@@ -36,7 +36,7 @@ charts:
       - ["XL",  62, 68, "من 85 إلى 100 كجم"]
       - ["2XL", 64, 70, "من 100 إلى 120 كجم"]
     notes: ["العرض يُقاس من تحت الإبط إلى تحت الإبط", "ملحوظة: المقاسات ± 1 سم"]
-    remote_url: null
+    remote_url: "https://files.easy-orders.net/1796937377598241973.webp"   # #/upload-assets 2026-12-10, byte-identical
   sweatpants:
     title_word: "السويت بانتس"
     kicker: "MELTON WIDE-LEG SWEATPANTS"
@@ -49,4 +49,4 @@ charts:
       - ["XL",  62, 106, "من 90 إلى 105 كجم"]
       - ["2XL", 64, 108, "من 105 إلى 120 كجم"]
     notes: ["الطول يُقاس من الوسط لآخر الرجل", "ملحوظة: المقاسات ± 1 سم"]
-    remote_url: null
+    remote_url: "https://files.easy-orders.net/1796937404363519269.webp"   # #/upload-assets 2026-12-10, byte-identical

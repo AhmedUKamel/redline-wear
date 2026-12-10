@@ -507,3 +507,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   `scripts/size-charts.sh` from `store/catalog/size-charts/size-charts.yaml` (images approved by the owner), size popup to show
   both suit tables, hero slides 2-3 without «لحد 3XL», suits thumbnail badge removed. Decisions D44-D49; open point E-1
   (crewneck M/L weights overlap).
+- 2026-12-10: Phase E2+E3: the 3 size-chart images uploaded via `#/upload-assets` (not on a product, so no description rewrite),
+  byte-identical, URLs in `size-charts.yaml`. Popup CSS/JS (WI-24, every size table with its caption) uploaded and Header Code updated:
+  byte-identical on both domains, mobile menu check passes. Until E5 the suits' old 7-column table scrolls sideways in the popup on phones.
