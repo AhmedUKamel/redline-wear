@@ -420,3 +420,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   `hd_text` is empty, so links are #0F0F0F on #111111 (same cause hides header icons after scrolling and desktop nav on product
   pages; fix `hd_text #FFFFFF`); WI-22 free shipping >= 1,500 EGP: no API threshold, blocked on zone prices and a dashboard
   investigation. Decisions D41-D43 in `docs/spec-decisions.md`.
+- 2026-12-10: Phase D plan updated with the owner's answers: the new phone has WhatsApp; shipping becomes a flat 100 EGP, free for
+  orders >= 1,500 EGP, announced in the announcement bar (D43 replaces D27/D30). Split into steps D1-D10; the price and the bar
+  line go live only together with a working threshold (none in the API; dashboard investigation is step D6).

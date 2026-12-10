@@ -486,17 +486,19 @@ intros for «قطن» and fix via dashboard if found). `product.yaml fabric` fil
 
 Three owner requests, analysed and checked read-only against the live store on 2026-12-10 (headless Chromium at
 390 and 1440 px with every non-GET request blocked, both domains, theme stylesheet read, API `GET` only).
-Decisions in `spec-decisions.md` Round 11 (D41–D43). Same rules as phases A–C: local file first → diff → approval per change → apply → verify on both domains → `synced` → change log → commit.
+Owner answers received the same day (D41–D43 in `spec-decisions.md` Round 11). Same rules as phases A–C: local file first →
+diff → approval per change → apply → verify on both domains → `synced` → change log → commit.
 
 | WI | Work item | Decision | Sync | Status |
 |---|---|---|---|---|
-| WI-20 | Store phone → `+201129236728` everywhere | D41 | Dashboard | Ready (2 confirmations below) |
+| WI-20 | Store phone → `+201129236728` everywhere (has WhatsApp) | D41 | Dashboard | Ready |
 | WI-21 | Mobile menu shows no categories (header text colour) | D42 | Dashboard (+ CSS/JS) | Ready |
-| WI-22 | Free shipping for orders ≥ 1,500 EGP | D43 | Investigation → dashboard / API | **Blocked** (prices + mechanism) |
+| WI-22 | Shipping: flat 100 EGP, free for orders ≥ 1,500 EGP, announced in the bar | D43 | Investigation → dashboard | Ready for step 1; go-live gated |
 
 ### WI-20: Store phone number (D41)
-**New value:** `+201129236728` (011 prefix, 11 local digits: passes the WI-12 F4 pattern `^01[0125][0-9]{8}$`).
-Display format in texts follows the existing style: `‎+20 11 29236728` (with the LRM mark so it renders left-to-right in Arabic).
+**New value:** `+201129236728` (011 prefix, 11 local digits: passes the WI-12 F4 pattern `^01[0125][0-9]{8}$`). The owner confirmed
+the number has WhatsApp, so the policy line «كلمنا على واتساب» stays. Display format in texts follows the existing style:
+`‎+20 11 29236728` (LRM mark first so it renders left-to-right in Arabic).
 
 **Where the old number `+20 10 21593552` is used (grep + live check, 2026-12-10):**
 | # | Place | Local file | Public? | Sync |
@@ -509,13 +511,12 @@ Display format in texts follows the existing style: `‎+20 11 29236728` (with t
 Not affected (checked): home and product page HTML, footer (no phone rendered; `footer_phone_label` exists but no phone shows),
 theme settings, `operations/whatsapp-templates.md` (no number in it), announcement bar, Header Code.
 
-**Steps:** edit 1–4 locally → show diff → approval → dashboard checklist (Store Info phone + return-policy line; simple page
-bullet) → verify. **Accept:** `grep -rn 21593552` finds only history (change log); the exchange page HTML on both domains
-contains `29236728` and not `21593552`; the return-policy accordion on a product page (rendered, 390 px) shows the new number on
-both domains; user confirms the Store Info phone field (screenshot).
+**Optional (asked, not yet answered):** a WhatsApp icon in the theme footer linking `https://wa.me/201129236728`
+(`theme.yaml footer.social`, `social-links.yaml`). Step D5 below; skipped unless the owner says yes.
 
-**To confirm with the owner:** (a) the new number has WhatsApp (the policy line says «كلمنا على واتساب»); (b) optional: use it
-for the footer WhatsApp social icon (`wa.me/201129236728`, closes part of `social-links.yaml _open`), or leave social links open.
+**Accept:** `grep -rn 21593552 store docs` finds nothing outside history; the exchange page HTML on both domains contains
+`29236728` and not `21593552`; the rendered return-policy accordion on a product page (390 px) shows the new number on both
+domains; the user confirms the Store Info phone field (screenshot).
 
 ### WI-21: Mobile menu shows no categories (D42)
 **Finding (reproduced on both domains, with and without our custom CSS/JS):** tapping ☰ **does** open the drawer
@@ -535,12 +536,12 @@ links are `#0F0F0F` on `#111111` (contrast ≈ 1:1, invisible) and the close ico
 "header text"). One value fixes every row above. Footer is not affected (`ft_text` defaults to white).
 Also uses `--hd-text`: product-card image arrows (`.ps-card-media__arrow`) and the mobile account block; check them after.
 
-**Fix F2 (recommended, custom JS):** the drawer row label «Search» is English and is not a theme label key (comes from the
-platform bundle). `redline-custom.js`: replace the text of `.ps-mobile-link--iconrow span` «Search» → «بحث» (also «Language» →
-«اللغة» if it ever shows), re-run when the drawer opens.
+**Fix F2 (custom JS):** the drawer row label «Search» is English and is not a theme label key (comes from the platform
+bundle). `redline-custom.js`: replace the text of `.ps-mobile-link--iconrow span` «Search» → «بحث» (also «Language» → «اللغة»
+if it ever shows), re-run when the drawer opens.
 
-**Fix F3 (recommended, custom CSS):** the ☰ button hit area is only 14 × 20 px. `redline-custom.css`: give `.ps-menu-btn` a
-44 × 44 px hit area with padding + equal negative margin, so the icon does not move.
+**Fix F3 (custom CSS):** the ☰ button hit area is only 14 × 20 px. `redline-custom.css`: give `.ps-menu-btn` a 44 × 44 px hit
+area with padding + equal negative margin, so the icon does not move.
 
 F2 + F3 ship as one re-upload of both custom files + Header Code update (same flow as WI-10). Not changed: the drawer slides in
 from the left while the button is on the right (theme behaviour, cosmetic).
@@ -548,46 +549,69 @@ from the left while the button is on the right (theme behaviour, cosmetic).
 **Accept (both domains, 390 and 1440 px):** tap ☰ → drawer shows «أطقم ميلتون كاملة / هوديز ميلتون / سويت بانتس ميلتون /
 بحث» in white, close × visible and closes the drawer; each link opens its category; header icons stay white after scrolling;
 desktop nav visible on a product page; hero header and footer unchanged; custom files byte-identical; only Cairo loads.
-Save the probe as a read-only `scripts/mobile-menu-check.sh` for future theme saves.
+New read-only `scripts/mobile-menu-check.sh` (the probe used for this analysis) re-runs these checks after any theme save.
 
-### WI-22: Free shipping for orders ≥ 1,500 EGP (D43)
+### WI-22: Shipping 100 EGP, free from 1,500 EGP, announced (D43, replaces D27 and D30)
+**Target (owner, 2026-12-10):**
+- One **flat price of 100 EGP** for every governorate (zone prices may come later).
+- Orders with a total **≥ 1,500 EGP ship free**.
+- The rule is **announced in the announcement bar** (D30 «not advertised» no longer applies).
+
 **Facts (2026-12-10):**
-- Shipping is free for every governorate today (`shipping_cost` 0, `shipping.yaml governorates: []`, D27). A threshold only
-  means something **after** governorate prices exist, so this needs the prices first (owner: "not defined yet").
-- The Public API has **no** threshold: `PATCH /shipping` takes only `is_active` + `cities` ("name:cost,..."). The other
-  mechanisms are per product (`is_free_shipping`, all 5 products `false`) and per order (`shipping_cost` on `POST /orders`), and
-  neither is a cart-total rule. No product reaches 1,500 alone (highest 1,299), so per-product free shipping cannot express it.
-- Orders are placed from the one-page form (skip cart, D13/WI-09): one product per order, quantity counter available. In practice
-  ≥ 1,500 means 2+ pieces of the same product (for example 2 hoodies 1,698, 2 sweatpants 1,580, 2 suits 2,498+);
-  mixing different products in one order is not possible from the form.
+- Shipping is free everywhere today: Store Settings `default_shipping_price: 0` (live `shipping_cost` 0), `shipping.yaml
+  governorates: []`.
+- The Public API has **no** threshold: `PATCH /shipping` takes only `is_active` + `cities` ("name:cost,..."); `GET /shipping`
+  does not exist (404), so zone prices cannot be read back. The other mechanisms are per product (`is_free_shipping`, all 5
+  products `false`) and per order (`shipping_cost` on `POST /orders`); neither is a cart-total rule. No product reaches 1,500
+  alone (highest 1,299), so per-product free shipping cannot express it.
+- Orders come from the one-page form (skip cart, WI-09): one product per order with a quantity counter. In practice ≥ 1,500
+  means 2+ pieces of the same product (2 hoodies 1,698, 2 sweatpants 1,580, 2 suits 2,498+).
 
-**Step 1: investigation (read-only, with the owner in the dashboard):** look for a native rule in `#/shipping`
-(e.g. "free shipping above"), the Store Settings shipping block, and the apps in `#/plugins` (Discount Coupons: free-shipping
-coupon with a minimum; Offers/Bundles). Record the finding in `easyorders-guide.md` §4.
+**Where the flat price lives:** Store Settings → Shipping Price (`general.yaml default_shipping_price: 100`). It is one field and
+is public (`live-settings.py` → `default_shipping_price`), so it can be verified. `shipping.yaml` stays without zone prices
+(`governorates: []`) and gets `flat_price: 100` and `free_shipping_threshold: 1500` as a record. Fallback if the dashboard
+ignores the default price while zones exist: `PATCH /shipping` with all 27 governorates at 100 (separate approval).
+
+**Go-live gate (important):** the 100 EGP price and the announcement line go live **only together with a working threshold**.
+Charging 100 on a 1,698 order while the bar promises free shipping would be a false claim. Until the threshold works, shipping
+stays free (today's state).
+
+**Step 1: investigation (read-only, owner in the dashboard, I guide):** look for a native rule in `#/shipping` (e.g. "free
+shipping above"), the Store Settings shipping block, and the apps in `#/plugins` (Discount Coupons: free-shipping coupon with a
+minimum; Offers/Bundles: free shipping from 2 pieces). Record the finding in `easyorders-guide.md` §4.
 
 **Step 2, by result:**
-- **2a: native rule exists:** set it to 1,500 in the dashboard and record it in `shipping.yaml` (`free_shipping_threshold: 1500`).
-- **2b: no native rule:** options for the owner: (i) **quantity offer** instead (free shipping on 2+ pieces) if the offers app
-  supports it; (ii) **manual**: checkout charges the zone price, the team removes shipping when confirming orders ≥ 1,500
-  (customer sees the higher total at checkout, so this needs clear wording); (iii) drop the threshold. A storefront script
-  **must not** fake it: the server total wins, and the customer would be charged differently from what was shown.
-- Then: zone prices in `shipping.yaml` → `PATCH /shipping` (separate approval).
+- **2a, native rule exists (expected path):** set the threshold to 1,500 and Shipping Price to 100 in the same session; record
+  both locally.
+- **2b, native "2+ pieces" rule only:** propose to the owner as the equivalent (every 2-piece order of any product is ≥ 1,580),
+  with the bar text changed to match the real rule; owner decides.
+- **2c, nothing native:** stop and report. Options: keep free shipping until a solution exists (recommended), or manual removal
+  by the team at confirmation (not recommended: the checkout would show 100 while the bar promises free). A storefront script
+  must not fake it: the server total wins.
 
-**Owner decisions needed:** (1) price per governorate (or one flat price); (2) **D30 conflict**: a threshold only drives
-bigger orders if customers know it. Advertise it («شحن مجاني للطلبات فوق 1,500 ج.م» in the announcement bar, product page,
-shipping policy) or keep it silent? (3) is 1,500 measured before or after any discount (no coupons today, so the same for now).
-If advertised: the announcement line (WI-02), a shipping-policy line (WI-15, Store Info + `shipping-policy` page) and the
-WhatsApp templates change too, each verified on both domains.
+**Announcement bar (after step 2 is verified):** add a 4th marquee line, first in the list:
+`"🚚 شحن مجاني للطلبات فوق 1,500 ج.م"` (`theme.yaml announcement_bar.text`, Home Builder → theme settings). The other 3 lines stay.
+The trust bar, shipping policy and WhatsApp templates are not changed (the shipping policy already says «مصاريف الشحن بتظهر في
+صفحة الطلب قبل التأكيد», which stays true).
 
-**Accept:** a test order under 1,500 shows the zone price, and one ≥ 1,500 shows «مجاني»/0 at checkout and in `GET /orders/:id`
-`shipping_cost` (two test orders, cancelled via API with approval, private note «test»).
+**Accept:**
+- `live-settings.py`: `default_shipping_price` 100 on both domains; the form shows 100 for 1 piece and «مجاني»/0 for 2 hoodies
+  (read in headless Chromium, no submit).
+- Two test orders placed by the owner on a phone (Turnstile blocks headless submits): 1 hoodie (849 + 100 = 949) and 2 hoodies
+  (1,698, shipping 0). Read with `GET /orders/:id` (`shipping_cost`, `total_cost`), then cancelled via API with approval (private
+  note «test»). Never retry `POST /orders`.
+- The bar shows the new line first on both domains, mobile and desktop; the other 3 lines unchanged; only Cairo loads.
 
-### Phase D order
-| Step | Item | Needs |
-|---|---|---|
-| D1 | WI-21 F1 palette `hd_text` (fixes the menu now) | Approval |
-| D2 | WI-21 F2+F3 JS/CSS re-upload + `mobile-menu-check.sh` | Approval |
-| D3 | WI-20 phone (4 places) | Approval + WhatsApp confirmation |
-| D4 | WI-22 step 1 dashboard investigation | Owner in the dashboard |
-| D5 | WI-22 step 2 + zone prices + test orders | Owner decisions (prices, advertising) |
-| D6 | Verify both domains, change log, commit `store: phase D` | — |
+### Phase D steps (one approval per step)
+| Step | WI | Change | Where | Needs |
+|---|---|---|---|---|
+| D1 | WI-21 F1 | Palette `hd_text` → `#FFFFFF` (fixes the menu) | Dashboard Themes | Approval |
+| D2 | WI-21 F2+F3 | «بحث» label + 44 px ☰ tap area; re-upload JS/CSS, Header Code; add `mobile-menu-check.sh` | Dashboard upload | Approval |
+| D3 | WI-20 #1–2 | Store Info phone + return-policy line | Dashboard `#/store-info` | Approval; user confirms phone field |
+| D4 | WI-20 #3–4 | `exchange-return-policy` page bullet; spec §WI-15 quote | Dashboard `#/simple-pages` + local | Approval |
+| D5 | WI-20 opt. | Footer WhatsApp icon `wa.me/201129236728` | Dashboard | Owner yes/no |
+| D6 | WI-22 step 1 | Find a native threshold rule | Dashboard (read-only) | Owner in the dashboard |
+| D7 | WI-22 step 2 | Threshold 1,500 + Shipping Price 100 (same session) | Dashboard | Approval; D6 result 2a/2b |
+| D8 | WI-22 bar | Announcement line «🚚 شحن مجاني للطلبات فوق 1,500 ج.م» | Dashboard Home Builder | Approval; D7 verified |
+| D9 | WI-22 test | 2 test orders (949 / 1,698), read via API, cancel | Phone + API | Owner places; approval to cancel |
+| D10 | all | Verify both domains, `synced`, change log, commit `store: phase D` | — | — |
