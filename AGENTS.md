@@ -479,3 +479,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   Previewed locally with a simulated cart: all 5 products add the selected colour, size and quantity once, failure message, count
   after «كمّل تسوّق», in-app navigation, mixed cart 1,639 free shipping; mobile menu check and 24-view regression pass (the old
   "no «أضف للسلة»" rule no longer applies). Upload pending; `assets.yaml` `ready`.
+- 2026-12-10: Add-to-cart button and dark checkout header live: the owner uploaded both files and updated Header Code. Both domains load
+  the new files (byte-identical). Verified with a simulated cart (nothing written to the store): all 5 products add the selected colour,
+  size and quantity once, failure message, cart count after «كمّل تسوّق», mixed cart 1,639 with free shipping on `/checkout`; mobile
+  menu check and 24-view regression pass. `assets.yaml` `synced`. Open: one real cart test by the owner on a phone.
