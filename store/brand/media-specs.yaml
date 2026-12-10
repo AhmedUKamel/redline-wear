@@ -15,7 +15,8 @@ trust_icon:  { size_px: [96, 96], format: png, background: transparent, color: "
 category_thumb: { size_px: [600, 600], ratio: "1:1" }
 slider_desktop: { size_px: [1920, 840], format: webp, note: "sharp theme: 16:7 box, min-height 420px, object-fit cover; header overlays the top ~92px (checked 2026-12-09)" }
 slider_mobile:  { size_px: [900, 1400], format: webp, note: "sharp theme: 9:14 box at <=768px (mobile_image via <picture>), header overlays the top (checked 2026-12-09)" }
-banner:      { size_px: [1920, 600], format: webp }
+banner:      { size_px: [1920, 600], format: webp, note: "platform banner (not the theme): full width, height from the image ratio, no crop (checked 2026-12-10)" }
+banner_mobile: { size_px: [900, 850], format: webp, note: "shown at <= 425px via <picture>; any ratio works" }
 payment_methods_image: { max_height_px: 95, format: png }
 text_limits:
   product_name_chars: 60

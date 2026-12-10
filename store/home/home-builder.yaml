@@ -1,5 +1,5 @@
 # Homepage (dashboard #/home-builder). Dashboard-only. Order of `sections` = order on the page.
-_sync: { method: dashboard, route: "#/home-builder", status: synced, last_synced: "2026-12-10" }
+_sync: { method: dashboard, route: "#/home-builder", status: changed, last_synced: "2026-12-10" }
 # Open points: fields the user deferred. Remove an entry once its value is provided.
 _open: [fabric_banner_image]  # inside-fabric close-up for the fabric section (docs/implementation-specs.md WI-08, I-3)
 sections:
@@ -35,6 +35,35 @@ sections:
       - { icon: media/trust/trust-inspect.png,  title: "المعاينة",  text: "عاين الأوردر قبل ما تدفع",         remote_url: "https://files.easy-orders.net/1796853917836661407.png" }
       - { icon: media/trust/trust-exchange.png, title: "الاستبدال", text: "استبدال مجاني خلال 14 يوم",        remote_url: "https://files.easy-orders.net/1796853942751666338.png" }
       - { icon: media/trust/trust-delivery.png, title: "التوصيل",   text: "توصيل سريع لكل مصر",               remote_url: "https://files.easy-orders.net/1796853965942799317.png" }
+  # 3. Shop by category (WI-08). Theme `categories_template` (.ab-categories-section): title + category tiles (thumb, name).
+  #    Live before (2026-12-10): title «تسوق حسب الفئة», tile order sweatpants, hoodies, suits (reverse of `position`).
+  - type: categories
+    title: "تسوّق حسب القسم"
+    categories: [melton-tracksuits, melton-hoodies, melton-sweatpants]   # this order, suits first
+  # 4a. Suits saving banner (WI-08). Built by scripts/home-banners.sh. The "banner" section is drawn by the platform,
+  #     not the theme: full-width <img>, no crop, mobile_image at <= 425px, alt fixed to "banner" (alt below is local only).
+  #     Saving math (live prices 2026-12-10): 849 + 790 = 1,639 -> 1,299 (340); 790 + 790 = 1,580 -> 1,249 (331).
+  - type: banner
+    image: media/banners/suits-saving-desktop.webp
+    mobile_image: media/banners/suits-saving-mobile.webp
+    alt: "الطقم الكامل أوفر — وفّر لحد 340 ج.م عن شراء القطع منفصلة"
+    link: "/collections/melton-tracksuits"   # dest: category melton-tracksuits
+    remote_url: ""
+    mobile_remote_url: ""
+  # 4b. Suits list (WI-08). Product List, carousel format (theme `list_template`, .ps-plist).
+  - type: product_list
+    format: products-list
+    title: "الأطقم الكاملة"
+    source: "category:melton-tracksuits"
+    hide_view_all: false
+  # 5. Collection (WI-08). Product List, grid format (theme `home_products_grid_template`, .ps-pgrid), 2 columns on mobile.
+  #    Rename to «الأكثر مبيعًا» with source bestsellers only after real sales (deferred, D11).
+  - type: product_list
+    format: products-grid
+    title: "تشكيلة الشتاء"
+    source: newest
+    hide_view_all: true
+  # 6. Fabric banner: open point (I-3, `_open: [fabric_banner_image]`), added when the photo arrives.
 # Section types (copy and fill):
 # - type: slider
 #   slides:
@@ -45,8 +74,8 @@ sections:
 # - type: categories                        # category grid
 #   title: ""
 #   categories: []                          # slugs; empty = all shown-in-header
-# - type: product_list                      # Product List format 1 | 2 | 3
-#   format: 1
+# - type: product_list                      # format: products-list (carousel) | products-grid | features-products
+#   format: products-list
 #   title: ""
 #   source: ""                              # category:<slug> | bestsellers | newest
 #   hide_view_all: false
