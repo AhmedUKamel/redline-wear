@@ -39,7 +39,12 @@ shipping) is done from here.
 - `.env.example`: variable names without values.
 - `private/`: the user's personal account notes (logins), gitignored, chmod 700/600. For the user only:
   agents must not read, print, or use it. Scripts and commands use `.env`.
-- `.gitignore`: keeps `.env` out of git. Local git only, no remote.
+- `.gitignore`: keeps `.env` and `private/` out of git. Remote: `github.com/AhmedUKamel/redline-wear` (public, branch `main`).
+- `README.md`, `CHANGELOG.md` (one section per release tag), `LICENSE` (MIT, code and docs), `NOTICE` (brand assets reserved),
+  `SECURITY.md`: public repository files. Each new phase gets a CHANGELOG section, an annotated `vX.Y.Z` tag and a GitHub release.
+- `.github/workflows/secret-scan.yml` + `.gitleaks.toml`: gitleaks over the full history on every push. Run it locally before
+  pushing: `gitleaks git --log-opts="--all" --redact .`
+- `docs/github-publishing-spec.md`: the publishing audit and steps (2026-12-10).
 - `docs/easyorders-guide.md`: catalog of everything configurable in EasyOrders (dashboard route, sync method, local file).
 - `docs/reference/`: source documents from the team, read-only (e.g. `2026-11-30_store-blueprint-developer-checklist.pdf`, the CRO blueprint).
 - `docs/blueprint-plan.md`, `docs/spec-decisions.md`, `docs/implementation-specs.md`: blueprint vs. store differences, the owner's
@@ -493,3 +498,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-10: Category intro card live: the owner uploaded the CSS and updated Header Code. Byte-identical on both domains; all 3
   category pages render the card (14 px mobile / 16 px desktop, `#333333`) at 390 and 1440 px on both domains; mobile menu check
   passes. `assets.yaml` `synced`.
+- 2026-12-10: Repository published as `github.com/AhmedUKamel/redline-wear` (public). Full-history secret audit passed (gitleaks
+  0 findings; `.env` and `private/` never tracked). One commit message reworded, file contents unchanged; branch renamed to `main`.
+  Added README, CHANGELOG, LICENSE, NOTICE, SECURITY, secret-scan workflow, Cairo OFL; tags v0.1.0-v1.4.1 with releases.

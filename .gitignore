@@ -4,3 +4,8 @@
 
 # Personal account notes (credentials), local only
 private/
+
+# Editor and OS files
+.DS_Store
+*.swp
+/tmp/

@@ -1,0 +1,24 @@
+RED Line — store operations
+Copyright (c) 2026 Ahmed Kamel
+
+The MIT License in LICENSE covers the source code, scripts, documentation and
+configuration files in this repository.
+
+It does NOT cover the RED Line name, logo and brand identity, the product
+photographs, or the store's marketing and policy copy, including the files in:
+
+  store/brand/assets/          (except fonts/, see below)
+  store/catalog/**/images/
+  store/catalog/**/description.html
+  store/home/media/
+  store/pages/
+  store/settings/store-info.yaml
+  reports/
+  docs/reference/
+
+These are (c) 2026 RED Line, all rights reserved, and may not be reused without
+written permission.
+
+Third-party material:
+  store/brand/assets/fonts/  Cairo, (c) The Cairo Project Authors,
+                             SIL Open Font License 1.1 (see OFL.txt there).
