@@ -491,9 +491,9 @@ diff → approval per change → apply → verify on both domains → `synced` �
 
 | WI | Work item | Decision | Sync | Status |
 |---|---|---|---|---|
-| WI-20 | Store phone → `+201129236728` everywhere (has WhatsApp) | D41 | Dashboard | Ready |
-| WI-21 | Mobile menu shows no categories (header text colour) | D42 | Dashboard (+ CSS/JS) | Ready |
-| WI-22 | Shipping: flat 100 EGP, free for orders ≥ 1,500 EGP, announced in the bar | D43 | Investigation → dashboard | Ready for step 1; go-live gated |
+| WI-20 | Store phone → `+201129236728` everywhere (has WhatsApp) | D41 | Dashboard | Done 2026-12-10 |
+| WI-21 | Mobile menu shows no categories (header text colour) | D42 | Dashboard (+ CSS/JS) | Done 2026-12-10 |
+| WI-22 | Shipping: flat 100 EGP, free for orders ≥ 1,500 EGP, announced in the bar | D43 | Investigation → dashboard | Done 2026-12-10 |
 
 ### WI-20: Store phone number (D41)
 **New value:** `+201129236728` (011 prefix, 11 local digits: passes the WI-12 F4 pattern `^01[0125][0-9]{8}$`). The owner confirmed
@@ -608,6 +608,8 @@ The trust bar, shipping policy and WhatsApp templates are not changed (the shipp
 - The bar shows the new line first on both domains, mobile and desktop; the other 3 lines unchanged; only Cairo loads.
 
 ### Phase D steps (one approval per step)
+All done and verified 2026-12-10. WI-22 used path 2a: an automatic free-shipping discount (`easyorders-guide.md` §4).
+
 | Step | WI | Change | Where | Needs |
 |---|---|---|---|---|
 | D1 | WI-21 F1 | Palette `hd_text` → `#FFFFFF` (fixes the menu) | Dashboard Themes | Approval |

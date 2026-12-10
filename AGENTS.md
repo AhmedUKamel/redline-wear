@@ -456,3 +456,10 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-10: Phase D8 (WI-22): announcement line «🚚 شحن مجاني للطلبات فوق 1,500 ج.م» added, first of 4 (it was saved last at first,
   then moved). Verified on both domains: lines match `theme.yaml`, shown at 390 and 1440 px, theme otherwise unchanged. `theme.yaml`
   `synced`. Next: D9 (test orders 949 / 1,698), then D10.
+- 2026-12-10: Phase D9: the owner placed test orders #2 (1 hoodie: 849 + 100 = 949) and #3 (2 hoodies: 1,698, shipping free, discount
+  saved on the order). Both canceled via API with user approval, private note «test».
+- 2026-12-10: Phase D10: phase D verified end to end (writes blocked except the `coupons/validate` calculation). Both domains at 390 and
+  1440 px, home + 5 products, 24 views, 0 failures: 1 piece pays 100, 2 pieces ship free, buy button, stock badge, size popup, sticky
+  bar, free-shipping announcement, footer WhatsApp link, new phone number, only Cairo. Mobile menu check passes, custom CSS/JS
+  byte-identical, policy pages 200, http/www 301. The only console error is the known «n». Phase D closed. Open: hide the discount-code
+  box (owner undecided), pixels/CAPI (I-4), reviews, fabric banner (I-3), social links, throttled-4G load-time measurement.
