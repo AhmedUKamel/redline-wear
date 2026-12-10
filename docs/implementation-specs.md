@@ -1,6 +1,6 @@
 # RED Line: implementation specs (blueprint alignment)
 
-Version 1.1, 2026-12-09 (owner inputs: sizes accepted, policies/templates approved, fabric photo and pixels left as open points). Built from:
+Version 1.2, 2026-12-10: Phase D added (WI-20 to WI-22: phone, mobile menu colour, free-shipping threshold). Version 1.1, 2026-12-09 (owner inputs: sizes accepted, policies/templates approved, fabric photo and pixels left as open points). Built from:
 - `docs/reference/2026-11-30_store-blueprint-developer-checklist.pdf` (the blueprint),
 - `docs/blueprint-plan.md` (differences between the blueprint and the live store),
 - `docs/spec-decisions.md` (decisions D1 to D36, agreed point by point with the owner).
@@ -479,3 +479,115 @@ intros for «قطن» and fix via dashboard if found). `product.yaml fabric` fil
 - [ ] Meta + TikTok events fire on a test order (open point I-4; not required to close phases A–C).
 - [ ] Only Cairo font loads; mobile home and product pages load in under ~2 s on a throttled 4G test (record the measured time).
 - [ ] All touched `store/` files `synced`, `_open` lists updated, change log and commits done.
+
+---
+
+## Phase D: owner updates (2026-12-10)
+
+Three owner requests, analysed and checked read-only against the live store on 2026-12-10 (headless Chromium at
+390 and 1440 px with every non-GET request blocked, both domains, theme stylesheet read, API `GET` only).
+Decisions in `spec-decisions.md` Round 11 (D41–D43). Same rules as phases A–C: local file first → diff → approval per change → apply → verify on both domains → `synced` → change log → commit.
+
+| WI | Work item | Decision | Sync | Status |
+|---|---|---|---|---|
+| WI-20 | Store phone → `+201129236728` everywhere | D41 | Dashboard | Ready (2 confirmations below) |
+| WI-21 | Mobile menu shows no categories (header text colour) | D42 | Dashboard (+ CSS/JS) | Ready |
+| WI-22 | Free shipping for orders ≥ 1,500 EGP | D43 | Investigation → dashboard / API | **Blocked** (prices + mechanism) |
+
+### WI-20: Store phone number (D41)
+**New value:** `+201129236728` (011 prefix, 11 local digits: passes the WI-12 F4 pattern `^01[0125][0-9]{8}$`).
+Display format in texts follows the existing style: `‎+20 11 29236728` (with the LRM mark so it renders left-to-right in Arabic).
+
+**Where the old number `+20 10 21593552` is used (grep + live check, 2026-12-10):**
+| # | Place | Local file | Public? | Sync |
+|---|---|---|---|---|
+| 1 | Store Info → phone (invoices, notifications) | `settings/store-info.yaml` `phone` | No (`[not public]`) | Dashboard `#/store-info`; user confirms |
+| 2 | Store Info → return policy, last line «للاستبدال أو الاسترجاع: كلمنا على واتساب …» (product-page accordion on all 5 products) | `settings/store-info.yaml` `return_policy.content` | Yes (rendered client-side) | Dashboard `#/store-info` |
+| 3 | Page `exchange-return-policy`, last bullet | `pages/exchange-return-policy.html` | Yes (2 hits in page HTML) | Dashboard `#/simple-pages` |
+| 4 | Approved text quoted in this spec §WI-15 | `docs/implementation-specs.md` | No | Local edit |
+
+Not affected (checked): home and product page HTML, footer (no phone rendered; `footer_phone_label` exists but no phone shows),
+theme settings, `operations/whatsapp-templates.md` (no number in it), announcement bar, Header Code.
+
+**Steps:** edit 1–4 locally → show diff → approval → dashboard checklist (Store Info phone + return-policy line; simple page
+bullet) → verify. **Accept:** `grep -rn 21593552` finds only history (change log); the exchange page HTML on both domains
+contains `29236728` and not `21593552`; the return-policy accordion on a product page (rendered, 390 px) shows the new number on
+both domains; user confirms the Store Info phone field (screenshot).
+
+**To confirm with the owner:** (a) the new number has WhatsApp (the policy line says «كلمنا على واتساب»); (b) optional: use it
+for the footer WhatsApp social icon (`wa.me/201129236728`, closes part of `social-links.yaml _open`), or leave social links open.
+
+### WI-21: Mobile menu shows no categories (D42)
+**Finding (reproduced on both domains, with and without our custom CSS/JS):** tapping ☰ **does** open the drawer
+(`aside.ps-mobile-menu.ps-open`, slides in, 3 category links + Search inside), but the theme draws its text with
+`color: var(--hd-text, #0f0f0f)` on `background: var(--hd-bg)`. Our palette has `hd_bg: #111111` and `hd_text` **empty**, so the
+links are `#0F0F0F` on `#111111` (contrast ≈ 1:1, invisible) and the close icon is `#121212` on `#121212`.
+
+**Same root cause, also broken today (measured):**
+| Where | Now | After the fix |
+|---|---|---|
+| Mobile drawer: category links, close ×, Search row | `#0F0F0F` on `#111111` | white |
+| Header ☰ / search / cart icons after scrolling (every page, mobile + desktop) | `#0F0F0F` on `#111111` | white |
+| Desktop category links on product pages (top and scrolled) and on home after scrolling | `#0F0F0F` on `#111111` | white |
+| Home header at the top (over the hero) | white (theme glyph override) | unchanged |
+
+**Fix F1 (required, dashboard):** theme palette `hd_text: "#FFFFFF"` (`theme.yaml` palette; dashboard Themes → palette
+"header text"). One value fixes every row above. Footer is not affected (`ft_text` defaults to white).
+Also uses `--hd-text`: product-card image arrows (`.ps-card-media__arrow`) and the mobile account block; check them after.
+
+**Fix F2 (recommended, custom JS):** the drawer row label «Search» is English and is not a theme label key (comes from the
+platform bundle). `redline-custom.js`: replace the text of `.ps-mobile-link--iconrow span` «Search» → «بحث» (also «Language» →
+«اللغة» if it ever shows), re-run when the drawer opens.
+
+**Fix F3 (recommended, custom CSS):** the ☰ button hit area is only 14 × 20 px. `redline-custom.css`: give `.ps-menu-btn` a
+44 × 44 px hit area with padding + equal negative margin, so the icon does not move.
+
+F2 + F3 ship as one re-upload of both custom files + Header Code update (same flow as WI-10). Not changed: the drawer slides in
+from the left while the button is on the right (theme behaviour, cosmetic).
+
+**Accept (both domains, 390 and 1440 px):** tap ☰ → drawer shows «أطقم ميلتون كاملة / هوديز ميلتون / سويت بانتس ميلتون /
+بحث» in white, close × visible and closes the drawer; each link opens its category; header icons stay white after scrolling;
+desktop nav visible on a product page; hero header and footer unchanged; custom files byte-identical; only Cairo loads.
+Save the probe as a read-only `scripts/mobile-menu-check.sh` for future theme saves.
+
+### WI-22: Free shipping for orders ≥ 1,500 EGP (D43)
+**Facts (2026-12-10):**
+- Shipping is free for every governorate today (`shipping_cost` 0, `shipping.yaml governorates: []`, D27). A threshold only
+  means something **after** governorate prices exist, so this needs the prices first (owner: "not defined yet").
+- The Public API has **no** threshold: `PATCH /shipping` takes only `is_active` + `cities` ("name:cost,..."). The other
+  mechanisms are per product (`is_free_shipping`, all 5 products `false`) and per order (`shipping_cost` on `POST /orders`), and
+  neither is a cart-total rule. No product reaches 1,500 alone (highest 1,299), so per-product free shipping cannot express it.
+- Orders are placed from the one-page form (skip cart, D13/WI-09): one product per order, quantity counter available. In practice
+  ≥ 1,500 means 2+ pieces of the same product (for example 2 hoodies 1,698, 2 sweatpants 1,580, 2 suits 2,498+);
+  mixing different products in one order is not possible from the form.
+
+**Step 1: investigation (read-only, with the owner in the dashboard):** look for a native rule in `#/shipping`
+(e.g. "free shipping above"), the Store Settings shipping block, and the apps in `#/plugins` (Discount Coupons: free-shipping
+coupon with a minimum; Offers/Bundles). Record the finding in `easyorders-guide.md` §4.
+
+**Step 2, by result:**
+- **2a: native rule exists:** set it to 1,500 in the dashboard and record it in `shipping.yaml` (`free_shipping_threshold: 1500`).
+- **2b: no native rule:** options for the owner: (i) **quantity offer** instead (free shipping on 2+ pieces) if the offers app
+  supports it; (ii) **manual**: checkout charges the zone price, the team removes shipping when confirming orders ≥ 1,500
+  (customer sees the higher total at checkout, so this needs clear wording); (iii) drop the threshold. A storefront script
+  **must not** fake it: the server total wins, and the customer would be charged differently from what was shown.
+- Then: zone prices in `shipping.yaml` → `PATCH /shipping` (separate approval).
+
+**Owner decisions needed:** (1) price per governorate (or one flat price); (2) **D30 conflict**: a threshold only drives
+bigger orders if customers know it. Advertise it («شحن مجاني للطلبات فوق 1,500 ج.م» in the announcement bar, product page,
+shipping policy) or keep it silent? (3) is 1,500 measured before or after any discount (no coupons today, so the same for now).
+If advertised: the announcement line (WI-02), a shipping-policy line (WI-15, Store Info + `shipping-policy` page) and the
+WhatsApp templates change too, each verified on both domains.
+
+**Accept:** a test order under 1,500 shows the zone price, and one ≥ 1,500 shows «مجاني»/0 at checkout and in `GET /orders/:id`
+`shipping_cost` (two test orders, cancelled via API with approval, private note «test»).
+
+### Phase D order
+| Step | Item | Needs |
+|---|---|---|
+| D1 | WI-21 F1 palette `hd_text` (fixes the menu now) | Approval |
+| D2 | WI-21 F2+F3 JS/CSS re-upload + `mobile-menu-check.sh` | Approval |
+| D3 | WI-20 phone (4 places) | Approval + WhatsApp confirmation |
+| D4 | WI-22 step 1 dashboard investigation | Owner in the dashboard |
+| D5 | WI-22 step 2 + zone prices + test orders | Owner decisions (prices, advertising) |
+| D6 | Verify both domains, change log, commit `store: phase D` | — |

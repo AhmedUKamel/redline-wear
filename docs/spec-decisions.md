@@ -85,3 +85,10 @@ Price notes kept for later: hoodie 2 pcs w/ 15% off 2nd = 1,571; cross-sell add-
 | D38 | Inside-fabric photo | **Open point** (`home-builder.yaml _open: [fabric_banner_image]`) |
 | D39 | Meta Pixel / CAPI / TikTok Pixel | **Open point** (`pixels.yaml _open`) |
 | D40 | Policy texts and WhatsApp templates | **Approved** as written in `implementation-specs.md` §WI-15, §WI-16 |
+
+## Round 11: owner updates (2026-12-10)
+| # | Point | Decision |
+|---|---|---|
+| D41 | Store phone | **Changed to +201129236728** everywhere (Store Info, return policy, exchange page). WhatsApp on the new number: to confirm |
+| D42 | Mobile menu "shows no categories" | Root cause: empty header text colour (dark text on dark drawer). **Proposed:** palette `hd_text #FFFFFF` + «بحث» label + bigger ☰ tap area |
+| D43 | Free shipping | **Orders ≥ 1,500 EGP ship free** (owner). Zone prices not set yet; mechanism to be found (no API threshold); advertising vs D30: owner decides |

@@ -415,3 +415,8 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   «أضف للسلة» / demo text. Policy pages 200, demo pages and old slugs 410. Console error «n» appears only after leaving a page with
   blocked analytics POSTs; fresh loads have none. Still open: C2 pixels/CAPI (I-4), C3 reviews (first deliveries), fabric banner
   (I-3), social links, and the throttled-4G load-time measurement from the final acceptance list.
+- 2026-12-10: Phase D specified (read-only checks, nothing changed live): WI-20 phone -> +201129236728 (old number in Store Info
+  phone, the Store Info return policy and the `exchange-return-policy` page); WI-21 mobile menu: the drawer opens but palette
+  `hd_text` is empty, so links are #0F0F0F on #111111 (same cause hides header icons after scrolling and desktop nav on product
+  pages; fix `hd_text #FFFFFF`); WI-22 free shipping >= 1,500 EGP: no API threshold, blocked on zone prices and a dashboard
+  investigation. Decisions D41-D43 in `docs/spec-decisions.md`.
