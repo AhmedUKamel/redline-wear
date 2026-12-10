@@ -472,3 +472,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   «Skip Cart» on. Variant ids, prices, option order, photos and categories unchanged. All 5 products match local (price, texts,
   Advanced Settings, description) and the 24-view check on both domains passed. `product.yaml` `synced`. Open: «أضف للسلة» on product
   pages needs a custom button (not built; feasibility to check).
+- 2026-12-10: Checked (simulated cart, no writes) that a custom «أضف للسلة» on product pages is feasible, and that a mixed cart ships
+  free on `/checkout` (details in `docs/easyorders-guide.md` §8). Seen on the way: the white logo is nearly invisible on `/checkout`.
+  Not built yet.

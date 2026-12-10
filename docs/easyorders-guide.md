@@ -124,6 +124,13 @@ the storefront JS bundle, the theme docs (`developers-docs.easyorders.ai/themes/
   domains, 390 and 1440 px). Saving a product in the dashboard also rewrites its description in the editor (bullets become an
   `<ol>` that renders numbered over the text, right alignment lost), so change product settings by full-object API `PATCH`.
 
+**Custom «أضف للسلة» on the product page: feasible** (checked 2026-12-10 with a simulated cart, nothing written to the store).
+The storefront adds with `POST api.easy-orders.net/api/v1/cart-items/guest` `{product_id, variant_id, quantity, guest_id, metadata}`;
+`guest_id` is in `localStorage["guest-id"].state.guestId`; product and variants are in the page's `__NEXT_DATA__` (match the selected
+«اللون»/«المقاس»; check the slug, since the blob is not refreshed by client-side navigation). The cart counter updates only on a page
+load, not on focus events. It is an undocumented storefront endpoint, and platform AddToCart tracking will not fire by itself.
+A mixed cart (hoodie + sweatpants, 1,639) gets the free-shipping discount on `/checkout`.
+
 ## 9. Homepage sections and categories (WI-08 findings, 2026-12-10)
 - The Home Builder section config is public: `GET https://api.easy-orders.net/api/v1/pages/home` (storefront, read-only).
   Types: `slider`, `banner`, `categories`, `products-list` (carousel), `products-grid`, `features-products`, `custom-home-section`.
