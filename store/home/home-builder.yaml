@@ -7,7 +7,8 @@ sections:
   #    One slide per category (owner request 2026-12-09: the hoodies+sweatpants slide split in two).
   #    2026-12-10: WI-11 live, slides 2-3 rebuilt with SIZES_3XL=1 (sublines mention 3XL); slide 1 unchanged (byte-identical).
   #    The 4 new hoodies/sweatpants images uploaded in the dashboard, byte-identical on both domains, links unchanged, checked at 390/1440px.
-  #    2026-12-10: WI-25 (D48): slides 2-3 rebuilt without «لحد 3XL» (SIZES_3XL switch removed); upload of the 4 images pending.
+  #    2026-12-10: WI-25 (D48): slides 2-3 rebuilt without «لحد 3XL» (SIZES_3XL switch removed); 4 images uploaded, byte-identical on both
+  #    domains. Slide 3 live link is /collections/winter-collection (re-picked at upload): to be set back to melton-sweatpants, file stays `changed`.
   #    2026-12-09: first upload (1920x700 / 800x1000) was cropped by the theme (16:7 desktop, 9:14 mobile);
   #    re-exported at 1920x840 / 900x1400 and re-uploaded; byte-identical, checked at 390/820/1440px.
   #    Live alt is empty (the theme renders slide.alt; fill it if the dashboard slide gets an alt field).
@@ -18,10 +19,10 @@ sections:
           remote_url: "https://files.easy-orders.net/1796852633037292095.webp", mobile_remote_url: "https://files.easy-orders.net/1796852639792821950.webp" }
       - { image: media/slider/hero-hoodies-desktop.webp, mobile_image: media/slider/hero-hoodies-mobile.webp,
           alt: "هوديز ميلتون رجالي أوفر سايز", link: "/collections/melton-hoodies",
-          remote_url: "https://files.easy-orders.net/1796866795948813648.webp", mobile_remote_url: "https://files.easy-orders.net/1796866803378755673.webp" }
+          remote_url: "https://files.easy-orders.net/1796938167613393854.webp", mobile_remote_url: "https://files.easy-orders.net/1796938174005400131.webp" }
       - { image: media/slider/hero-sweatpants-desktop.webp, mobile_image: media/slider/hero-sweatpants-mobile.webp,
           alt: "سويت بانتس ميلتون رجالي واسع", link: "/collections/melton-sweatpants",
-          remote_url: "https://files.easy-orders.net/1796866833319029716.webp", mobile_remote_url: "https://files.easy-orders.net/1796866840585495849.webp" }
+          remote_url: "https://files.easy-orders.net/1796938180402454888.webp", mobile_remote_url: "https://files.easy-orders.net/1796938184409343956.webp" }
   # 2. Trust bar (WI-06). Theme section `trust-promise` (class .trust-promise, variant --soft; dashboard name to be
   #    confirmed at apply). Each item: icon image, title, description; section colors: accent / title / text.
   #    The theme draws the icon in a 44px tinted circle; layout (2x2 below 1024px, 1x4 from 1024px) comes from

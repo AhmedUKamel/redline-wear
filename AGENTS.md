@@ -518,3 +518,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   30->24, hoodie tracksuit 30->24, crewneck tracksuit 20->16 (3XL dropped, old ids kept); chart images appended (suits get 2), size
   tables from `size-charts.yaml` (suits: top + pants table). Verified via API (colours, prices, images, description, all other fields)
   and live on both domains at 390 and 1440 px (sizes, chart images, tables, popup with 2 tables on the suits that fits). No page-cache delay.
+- 2026-12-10: Phase E6+E7: hero slides 2-3 (no «لحد 3XL») and the suits thumbnail without the badge uploaded by the owner. All 6 slide images
+  and the thumbnail byte-identical on both domains (rendered homepage at 390/1440 px; thumbnail also via `GET /categories/:id`), the
+  category keeps its 2 products. Found: slide 3 now links to `/collections/winter-collection` instead of `melton-sweatpants` (fix pending,
+  `home-builder.yaml` `changed`). `melton-tracksuits.yaml` `synced`.
