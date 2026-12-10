@@ -514,3 +514,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   out of the body and the API deleted them (25 -> 20 variants, the 20 old ids kept), crewneck chart appended to `images`, new size
   table. Verified via API (every other field identical to the pre-PATCH GET) and live on both domains at 390 and 1440 px (sizes M-2XL,
   chart last of 6 gallery images, 4-column table, popup fits). `product.yaml` `synced`. Removing variants by omission works.
+- 2026-12-10: Phase E5: the other 4 products updated via full-object PATCH with user approval: hoodie keeps M-3XL (40 variants), sweatpants
+  30->24, hoodie tracksuit 30->24, crewneck tracksuit 20->16 (3XL dropped, old ids kept); chart images appended (suits get 2), size
+  tables from `size-charts.yaml` (suits: top + pants table). Verified via API (colours, prices, images, description, all other fields)
+  and live on both domains at 390 and 1440 px (sizes, chart images, tables, popup with 2 tables on the suits that fits). No page-cache delay.
