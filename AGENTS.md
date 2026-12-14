@@ -569,3 +569,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-14: Phase F step F7 built (WI-31..33): fabric chips, trust row and delivery line on product pages, homepage FAQ, category-tile
   and section-title styling. Previewed with the local files on both domains at 390 and 1440 px (home + 5 products, mobile menu check)
   with writes blocked. Delivery line is static (the governorate field is free text). Upload pending; `assets.yaml` `ready`.
+- 2026-12-14: Phase F step F7 live: the owner uploaded both files and updated Header Code. Both domains load the new files
+  (byte-identical). Live at 390 and 1440 px (writes blocked): home + 5 products pass, mobile menu check passes, only Cairo.
+  `assets.yaml` `synced`. Left: F8.
