@@ -56,6 +56,7 @@ shipping) is done from here.
 - `scripts/mobile-menu-check.sh`: read-only check of the mobile menu and header on both domains (`LOCAL=1` previews local CSS/JS).
 - `scripts/category-thumbs.sh`: rebuilds the category thumbnails (600x600 webp + 1200 master) as collages of the real product photos.
 - `scripts/size-charts.sh`: rebuilds the 3 size-chart images (1200x1200 webp) from `store/catalog/size-charts/size-charts.yaml`, the single source for the size tables.
+- `scripts/fabric-media.sh`: rebuilds the fabric detail images (`store/catalog/fabric-details/images/`) and the fabric banner from the owner's photos in `store/brand/assets/fabric/source/`.
 - `scripts/hero-slides.sh`: rebuilds the homepage hero slides (1920x840 desktop, 900x1400 mobile) from product photos via headless Chromium; Cairo font files in `store/brand/assets/fonts/`.
 
 ## Store configuration (`store/`): local first, then sync

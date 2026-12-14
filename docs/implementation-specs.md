@@ -804,7 +804,7 @@ both domains → `synced` → change log → commit.
 | # | Input | Affects |
 |---|---|---|
 | F-1 | Facebook **page** address. The link given (`facebook.com/share/19AqmV1VB9/`) is a share link that Facebook can expire or change, and it refuses automated checks. Open it on a phone, tap ⋯ → «Copy link» on the page itself, send that (`facebook.com/<name>` or `facebook.com/profile.php?id=…`). The share link is used until then | WI-27 |
-| F-2 | Is the crewneck sweatshirt lined with the **same** fleece as the hoodie? Yes → it gets the illustrative inside-sleeve shot (D52). No → it gets no fabric image | WI-30 |
+| F-2 | Is the crewneck sweatshirt lined with the **same** fleece as the hoodie? Yes → it gets the illustrative inside-hem shot (D52). No → it gets no fabric image | WI-30 |
 
 ### Reference stores: what we take and what we leave
 Captured 2026-12-14 at 390 px and 1440 px (home + one product page each, read-only). All three run Shopify themes; only
@@ -837,7 +837,7 @@ Move them out of the repository root into `store/brand/assets/fabric/source/` wi
 | Original (`WhatsApp Image 2026-12-13 at …`) | New name | Shows | Used in |
 |---|---|---|---|
 | `13.26.02 (4).jpeg` | `pants-inside-fleece.jpeg` | Pants leg folded open: fleece lining + seam | D1, banner main |
-| `13.26.02 (1).jpeg` | `hoodie-sleeve-inside-fleece.jpeg` | Sleeve turned out: fleece inside, rib cuff | D2, banner callout |
+| `13.26.02 (1).jpeg` | `hoodie-hem-inside-fleece.jpeg` | Bottom hem turned open: fleece inside, rib bands | D2, banner callout |
 | `13.26.02.jpeg` | `hoodie-cuff-rib-tag.jpeg` | Rib cuff + RED Line card | D3, banner callout |
 | `13.26.01 (5).jpeg` | `hoodie-pocket-fleece.jpeg` | Hand opening the kangaroo pocket: fleece inside | D3 |
 | `13.26.01 (4).jpeg` | `hoodie-pocket-rib-hem.jpeg` | Kangaroo pocket, rib hem, cuff | D3 |
@@ -852,20 +852,19 @@ Move them out of the repository root into `store/brand/assets/fabric/source/` wi
 New `scripts/fabric-media.sh` (ImageMagick for photos, headless Chromium + local Cairo fonts for text, like
 `hero-slides.sh`). One crop box per source in the script, so re-runs are identical.
 
-**Processing (every photo):** crop (square or the needed ratio, always above the watermark strip) → resize → shadow soften:
-`\( +clone \( +clone -colorspace gray -blur 0x50 -negate \) -compose softlight -composite \) -compose blend -define compose:args=45 -composite`
-→ `-unsharp 0x0.8+0.5+0.02` → webp q82. No saturation, hue or white-balance change. Tested 2026-12-14 on 3 photos: watermark
-gone, fleece texture clear, grey unchanged, 100–260 KB at 1200×1200. (A full-strength soft-light lift washed the grey out:
-do not raise the 45%.)
+**Processing (every photo):** crop (square or the needed ratio, always above the watermark strip) → resize → lift the
+shadows only: a gamma 1.3 copy shown through an inverted, blurred luminance mask (`-blur 0x50 -level 8%,50% -negate`) →
+`-unsharp 0x0.8+0.5+0.02` → webp q82. No saturation, hue or white-balance change. (The first recipe, a 45% soft-light
+lift, turned the grey almost white on the full crops: mean brightness 184 against 140. The new one gives 144.)
 
 **Outputs** (`store/catalog/fabric-details/images/`, shared by the products like `size-charts/`; a `*-master.png` next to each):
 | Id | File (1200×1200 webp) | Content | Label (Cairo Bold, white on a dark 70% pill, bottom right) |
 |---|---|---|---|
 | D1 | `fabric-inside-fleece.webp` | `pants-inside-fleece` | «الخامة من جوه: مبطّنة فليس» |
-| D2 | `fabric-sleeve-fleece.webp` | `hoodie-sleeve-inside-fleece` | «الكم مبطّن من جوه» |
-| D3 | `details-hoodie.webp` | 2×2 grid: pocket fleece / cuff + card / rib hem / hood back | «الجيب مبطّن» · «أساور رِب» · «حردة رِب» · «الكابيشون» |
+| D2 | `fabric-hoodie-fleece.webp` | `hoodie-hem-inside-fleece` | «الهودي مبطّن من جوه» |
+| D3 | `details-hoodie.webp` | 2×2 grid: pocket fleece / cuff + card / rib hem / hood back | «الجيب مبطّن» · «أساور رِب» · «ديل رِب» · «الكابيشون» |
 | D4 | `details-sweatpants.webp` | 2×2 grid: waist + drawstring / waist inside / thickness / folded | «وسط أستك ورباط» · «الوسط مبطّن» · «خامة تقيلة» · «قَصّة وايد ليج» |
-| D2c | `fabric-sleeve-fleece-illustrative.webp` | as D2, label for the crewneck (only if F-2 = yes) | «صورة توضيحية للخامة من جوه» |
+| D2c | `fabric-hoodie-fleece-illustrative.webp` | as D2, label for the crewneck (only if F-2 = yes) | «صورة توضيحية للخامة من جوه» |
 
 Grid images: 4 tiles of 594×594 with 12 px white gutters, label per tile. Labels say only what the photo shows and what
 D33 already approved (no «100% قطن», no %, no GSM).
@@ -877,8 +876,9 @@ Platform `banner` section (full width, no crop, mobile image at ≤ 425 px, the 
 Built by `scripts/fabric-media.sh` into `store/home/media/banners/`:
 - **Desktop 1920×600** `fabric-desktop.webp`: right half (RTL start) dark `#111111` text panel: title «خامة ميلتون تقيلة
   مبطّنة من جوه», line «دافية ومش بتوبّر — شوف التفاصيل بنفسك», red `#DC2626` pill «تسوّق الهوديز ←». Left half: the
-  `pants-inside-fleece` photo, plus 2 square callouts (`hoodie-sleeve-inside-fleece`, `hoodie-cuff-rib-tag`) with a 2 px
-  white frame, a thin red leader line to the photo and small tags «مبطّن من جوه» / «أساور رِب».
+  `pants-inside-fleece` photo, plus 2 square callouts (`hoodie-hem-inside-fleece`, `hoodie-cuff-rib-tag`) with a 2 px
+  white frame and small tags «مبطّن من جوه» / «أساور رِب»; one thin red leader line, from the fleece callout to the
+  fleece in the photo (the main photo is the pants, so a cuff line would label the pants hem as hoodie ribbing).
 - **Mobile 900×850** `fabric-mobile.webp`: photo with the 2 callouts on top (~60%), text panel below, same texts.
 - Link `/collections/melton-hoodies`. Local `alt` (not sent): «خامة ميلتون تقيلة مبطنة من جوه — دافية ومش بتوبّر».
 
