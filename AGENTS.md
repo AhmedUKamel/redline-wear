@@ -558,3 +558,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   verified via API and on both domains at 390 and 1440 px. `product.yaml` `synced`. Left: the crewneck tracksuit.
 - 2026-12-14: Owner decision: `melton-crewneck-sweatshirt-tracksuit` gets no fabric image either (no crewneck photos); nothing
   changed on it. WI-30 closed: detail images are on the hoodie, sweatpants and hoodie tracksuit. Next is F6 (fabric banner).
+- 2026-12-14: Phase F step F6 (WI-29): the owner added the fabric banner as the last homepage section (after «تشكيلة الشتاء»).
+  Verified on both domains at 390 and 1440 px (writes blocked): desktop and mobile images byte-identical, click opens
+  `/collections/melton-hoodies`, section order unchanged. `home-builder.yaml` `synced`; open point I-3 closed. Next is F7.

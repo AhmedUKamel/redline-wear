@@ -57,7 +57,7 @@ specific change → apply (API or dashboard checklist) → verify on the live st
 |---|---|---|---|
 | I-1 | Size data (heights, 3XL) in §WI-11 | **Accepted** as generated (D37) | WI-11, WI-10 popup |
 | I-2 | Fabric composition % | **Open point** (optional; wording works without it) | WI-19 optional line |
-| I-3 | Inside-fabric close-up photo | **Open point** (D38): `home-builder.yaml _open: [fabric_banner_image]` | WI-08 section 6 |
+| I-3 | Inside-fabric close-up photo | Closed 2026-12-14: fabric banner live (WI-29) | WI-08 section 6 |
 | I-4 | Meta Pixel ID, Meta CAPI token, TikTok Pixel ID | **Open point** (D39): `pixels.yaml _open` | WI-18 |
 | I-5 | Policy texts §WI-15, WhatsApp templates §WI-16 | **Approved** (D40); written to `store-info.yaml` and `operations/whatsapp-templates.md` | WI-15, WI-16 |
 | I-6 | Model height/weight/size for the fit line | **Open point** (with the next shoot) | gallery update (deferred) |
@@ -201,13 +201,13 @@ Final homepage order (`home-builder.yaml sections`):
 | 4a | Suits saving banner | banner | image `media/banners/suits-saving-{desktop,mobile}.webp`, text «الطقم الكامل أوفر — وفّر لحد 340 ج.م عن شراء القطع منفصلة», link `/collections/melton-tracksuits` |
 | 4b | Suits list | product_list | title «الأطقم الكاملة»; source `category:melton-tracksuits` |
 | 5 | Collection | product_list (2 columns on mobile) | title «تشكيلة الشتاء»; source `newest`; all 5 products |
-| 6 | Fabric (**open point**, I-3) | banner | image from I-3, text «خامة ميلتون تقيلة مبطنة من جوه — دافية ومش بتوبّر», link `/collections/melton-hoodies` |
+| 6 | Fabric (live 2026-12-14, WI-29) | banner | image from I-3, text «خامة ميلتون تقيلة مبطنة من جوه — دافية ومش بتوبّر», link `/collections/melton-hoodies` |
 
 Rules:
 - 4a saving math must stay true: hoodie suit 849 + 790 = 1,639 → 1,299 (وفّر 340); sweatshirt suit 790 + 790 = 1,580 → 1,249 (وفّر 331). If any price changes, update the banner.
 - Each suit description gets a first line: «لو اشتريت القطعتين منفصلين: 1,639 ج.م — في الطقم: 1,299 ج.م (وفّر 340 ج.م)» (sweatshirt suit: 1,580 / 1,249 / 331). Done in WI-11.
 - Section 5: rename to «الأكثر مبيعًا» with source `bestsellers` only after real sales (deferred).
-- Section 6 is an **open point** (I-3, `home-builder.yaml _open: [fabric_banner_image]`); omitted until the photo arrives. Customer review screenshots are added later as a
+- Section 6 (fabric banner) is live since 2026-12-14 (WI-29). Customer review screenshots are added later as a
   second banner/slider, with names and numbers blurred and the customer's permission.
 - Theme labels to align: `list_products_header_title` / `_subtitle` currently «وصل حديثًا» / «الأكثر مبيعًا»; the
   subtitle must not say «الأكثر مبيعًا» while there are no sales. Change it to «تشكيلة الشتاء» (or empty) in `theme.yaml`.
@@ -475,7 +475,7 @@ intros for «قطن» and fix via dashboard if found). `product.yaml fabric` fil
 - [ ] Mobile product page: red buy button, sticky order bar, size popup, stock badge, sizes M–3XL (hoodie) or M–2XL (the other 4, phase E).
 - [ ] Order possible on the product page or landing page without `/checkout` (or a documented reason why not).
 - [ ] Checkout: 4 required + 3 optional fields, COD only, shipping free.
-- [ ] Homepage order: hero → trust → categories → suits saving + suits → collection (fabric section: open point I-3).
+- [ ] Homepage order: hero → trust → categories → suits saving + suits → collection (fabric section live since 2026-12-14, WI-29).
 - [ ] Meta + TikTok events fire on a test order (open point I-4; not required to close phases A–C).
 - [ ] Only Cairo font loads; mobile home and product pages load in under ~2 s on a throttled 4G test (record the measured time).
 - [ ] All touched `store/` files `synced`, `_open` lists updated, change log and commits done.
@@ -793,8 +793,8 @@ both domains → `synced` → change log → commit.
 | WI | Work item | Decision | Sync | Status |
 |---|---|---|---|---|
 | WI-27 | Social links: footer icons + `#/social-links` | D50 | Dashboard | Local filled 2026-12-14; F-1 open |
-| WI-28 | Fabric photo set: process 10 photos, build detail images | D51 | Local (new `scripts/fabric-media.sh`) | To build |
-| WI-29 | Homepage section 6: fabric callout banner | D53 | Local image + Home Builder | To build |
+| WI-28 | Fabric photo set: process 10 photos, build detail images | D51 | Local (new `scripts/fabric-media.sh`) | Done 2026-12-14 |
+| WI-29 | Homepage section 6: fabric callout banner | D53 | Local image + Home Builder | Done 2026-12-14 |
 | WI-30 | Product galleries: fabric detail images | D52 | Dashboard upload + API (full-object PATCH) | Done 2026-12-14 (both crewneck products get no fabric image) |
 | WI-31 | Product page: fabric chips, trust row, delivery line | D54 | `redline-custom.js/.css` + Header Code | To build |
 | WI-32 | Homepage FAQ «أسئلة بتتكرر» | D55 | `redline-custom.js/.css` + Header Code | To build |

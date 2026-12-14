@@ -1,7 +1,7 @@
 # Homepage (dashboard #/home-builder). Dashboard-only. Order of `sections` = order on the page.
-_sync: { method: dashboard, route: "#/home-builder", status: synced, last_synced: "2026-12-10" }
+_sync: { method: dashboard, route: "#/home-builder", status: synced, last_synced: "2026-12-14" }
 # Open points: fields the user deferred. Remove an entry once its value is provided.
-_open: [fabric_banner_image]  # inside-fabric close-up for the fabric section (docs/implementation-specs.md WI-08, I-3)
+_open: []
 sections:
   # 1. Hero (WI-05). Images built by scripts/hero-slides.sh; replaces the EasyOrders demo slider (3 slides).
   #    One slide per category (owner request 2026-12-09: the hoodies+sweatpants slide split in two).
@@ -71,7 +71,16 @@ sections:
     format: products-grid
     title: "تشكيلة الشتاء"
     source: "category:winter-collection"
-  # 6. Fabric banner: open point (I-3, `_open: [fabric_banner_image]`), added when the photo arrives.
+  # 6. Fabric banner (WI-29, D53; closes I-3). Built by scripts/fabric-media.sh from the owner's photos. Added 2026-12-14,
+  #    verified on both domains at 390/1440px: last section, byte-identical, click -> /collections/melton-hoodies.
+  #    Live alt is fixed to "banner" (alt below is local only, like 4a).
+  - type: banner
+    image: media/banners/fabric-desktop.webp
+    mobile_image: media/banners/fabric-mobile.webp
+    alt: "خامة ميلتون تقيلة مبطّنة من جوه — دافية ومش بتوبّر"
+    link: "/collections/melton-hoodies"   # dest: category melton-hoodies
+    remote_url: "https://files.easy-orders.net/1797213592020085884.webp"
+    mobile_remote_url: "https://files.easy-orders.net/1797213598365056824.webp"
 # Section types (copy and fill):
 # - type: slider
 #   slides:

@@ -82,7 +82,7 @@ Price notes kept for later: hoodie 2 pcs w/ 15% off 2nd = 1,571; cross-sell add-
 | # | Point | Decision |
 |---|---|---|
 | D37 | Generated size data (heights per size, 3XL 120–135 kg / 180–192 cm, +2 cm garment step) | **Accepted** |
-| D38 | Inside-fabric photo | **Open point** (`home-builder.yaml _open: [fabric_banner_image]`) |
+| D38 | Inside-fabric photo | Closed 2026-12-14 by D53 (fabric banner live) |
 | D39 | Meta Pixel / CAPI / TikTok Pixel | **Open point** (`pixels.yaml _open`) |
 | D40 | Policy texts and WhatsApp templates | **Approved** as written in `implementation-specs.md` §WI-15, §WI-16 |
 
