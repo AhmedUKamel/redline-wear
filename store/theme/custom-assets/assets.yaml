@@ -1,4 +1,4 @@
-_sync: { method: dashboard, route: "#/upload-assets", status: synced, last_synced: "2026-12-14" }
+_sync: { method: dashboard, route: "#/upload-assets", status: ready, last_synced: "2026-12-14" }
 # Files uploaded through #/upload-assets and loaded from theme/header-code.html (spec WI-10).
 # Each upload gets a new URL: after re-uploading a file, update remote_url here and in header-code.html.
 files:

@@ -2,6 +2,8 @@
    F1 sticky order bar (mobile), F2 size-chart popup, F3 stock badge (product pages only);
    F4 phone check on every order form (product page and /checkout);
    F5 «أضف للسلة» next to the one-page order form (the platform hides its own there);
+   F6 fabric chips under the price and a trust row + delivery line under the order button (product pages, WI-31);
+   F7 FAQ after the last homepage section (WI-32);
    Arabic labels in the mobile menu (every page). Each feature quits silently if its anchors are missing.
    Source: store/theme/custom-assets/js/redline-custom.js */
 (function () {
@@ -17,6 +19,26 @@
   var CART_OK = '✅ اتضافت للسلة';
   var CART_FAIL = 'حصلت مشكلة ومتضافتش للسلة. جرّب تاني، أو اطلب على طول من الزرار الأحمر.';
   var CART_URL = 'https://api.easy-orders.net/api/v1/cart-items/guest';
+  var CHIPS = ['ميلتون تقيل', 'مبطّن من جوه', 'ضد الوبر'];
+  var ICONS = 'https://files.easy-orders.net/';
+  var TRUST = [
+    ['1796853965942799317.png', 'ادفع عند الاستلام'],
+    ['1796853917836661407.png', 'عاين قبل ما تدفع'],
+    ['1796853942751666338.png', 'استبدال مجاني 14 يوم']
+  ];
+  var DELIVERY = '🚚 التوصيل: 2–4 أيام عمل للقاهرة والجيزة، و5–7 لباقي المحافظات';
+  var FAQ_TITLE = 'أسئلة بتتكرر';
+  // Answers repeat the policy pages and Store Info: change them together.
+  var FAQ = [
+    ['الدفع إزاي؟', 'كاش عند الاستلام، وتقدر تعاين الأوردر قبل ما تدفع.'],
+    ['الشحن بكام؟', '100 ج.م لكل المحافظات، ومجاني للطلبات من 1,500 ج.م.'],
+    ['الأوردر يوصل إمتى؟', 'من 2 إلى 4 أيام عمل للقاهرة والجيزة، ومن 5 إلى 7 أيام عمل لباقي المحافظات.'],
+    ['أختار مقاسي إزاي؟', 'افتح «جدول المقاسات» في صفحة المنتج. لو وزنك بين مقاسين، اختار الأكبر لو بتحب اللبس الواسع.'],
+    ['لو المقاس مش مظبوط؟', 'الاستبدال مجاني خلال 14 يوم من الاستلام (مقاس أو لون)، والقطعة بحالتها الأصلية: مش ملبوسة، مش مغسولة، وبالتيكت.'],
+    ['ينفع أرجّع الأوردر؟', 'أيوه خلال 14 يوم بنفس الشروط، ومصاريف الشحن على العميل، والمبلغ بيرجع خلال 7 أيام عمل من وصول القطعة لينا.'],
+    ['الخامة إيه؟', 'ميلتون تقيلة، مبطّنة من جوه، ضد الوبر.'],
+    ['أتواصل معاكم إزاي؟', 'واتساب أو تليفون: 01129236728']
+  ];
   var bar, pop, cartPop, lastFocus, queued, adding, products = {};
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -219,6 +241,45 @@
     b.hidden = !!buy.disabled;
   }
 
+  /* F6: fabric chips, trust row, delivery line (WI-31). The governorate field is free text, so the line is fixed. */
+  function ensureChips() {
+    var d = details(); if (!d || $('.rl-chips', d)) return;
+    var row = $('.ab-pd-price-rating-row', d) || $('.ab-pd-price-group', d); if (!row) return;
+    var list = el('ul', 'rl-chips');
+    CHIPS.forEach(function (c) { list.appendChild(el('li', 'rl-chip', c)); });
+    row.parentNode.insertBefore(list, row.nextSibling);
+  }
+  function ensureTrust() {
+    var d = details(); if (!d || $('.rl-trust', d)) return;
+    var btn = $('.product_form_checkout .form_checkout_btn', d); if (!btn) return;
+    var box = el('div', 'rl-trust'), row = el('ul', 'rl-trust-row');
+    TRUST.forEach(function (t) {
+      var li = el('li', 'rl-trust-item'), img = el('img', 'rl-trust-icon');
+      img.src = ICONS + t[0]; img.alt = ''; img.width = img.height = 22;
+      li.appendChild(img); li.appendChild(el('span', 'rl-trust-text', t[1]));
+      row.appendChild(li);
+    });
+    box.appendChild(row); box.appendChild(el('p', 'rl-delivery', DELIVERY));
+    var wrap = btn.parentNode;
+    wrap.parentNode.insertBefore(box, wrap.nextSibling);
+  }
+
+  /* F7: homepage FAQ (WI-32). The store is a single-page app, so it is removed again on other pages. */
+  function ensureFaq() {
+    var faq = $('.rl-faq');
+    if (!/^\/(?:[a-z]{2}\/?)?$/.test(location.pathname)) { if (faq) faq.remove(); return; }
+    var main = $('main.container_class');
+    if (faq || !main || !$('.ab-categories', main)) return;
+    faq = el('section', 'rl-faq');
+    faq.appendChild(el('h2', 'rl-faq-title', FAQ_TITLE));
+    FAQ.forEach(function (q) {
+      var item = el('details', 'rl-faq-item');
+      item.appendChild(el('summary', 'rl-faq-q', q[0])); item.appendChild(el('p', 'rl-faq-a', q[1]));
+      faq.appendChild(item);
+    });
+    main.appendChild(faq);
+  }
+
   /* F4: phone check (WI-12). EasyOrders only checks for at least 11 characters, so 02..., 013..., 12-digit and
      Arabic-digit numbers got through. Normalize, then block submit until the number is 01[0125] + 8 digits. */
   var PHONE_RE = /^01[0125][0-9]{8}$/;
@@ -287,11 +348,14 @@
   function run() {
     queued = false;
     try { menuLabels(); } catch (e) {}
+    try { ensureFaq(); } catch (e) {}
     if (!isProduct()) { if (bar) bar.classList.remove('is-visible'); closePop(); return; }
     try { ensureBar(); } catch (e) {}
     try { ensureSizeBtn(); } catch (e) {}
     try { ensureBadge(); } catch (e) {}
     try { ensureCartBtn(); } catch (e) {}
+    try { ensureChips(); } catch (e) {}
+    try { ensureTrust(); } catch (e) {}
     updateBar();
   }
   function queue() { if (!queued) { queued = true; setTimeout(run, 150); } }

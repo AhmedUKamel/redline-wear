@@ -566,3 +566,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   applied in the dashboard; F-1 closed). Crewneck lining unconfirmed, skipped for now (F-3); page texts unchanged.
 - 2026-12-14: Facebook page address applied by the owner (`#/social-links` user-confirmed; footer verified on both domains at 390 and
   1440 px, writes blocked). `social-links.yaml` and `theme.yaml` `synced`. WI-27 done.
+- 2026-12-14: Phase F step F7 built (WI-31..33): fabric chips, trust row and delivery line on product pages, homepage FAQ, category-tile
+  and section-title styling. Previewed with the local files on both domains at 390 and 1440 px (home + 5 products, mobile menu check)
+  with writes blocked. Delivery line is static (the governorate field is free text). Upload pending; `assets.yaml` `ready`.

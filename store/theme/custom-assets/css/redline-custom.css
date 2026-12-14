@@ -165,3 +165,49 @@ main.collection_container > .ql-editor strong { color: #111111 !important; font-
   .ab-gallery:has(.ab-gallery-slide.is-active img[src*="1796937377598241973"]) .ab-gallery-counter,
   .ab-gallery:has(.ab-gallery-slide.is-active img[src*="1796937404363519269"]) .ab-gallery-counter { display: none !important; }
 }
+
+/* ---- Phase F ---- */
+
+/* WI-31 product page: fabric chips under the price; trust row and delivery line under the form's order button. */
+.p_details_container .rl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: .6rem 0 0; padding: 0; list-style: none; }
+.p_details_container .rl-chip {
+  padding: .15rem .7rem; border: 1px solid #D4D4D4; border-radius: 999px; color: #333333; font: 600 13px/1.7 Cairo, sans-serif;
+}
+.p_details_container .rl-trust { width: 100%; margin-top: 1rem; font-family: Cairo, sans-serif; text-align: center; }
+.p_details_container .rl-trust-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.p_details_container .rl-trust-item { display: flex; flex-direction: column; align-items: center; gap: .3rem; color: #111111; font-size: 12px; font-weight: 600; line-height: 1.6; }
+.p_details_container .rl-trust-icon { width: 22px; height: 22px; }
+.p_details_container .rl-delivery { margin: .75rem 0 0; padding-top: .75rem; border-top: 1px solid #E5E5E5; color: #333333; font-size: 12px; line-height: 1.7; }
+
+/* WI-32 homepage FAQ. */
+.rl-faq { box-sizing: border-box; max-width: 760px; margin: 2rem auto 0; padding: 0 16px; direction: rtl; text-align: start; font-family: Cairo, sans-serif; color: #111111; }
+.rl-faq-item { border-bottom: 1px solid #E5E5E5; }
+.rl-faq-q { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; list-style: none; cursor: pointer; font-size: 15px; font-weight: 700; line-height: 1.7; }
+.rl-faq-q::-webkit-details-marker { display: none; }
+.rl-faq-q::after { content: "+"; flex: none; color: #DC2626; font-size: 22px; line-height: 1; }
+.rl-faq-item[open] .rl-faq-q::after { content: "−"; }
+.rl-faq-a { margin: 0 0 .9rem; color: #333333; font-size: 15px; line-height: 1.85; }
+@media (min-width: 769px) { .rl-faq-q, .rl-faq-a { font-size: 16px; } }
+
+/* WI-33 homepage styling. Category tiles: name at the bottom of the photo, over a gradient, with an arrow. */
+.ab-categories .ab-cat-tile .ab-cat-tile__dim { background: linear-gradient(to bottom, rgba(0,0,0,0) 65%, rgba(0,0,0,.65)) !important; }
+.ab-categories .ab-cat-tile .ab-cat-tile__content { flex-direction: row !important; align-items: flex-end !important; justify-content: space-between !important; gap: .75rem; padding: 14px !important; }
+.ab-categories .ab-cat-tile .ab-cat-tile__title { font-family: Cairo, sans-serif; font-size: 16px !important; font-weight: 700 !important; text-align: start; }
+.ab-categories .ab-cat-tile .ab-cat-tile__content::after {
+  content: "←"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; color: #111111;
+  font: 700 16px/26px Cairo, sans-serif; text-align: center;
+}
+@media (min-width: 769px) { .ab-categories .ab-cat-tile .ab-cat-tile__title { font-size: 20px !important; } }
+
+/* Section titles, homepage only (the product page reuses the product-list header): centred, red bar under them. */
+body:has(.ab-categories-section) :is(.ps-pgrid-header--home, .ps-plist-header) { flex-direction: column; align-items: center; justify-content: center; gap: .5rem; margin-top: 24px; }
+body:has(.ab-categories-section) :is(.ps-pgrid-title--home, .ps-plist-title), .rl-faq-title {
+  margin: 0; font-family: Cairo, sans-serif !important; font-size: 22px !important; font-weight: 800 !important; line-height: 1.6; text-align: center !important;
+}
+body:has(.ab-categories-section) :is(.ps-pgrid-title--home, .ps-plist-title)::after, .rl-faq-title::after {
+  content: ""; display: block; width: 40px; height: 3px; margin: 6px auto 0; background: #DC2626;
+}
+.rl-faq-title { margin-bottom: .5rem; }
+@media (min-width: 769px) {
+  body:has(.ab-categories-section) :is(.ps-pgrid-title--home, .ps-plist-title), .rl-faq-title { font-size: 28px !important; }
+}
