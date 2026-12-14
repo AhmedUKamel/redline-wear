@@ -553,3 +553,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-14: Phase F step F5 (WI-30), `melton-wide-leg-sweatpants`: full-object PATCH with user approval: 2 fabric detail images
   added before the size chart (9 photos). Variant ids kept, everything else unchanged apart from the recreated option ids;
   verified via API and on both domains at 390 and 1440 px. `product.yaml` `synced`. Left: the 2 tracksuits.
+- 2026-12-14: Phase F step F5, `melton-oversized-hoodie-tracksuit`: full-object PATCH with user approval: 3 fabric detail images
+  added before the size charts (11 photos). Variant ids kept, everything else unchanged apart from the recreated option ids;
+  verified via API and on both domains at 390 and 1440 px. `product.yaml` `synced`. Left: the crewneck tracksuit.
