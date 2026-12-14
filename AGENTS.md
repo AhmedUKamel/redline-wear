@@ -550,3 +550,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-14: Gallery fix live: the owner uploaded the CSS and updated Header Code. Byte-identical on both domains; all 5 products at
   390 and 1440 px show detail images and size charts whole (colour photos unchanged), phone counter hidden on them. `assets.yaml` `synced`.
 - 2026-12-14: F-2 answered by the owner: the crewneck sweatshirt's fabric differs from the hoodie's, so it gets no fabric image (D2c unused).
+- 2026-12-14: Phase F step F5 (WI-30), `melton-wide-leg-sweatpants`: full-object PATCH with user approval: 2 fabric detail images
+  added before the size chart (9 photos). Variant ids kept, everything else unchanged apart from the recreated option ids;
+  verified via API and on both domains at 390 and 1440 px. `product.yaml` `synced`. Left: the 2 tracksuits.
