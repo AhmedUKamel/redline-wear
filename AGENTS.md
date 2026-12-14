@@ -544,3 +544,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   added before the size chart (gallery positions 9-10 of 11). Variant ids kept, everything else unchanged apart from the recreated
   option ids; verified via API and on both domains at 390 and 1440 px. Found: the phone photo counter covers part of the new labels, and
   the desktop 2:3 grid crops the sides of the square images (also the size chart, since phase E). CSS fix previewed, not uploaded.
+- 2026-12-14: Gallery display fix added to `redline-custom.css` (detail images and size charts whole on desktop, photo counter hidden on
+  them on phones; rules list the 8 image ids, so a re-uploaded image needs its new id there). Previewed on the hoodie and the hoodie
+  tracksuit at 390 and 1440 px; upload pending, `assets.yaml` `ready`.

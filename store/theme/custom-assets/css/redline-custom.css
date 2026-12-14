@@ -124,3 +124,44 @@ main.collection_container > .ql-editor strong { color: #111111 !important; font-
   main.collection_container > .ql-editor { max-width: none; margin: 28px 12px 12px !important; padding: 18px 24px !important; }
   main.collection_container > .ql-editor p { font-size: 16px !important; }
 }
+
+/* Product gallery: the fabric detail images and size charts are square. The theme crops every photo to a tall cell on
+   desktop, which cuts their labels and columns: show these whole, in a square cell. Ids = fabric-details.yaml and
+   size-charts.yaml; a re-uploaded image gets a new id, so update it here too. */
+.ab-gallery .ab-gallery-slide img[src*="1797211449269718657"],
+.ab-gallery .ab-gallery-slide img[src*="1797211448782782673"],
+.ab-gallery .ab-gallery-slide img[src*="1797211448704348667"],
+.ab-gallery .ab-gallery-slide img[src*="1797211449709002340"],
+.ab-gallery .ab-gallery-slide img[src*="1797211449654323733"],
+.ab-gallery .ab-gallery-slide img[src*="1796937393505515647"],
+.ab-gallery .ab-gallery-slide img[src*="1796937377598241973"],
+.ab-gallery .ab-gallery-slide img[src*="1796937404363519269"] { object-fit: contain !important; }
+@media (min-width: 769px) {
+.ab-gallery .ab-gallery-slide:has(img[src*="1797211449269718657"]),
+.ab-gallery .ab-gallery-slide:has(img[src*="1797211448782782673"]),
+.ab-gallery .ab-gallery-slide:has(img[src*="1797211448704348667"]),
+.ab-gallery .ab-gallery-slide:has(img[src*="1797211449709002340"]),
+.ab-gallery .ab-gallery-slide:has(img[src*="1797211449654323733"]),
+.ab-gallery .ab-gallery-slide:has(img[src*="1796937393505515647"]),
+.ab-gallery .ab-gallery-slide:has(img[src*="1796937377598241973"]),
+.ab-gallery .ab-gallery-slide:has(img[src*="1796937404363519269"]),
+.ab-gallery .ab-gallery-slide:has(img[src*="1797211449269718657"]) .ab-gallery-main-media,
+.ab-gallery .ab-gallery-slide:has(img[src*="1797211448782782673"]) .ab-gallery-main-media,
+.ab-gallery .ab-gallery-slide:has(img[src*="1797211448704348667"]) .ab-gallery-main-media,
+.ab-gallery .ab-gallery-slide:has(img[src*="1797211449709002340"]) .ab-gallery-main-media,
+.ab-gallery .ab-gallery-slide:has(img[src*="1797211449654323733"]) .ab-gallery-main-media,
+.ab-gallery .ab-gallery-slide:has(img[src*="1796937393505515647"]) .ab-gallery-main-media,
+.ab-gallery .ab-gallery-slide:has(img[src*="1796937377598241973"]) .ab-gallery-main-media,
+.ab-gallery .ab-gallery-slide:has(img[src*="1796937404363519269"]) .ab-gallery-main-media { aspect-ratio: 1 / 1 !important; height: auto !important; align-self: start; }
+}
+/* Phones: the photo counter sits over the bottom of the photo; hide it on these images, it covered their text. */
+@media (max-width: 768px) {
+  .ab-gallery:has(.ab-gallery-slide.is-active img[src*="1797211449269718657"]) .ab-gallery-counter,
+  .ab-gallery:has(.ab-gallery-slide.is-active img[src*="1797211448782782673"]) .ab-gallery-counter,
+  .ab-gallery:has(.ab-gallery-slide.is-active img[src*="1797211448704348667"]) .ab-gallery-counter,
+  .ab-gallery:has(.ab-gallery-slide.is-active img[src*="1797211449709002340"]) .ab-gallery-counter,
+  .ab-gallery:has(.ab-gallery-slide.is-active img[src*="1797211449654323733"]) .ab-gallery-counter,
+  .ab-gallery:has(.ab-gallery-slide.is-active img[src*="1796937393505515647"]) .ab-gallery-counter,
+  .ab-gallery:has(.ab-gallery-slide.is-active img[src*="1796937377598241973"]) .ab-gallery-counter,
+  .ab-gallery:has(.ab-gallery-slide.is-active img[src*="1796937404363519269"]) .ab-gallery-counter { display: none !important; }
+}
