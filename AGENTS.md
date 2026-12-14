@@ -540,3 +540,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   theme otherwise unchanged. `social-links.yaml` and `theme.yaml` `synced`; open point F-1 (Facebook page URL).
 - 2026-12-14: Phase F step F3: the 5 fabric detail images uploaded by the owner via `#/upload-assets`, byte-identical; URLs in
   `store/catalog/fabric-details/fabric-details.yaml`.
+- 2026-12-14: Phase F step F4 (WI-30 pilot): `melton-oversized-hoodie` full-object PATCH with user approval: 2 fabric detail images
+  added before the size chart (gallery positions 9-10 of 11). Variant ids kept, everything else unchanged apart from the recreated
+  option ids; verified via API and on both domains at 390 and 1440 px. Found: the phone photo counter covers part of the new labels, and
+  the desktop 2:3 grid crops the sides of the square images (also the size chart, since phase E). CSS fix previewed, not uploaded.
