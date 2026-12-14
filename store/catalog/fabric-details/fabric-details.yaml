@@ -1,0 +1,9 @@
+# Fabric detail images (WI-28/WI-30, D51-D52), shared by the products like size-charts/. Built by scripts/fabric-media.sh.
+# Image upload is a dashboard step; the URLs are then attached to each product via full-object PATCH.
+_sync: { method: dashboard, route: "#/upload-assets (then attached to products via PATCH)", remote_id: null, status: synced, last_synced: "2026-12-14" }   # byte-identical
+images:
+  D1:  { file: images/fabric-inside-fleece.webp,                remote_url: "https://files.easy-orders.net/1797211449269718657.webp" }
+  D2:  { file: images/fabric-hoodie-fleece.webp,                remote_url: "https://files.easy-orders.net/1797211448782782673.webp" }
+  D2c: { file: images/fabric-hoodie-fleece-illustrative.webp,   remote_url: "https://files.easy-orders.net/1797211448704348667.webp" }   # crewneck, only if F-2 = yes
+  D3:  { file: images/details-hoodie.webp,                      remote_url: "https://files.easy-orders.net/1797211449709002340.webp" }
+  D4:  { file: images/details-sweatpants.webp,                  remote_url: "https://files.easy-orders.net/1797211449654323733.webp" }

@@ -538,3 +538,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   saved by the owner in `#/social-links` (user-confirmed, not public data) and the theme footer. Verified on both domains at 390
   and 1440 px (home + hoodie page, non-GET requests blocked): Instagram, TikTok, Facebook, WhatsApp, white, open in a new tab;
   theme otherwise unchanged. `social-links.yaml` and `theme.yaml` `synced`; open point F-1 (Facebook page URL).
+- 2026-12-14: Phase F step F3: the 5 fabric detail images uploaded by the owner via `#/upload-assets`, byte-identical; URLs in
+  `store/catalog/fabric-details/fabric-details.yaml`.
