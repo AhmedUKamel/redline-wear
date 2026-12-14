@@ -556,3 +556,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-14: Phase F step F5, `melton-oversized-hoodie-tracksuit`: full-object PATCH with user approval: 3 fabric detail images
   added before the size charts (11 photos). Variant ids kept, everything else unchanged apart from the recreated option ids;
   verified via API and on both domains at 390 and 1440 px. `product.yaml` `synced`. Left: the crewneck tracksuit.
+- 2026-12-14: Owner decision: `melton-crewneck-sweatshirt-tracksuit` gets no fabric image either (no crewneck photos); nothing
+  changed on it. WI-30 closed: detail images are on the hoodie, sweatpants and hoodie tracksuit. Next is F6 (fabric banner).

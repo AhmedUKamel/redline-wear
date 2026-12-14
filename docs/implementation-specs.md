@@ -795,7 +795,7 @@ both domains → `synced` → change log → commit.
 | WI-27 | Social links: footer icons + `#/social-links` | D50 | Dashboard | Local filled 2026-12-14; F-1 open |
 | WI-28 | Fabric photo set: process 10 photos, build detail images | D51 | Local (new `scripts/fabric-media.sh`) | To build |
 | WI-29 | Homepage section 6: fabric callout banner | D53 | Local image + Home Builder | To build |
-| WI-30 | Product galleries: fabric detail images | D52 | Dashboard upload + API (full-object PATCH) | In progress; F-2 answered (no) |
+| WI-30 | Product galleries: fabric detail images | D52 | Dashboard upload + API (full-object PATCH) | Done 2026-12-14 (both crewneck products get no fabric image) |
 | WI-31 | Product page: fabric chips, trust row, delivery line | D54 | `redline-custom.js/.css` + Header Code | To build |
 | WI-32 | Homepage FAQ «أسئلة بتتكرر» | D55 | `redline-custom.js/.css` + Header Code | To build |
 | WI-33 | Homepage styling: category tiles, section titles | D56 | `redline-custom.css` + Header Code | To build |
@@ -900,7 +900,7 @@ the colour photos and before the chart image(s).
 | `melton-crewneck-sweatshirt` | none (F-2 = no) | 5 colours + 1 + 1 chart |
 | `melton-wide-leg-sweatpants` | D1, D4 | 6 colours + 2 + 1 chart |
 | `melton-oversized-hoodie-tracksuit` | D1, D3, D4 | 6 colours + 3 + 2 charts |
-| `melton-crewneck-sweatshirt-tracksuit` | D1, D4 | 4 colours + 2 + 2 charts |
+| `melton-crewneck-sweatshirt-tracksuit` | none (owner 2026-12-14: no crewneck photos) | 4 colours + 2 charts (unchanged) |
 
 Pilot on the hoodie (F4), then the other 4 (F5, one approval each). Description, variants, prices, Advanced Settings and
 categories must come back identical to the pre-PATCH GET. If a page stays stale > 1 min, send a no-change full PATCH.
