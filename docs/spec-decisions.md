@@ -102,3 +102,20 @@ Price notes kept for later: hoodie 2 pcs w/ 15% off 2nd = 1,571; cross-sell add-
 | D47 | Suits tables | **Two tables** (top + pants), each with its own weight column; the size popup shows both |
 | D48 | Hero sublines | Slides 2–3 go back to the sublines without «لحد 3XL» |
 | D49 | Suits thumbnail badge | **Removed**; the homepage saving banner carries the saving message. Replaces D9 |
+
+## Round 13: social links, fabric photos, reference stores (2026-12-14)
+Owner inputs 2026-12-14: Facebook, TikTok and Instagram links; 18 real photos of the light-grey («رصاصي فاتح») hoodie and
+wide-leg sweatpants with inside/detail shots (the open fabric photo, D38 / I-3); three local brands as design references
+(dxlr-eg.com, devotee-eg.com, mavin-wear.com). Rows marked **Proposed** wait for the owner's OK (spec: `implementation-specs.md` Phase F).
+
+| # | Topic | Decision |
+|---|---|---|
+| D50 | Social links | **Instagram, TikTok, Facebook** as footer icons (order Instagram, TikTok, Facebook, WhatsApp) and in `#/social-links`. Facebook was given as a `/share/` link: replace it with the page address (open point F-1) |
+| D51 | Fabric photos: processing | **Proposed:** crop out the camera timestamp and «REDMI Note 13» watermark, soften the hard sun shadows at 45% strength, light sharpening, **no colour change** (the grey must stay true to «رصاصي فاتح»). 10 of 18 used; the other 8 kept as backups. Originals kept untouched as masters |
+| D52 | Fabric photos: product galleries | **Proposed:** 1–3 detail images per product, after the colour photos and before the size chart(s) (D46 keeps charts last). The crewneck sweatshirt has no own close-up: it gets the hoodie's inside-sleeve shot captioned «صورة توضيحية للخامة من جوه» (open point F-2: owner confirms the crewneck uses the same fleece) |
+| D53 | Fabric banner (homepage section 6) | **Proposed:** «detail callout» banner (one big inside-fleece photo + 2 zoomed callouts with Arabic labels), modelled on Devotee's set banner; text «خامة ميلتون تقيلة مبطّنة من جوه — دافية ومش بتوبّر», links to `melton-hoodies`. Closes D38 / I-3 |
+| D54 | Product page additions | **Proposed:** fabric chips under the price; 3-item trust row under the order button; delivery line that switches to the chosen governorate's range (texts only from the approved policies) |
+| D55 | FAQ | **Proposed:** homepage FAQ block «أسئلة بتتكرر» above the footer, 8 questions answered only with approved policy texts and D43 shipping prices |
+| D56 | Homepage styling | **Proposed:** category tiles with the name on a dark gradient over the image and an arrow chip; centred section titles with a short red underline. CSS only, no new images |
+| D57 | Not adopted from the references | Newsletter/signup popup, bottom app bar (account/wishlist), strike-through prices and %-off badges (D18), star counts without real reviews (D17), «runs large, size down» hints (no return data), payment-logo rows (COD only, D8), «Complete the look» cross-sell (D23 skipped; owner may reopen), quick-add icon on product cards (sizes must be picked first) |
+| D58 | Next photo shoot | Follow the shoot brief in `implementation-specs.md` §Phase F (shade, watermark off, model fit line for I-6) |

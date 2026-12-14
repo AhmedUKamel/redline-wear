@@ -527,3 +527,9 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   sweatpants, suits thumbnail without badge in the homepage tiles; all 5 products: sizes (hoodie M-3XL, others M-2XL), chart image(s) in
   the gallery, 4-column table(s) (2 on the suits), popup with every table that fits, stock badge; mobile menu check passes. The only
   console error is the known «n». `home-builder.yaml` `synced`. Phase E closed; open point E-1 (crewneck M/L weights overlap).
+- 2026-12-14: Phase F specified (nothing changed live): owner social links (Instagram, TikTok, Facebook share link) written to
+  `settings/social-links.yaml` (`ready`, open F-1: Facebook page URL) and the theme footer social list (`theme.yaml` `changed`);
+  18 owner fabric photos (light grey hoodie + sweatpants, still in the repo root, untracked) planned as product-gallery detail
+  images and the homepage fabric banner (closes I-3 when live); ideas from dxlr-eg.com, devotee-eg.com and mavin-wear.com
+  (product-page fabric chips, trust row and delivery line, homepage FAQ, category-tile styling). WI-27..WI-33, steps F1-F8,
+  decisions D50-D58 (mostly proposed), open points F-1 and F-2.

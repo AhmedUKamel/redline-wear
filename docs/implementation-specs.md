@@ -780,3 +780,202 @@ All done and verified 2026-12-10. Removing variants by leaving them out of a ful
 | E8 | all | Verify both domains (API + 390/1440 px), `synced`, change log, commit `store: phase E` | — | — |
 
 Phase-C acceptance line «sizes M–3XL» now reads: hoodie M–3XL, the other 4 products M–2XL.
+
+---
+
+## Phase F: social links, fabric photos, reference-store ideas (2026-12-14)
+
+Owner request 2026-12-14: add the Facebook, TikTok and Instagram links; use the real fabric photos (open point I-3 / D38);
+take design ideas from three local brands (dxlr-eg.com, devotee-eg.com, mavin-wear.com). Decisions D50–D58 in
+`spec-decisions.md` Round 13. Same rules as phases A–E: local file first → diff → approval per change → apply → verify on
+both domains → `synced` → change log → commit.
+
+| WI | Work item | Decision | Sync | Status |
+|---|---|---|---|---|
+| WI-27 | Social links: footer icons + `#/social-links` | D50 | Dashboard | Local filled 2026-12-14; F-1 open |
+| WI-28 | Fabric photo set: process 10 photos, build detail images | D51 | Local (new `scripts/fabric-media.sh`) | To build |
+| WI-29 | Homepage section 6: fabric callout banner | D53 | Local image + Home Builder | To build |
+| WI-30 | Product galleries: fabric detail images | D52 | Dashboard upload + API (full-object PATCH) | To build; F-2 open |
+| WI-31 | Product page: fabric chips, trust row, delivery line | D54 | `redline-custom.js/.css` + Header Code | To build |
+| WI-32 | Homepage FAQ «أسئلة بتتكرر» | D55 | `redline-custom.js/.css` + Header Code | To build |
+| WI-33 | Homepage styling: category tiles, section titles | D56 | `redline-custom.css` + Header Code | To build |
+
+**Open points (new):**
+| # | Input | Affects |
+|---|---|---|
+| F-1 | Facebook **page** address. The link given (`facebook.com/share/19AqmV1VB9/`) is a share link that Facebook can expire or change, and it refuses automated checks. Open it on a phone, tap ⋯ → «Copy link» on the page itself, send that (`facebook.com/<name>` or `facebook.com/profile.php?id=…`). The share link is used until then | WI-27 |
+| F-2 | Is the crewneck sweatshirt lined with the **same** fleece as the hoodie? Yes → it gets the illustrative inside-sleeve shot (D52). No → it gets no fabric image | WI-30 |
+
+### Reference stores: what we take and what we leave
+Captured 2026-12-14 at 390 px and 1440 px (home + one product page each, read-only). All three run Shopify themes; only
+ideas that the EasyOrders `sharp` theme, the Home Builder or our custom CSS/JS can do are taken.
+
+| Pattern seen | Where | RED Line today | Phase F |
+|---|---|---|---|
+| Marquee bar with trust promises | all 3 | Have it (4 lines, D43) | Keep |
+| Full-bleed photo hero, one button | all 3 | Have it (3 slides with text in the image) | Keep until the real shoot (D5) |
+| «Detail» banner: full look + zoomed callouts («DETAIL DETECTED») | Devotee | No fabric section (I-3) | **WI-29** |
+| Fabric/weight chips above the title («100% COTTON · 440 GSM», «HEAVYWEIGHT») | Mavin | Fabric only in the description | **WI-31 (a)** (no % or GSM until known, D33) |
+| Icon row under the buy button (COD, easy returns, track order) | Mavin | Trust bar only on the homepage | **WI-31 (b)** |
+| Delivery timeline (order placed → dispatched → delivered) | Devotee, Mavin | Days only in the shipping policy fold-out | **WI-31 (c)**, as a text line (no promised dates) |
+| FAQ accordion above the footer | Devotee (home), Mavin (product) | None | **WI-32** |
+| Category tiles: tall photo, name on the image, arrow | all 3 | Square tile, name under it | **WI-33** (CSS on the current thumbs) |
+| Big centred section titles | all 3 | Theme default titles | **WI-33** |
+| Colour dots under product cards | Mavin, DXLR | Have it | Keep |
+| Bundle / set section | Devotee | Have it (suits banner + list) | Keep |
+| Model height/size pill on the photo («Model is 172cm wearing S») | Mavin, DXLR | None | Deferred: needs I-6 (next shoot) |
+| Customer reviews block | Devotee, Mavin | None | Deferred: real reviews only (D17, WI-17) |
+| Popup, bottom app bar, %-off badges, star counts, payment logos, «complete the look», quick-add | various | — | Not adopted (D57) |
+
+### Source photos (owner, 2026-12-13)
+18 photos (the message said 15), 1600×1200 (one 1200×1600), all light grey («رصاصي فاتح»), shot on a white sheet in direct
+sun. Every photo carries a burned-in timestamp (bottom left) and «REDMI Note 13» (bottom right), so each is cropped above
+the bottom ~90 px. The RED Line tag card appears in most shots: keep it where the crop allows (it shows the brand).
+
+Move them out of the repository root into `store/brand/assets/fabric/source/` with descriptive names (masters, never uploaded):
+
+| Original (`WhatsApp Image 2026-12-13 at …`) | New name | Shows | Used in |
+|---|---|---|---|
+| `13.26.02 (4).jpeg` | `pants-inside-fleece.jpeg` | Pants leg folded open: fleece lining + seam | D1, banner main |
+| `13.26.02 (1).jpeg` | `hoodie-sleeve-inside-fleece.jpeg` | Sleeve turned out: fleece inside, rib cuff | D2, banner callout |
+| `13.26.02.jpeg` | `hoodie-cuff-rib-tag.jpeg` | Rib cuff + RED Line card | D3, banner callout |
+| `13.26.01 (5).jpeg` | `hoodie-pocket-fleece.jpeg` | Hand opening the kangaroo pocket: fleece inside | D3 |
+| `13.26.01 (4).jpeg` | `hoodie-pocket-rib-hem.jpeg` | Kangaroo pocket, rib hem, cuff | D3 |
+| `13.26.02 (3).jpeg` | `hoodie-hood-back.jpeg` | Hood from the back, seams | D3 |
+| `13.26.00 (4).jpeg` | `pants-waist-drawstring.jpeg` | Pocket, elastic waist, drawstring + card | D4 |
+| `13.26.00 (1).jpeg` | `pants-waist-inside.jpeg` | Waistband from above: fleece inside | D4 |
+| `13.26.03.jpeg` | `pants-thickness-hand.jpeg` | Hand lifting the fabric edge: thickness | D4 |
+| `13.26.02 (5).jpeg` | `pants-folded-full.jpeg` | Whole folded pants (portrait) | D4 |
+| `13.26.00 (2)`, `(3)`, `13.26.00`, `13.26.01 (1)`, `(2)`, `(3)`, `13.26.01`, `13.26.02 (2)` | `backup-01..08.jpeg` | Near-duplicates (waist, pocket, folded pants, sleeve, hood opening) | Backups |
+
+### WI-28: fabric photo set (D51)
+New `scripts/fabric-media.sh` (ImageMagick for photos, headless Chromium + local Cairo fonts for text, like
+`hero-slides.sh`). One crop box per source in the script, so re-runs are identical.
+
+**Processing (every photo):** crop (square or the needed ratio, always above the watermark strip) → resize → shadow soften:
+`\( +clone \( +clone -colorspace gray -blur 0x50 -negate \) -compose softlight -composite \) -compose blend -define compose:args=45 -composite`
+→ `-unsharp 0x0.8+0.5+0.02` → webp q82. No saturation, hue or white-balance change. Tested 2026-12-14 on 3 photos: watermark
+gone, fleece texture clear, grey unchanged, 100–260 KB at 1200×1200. (A full-strength soft-light lift washed the grey out:
+do not raise the 45%.)
+
+**Outputs** (`store/catalog/fabric-details/images/`, shared by the products like `size-charts/`; a `*-master.png` next to each):
+| Id | File (1200×1200 webp) | Content | Label (Cairo Bold, white on a dark 70% pill, bottom right) |
+|---|---|---|---|
+| D1 | `fabric-inside-fleece.webp` | `pants-inside-fleece` | «الخامة من جوه: مبطّنة فليس» |
+| D2 | `fabric-sleeve-fleece.webp` | `hoodie-sleeve-inside-fleece` | «الكم مبطّن من جوه» |
+| D3 | `details-hoodie.webp` | 2×2 grid: pocket fleece / cuff + card / rib hem / hood back | «الجيب مبطّن» · «أساور رِب» · «حردة رِب» · «الكابيشون» |
+| D4 | `details-sweatpants.webp` | 2×2 grid: waist + drawstring / waist inside / thickness / folded | «وسط أستك ورباط» · «الوسط مبطّن» · «خامة تقيلة» · «قَصّة وايد ليج» |
+| D2c | `fabric-sleeve-fleece-illustrative.webp` | as D2, label for the crewneck (only if F-2 = yes) | «صورة توضيحية للخامة من جوه» |
+
+Grid images: 4 tiles of 594×594 with 12 px white gutters, label per tile. Labels say only what the photo shows and what
+D33 already approved (no «100% قطن», no %, no GSM).
+**Accept:** contact sheet of all outputs at full size approved by the owner (step F1); every file 1200×1200, ≤ 500 KB,
+no timestamp or «REDMI» text visible, grey looks the same as in the colour photos of «رصاصي فاتح».
+
+### WI-29: homepage section 6, fabric banner (D53; closes I-3 / D38)
+Platform `banner` section (full width, no crop, mobile image at ≤ 425 px, the whole image is the link, alt fixed to "banner").
+Built by `scripts/fabric-media.sh` into `store/home/media/banners/`:
+- **Desktop 1920×600** `fabric-desktop.webp`: right half (RTL start) dark `#111111` text panel: title «خامة ميلتون تقيلة
+  مبطّنة من جوه», line «دافية ومش بتوبّر — شوف التفاصيل بنفسك», red `#DC2626` pill «تسوّق الهوديز ←». Left half: the
+  `pants-inside-fleece` photo, plus 2 square callouts (`hoodie-sleeve-inside-fleece`, `hoodie-cuff-rib-tag`) with a 2 px
+  white frame, a thin red leader line to the photo and small tags «مبطّن من جوه» / «أساور رِب».
+- **Mobile 900×850** `fabric-mobile.webp`: photo with the 2 callouts on top (~60%), text panel below, same texts.
+- Link `/collections/melton-hoodies`. Local `alt` (not sent): «خامة ميلتون تقيلة مبطنة من جوه — دافية ومش بتوبّر».
+
+`home-builder.yaml`: add the section after «تشكيلة الشتاء», remove `fabric_banner_image` from `_open`, status `changed` →
+`synced`. Spec §WI-08 row 6 is then done.
+**Accept:** section order hero → trust → categories → suits banner → suits list → winter grid → fabric banner; both images
+byte-identical on both domains; click opens the hoodies category; text readable at 390 px (title ≥ 40 px in the 900 px image);
+390 / 1440 px screenshots.
+
+### WI-30: product galleries (D52)
+Upload the 4–5 images once via `#/upload-assets` (not on a product, so no description rewrite; byte-identical check),
+record URLs in `store/catalog/fabric-details/fabric-details.yaml`. Then one full-object `PATCH /products/:id` per product
+(fresh GET body, drop `created_at`, `updated_at`, `parsed_categories`; only `images` changes): detail images inserted after
+the colour photos and before the chart image(s).
+
+| Product | Detail images (in order) | Gallery after |
+|---|---|---|
+| `melton-oversized-hoodie` | D2, D3 | 8 colours + 2 + 1 chart |
+| `melton-crewneck-sweatshirt` | D2c (only if F-2 = yes) | 5 colours + 1 + 1 chart |
+| `melton-wide-leg-sweatpants` | D1, D4 | 6 colours + 2 + 1 chart |
+| `melton-oversized-hoodie-tracksuit` | D1, D3, D4 | 6 colours + 3 + 2 charts |
+| `melton-crewneck-sweatshirt-tracksuit` | D1, D4 | 4 colours + 2 + 2 charts |
+
+Pilot on the hoodie (F4), then the other 4 (F5, one approval each). Description, variants, prices, Advanced Settings and
+categories must come back identical to the pre-PATCH GET. If a page stays stale > 1 min, send a no-change full PATCH.
+**Local files:** `product.yaml` `images` / `remote_urls`; status `changed` → `synced`.
+**Accept:** API `images` order as in the table, everything else identical; at 390 and 1440 px on both domains the detail
+images show after the colour photos, open full size, and choosing a colour still switches to that colour's photo.
+
+### WI-31: product page additions (D54)
+In `redline-custom.js` / `.css` (product pages only, all 5 products):
+- **(a) Fabric chips** under the price: 3 outline pills «ميلتون تقيل» · «مبطّن من جوه» · «ضد الوبر» (13 px, `#333333` text,
+  1 px `#D4D4D4` border, 999 px radius, 6 px gap, wrap). Single source: one array in the script.
+- **(b) Trust row** right under the form's order button: 3 equal columns, icon 22 px (the hosted trust PNGs from
+  `home-builder.yaml`, no new upload) + 12 px text: «ادفع عند الاستلام» · «عاين قبل ما تدفع» · «استبدال مجاني 14 يوم».
+- **(c) Delivery line** under the trust row: «🚚 التوصيل: 2–4 أيام عمل للقاهرة والجيزة، و5–7 لباقي المحافظات». When the
+  form's governorate field changes: Cairo or Giza → «🚚 هيوصلك خلال 2–4 أيام عمل»; any other → «… 5–7 أيام عمل». Read the
+  exact option values from the live form first; if they cannot be matched reliably, keep the static line. Text matches
+  the approved shipping policy (WI-15); no dates are promised.
+Rules: the sticky order bar (F1), size popup (F2), stock badge (F3), phone check (F4) and add-to-cart (F5) keep working; the
+additions must not cover or move the order button's tap target; nothing on `/checkout`.
+**Accept:** `LOCAL=1` preview first; then on both domains at 390 and 1440 px for all 5 products: chips, row and line visible
+and right-aligned, governorate switch works, the 24-view regression passes, only Cairo loads, no new console errors.
+
+### WI-32: homepage FAQ (D55)
+`redline-custom.js` appends a block «أسئلة بتتكرر» after the last homepage section (above the footer), homepage only. Native
+`<details>/<summary>` (keyboard accessible, no JS needed to open), one open at a time not required. Answers use only approved
+texts (WI-15 policies, D43 prices, D33 fabric, D41 phone):
+
+| Question | Answer |
+|---|---|
+| الدفع إزاي؟ | كاش عند الاستلام، وتقدر تعاين الأوردر قبل ما تدفع. |
+| الشحن بكام؟ | 100 ج.م لكل المحافظات، ومجاني للطلبات من 1,500 ج.م. |
+| الأوردر يوصل إمتى؟ | من 2 إلى 4 أيام عمل للقاهرة والجيزة، ومن 5 إلى 7 أيام عمل لباقي المحافظات. |
+| أختار مقاسي إزاي؟ | افتح «جدول المقاسات» في صفحة المنتج. لو وزنك بين مقاسين، اختار الأكبر لو بتحب اللبس الواسع. |
+| لو المقاس مش مظبوط؟ | الاستبدال مجاني خلال 14 يوم من الاستلام (مقاس أو لون)، والقطعة بحالتها الأصلية: مش ملبوسة، مش مغسولة، وبالتيكت. |
+| ينفع أرجّع الأوردر؟ | أيوه خلال 14 يوم بنفس الشروط، ومصاريف الشحن على العميل، والمبلغ بيرجع خلال 7 أيام عمل من وصول القطعة لينا. |
+| الخامة إيه؟ | ميلتون تقيلة، مبطّنة من جوه، ضد الوبر. |
+| أتواصل معاكم إزاي؟ | واتساب أو تليفون: 01129236728 |
+
+Style: max width 760 px centred, Cairo 15/16 px, 1 px `#E5E5E5` dividers,
+red `+`/`−` marker. The phone is written `01129236728` without spaces (D3 lesson). Optional, owner choice: add a bullet
+«الشحن 100 ج.م، ومجاني للطلبات من 1,500 ج.م.» to the shipping policy (page + Store Info) so the policy states the prices too.
+**Accept:** shown once on the homepage on both domains at 390 / 1440 px, not on other pages; every answer matches the
+policy texts word for word where quoted; opens/closes by tap and keyboard.
+
+### WI-33: homepage styling (D56)
+`redline-custom.css` only, homepage only (scoped under the theme's home sections; selectors confirmed with `LOCAL=1`):
+- **Category tiles** (`.ab-cat-tile`): name on the image, bottom 35% dark gradient (`transparent → rgba(0,0,0,.65)`), white
+  Cairo 700 16 px (20 px desktop), a 28 px white circle with `←` at the bottom left; keep the current thumbs and order.
+- **Section titles** (categories, product lists, FAQ): centred, 800 weight, 22 px mobile / 28 px desktop, 40×3 px `#DC2626`
+  bar under the title, 24 px space above the section.
+- No change to product cards, hero, trust bar, banners or palette.
+**Accept:** 390 and 1440 px on both domains: tile names readable on all 3 thumbs, titles centred with the red bar, trust bar
+still 2×2 / 1×4, `mobile-menu-check.sh` passes, category pages unchanged.
+
+### Next photo shoot brief (D58)
+For the coming real shoot (D5, D36, I-6), from what these photos taught:
+- **Light:** shade, an overcast day, or indoors next to a large window. No direct sun (it caused the hard shadows here).
+- **Phone:** turn the watermark off (Xiaomi/Redmi camera → ⚙ → «Watermark» off; also the time stamp). Highest resolution, no zoom; step closer instead.
+- **Background:** the same plain surface for every shot, ironed and wrinkle-free; same distance and angle per colour.
+- **Per colour:** front, back, side on a model, plus 1 flat lay. **Per piece once (one colour is enough):** inside fleece,
+  cuff, hem, pocket, waistband/drawstring, label. A dark colour shows the light fleece contrast best.
+- **Fit line (I-6):** note the model's height, weight and size worn for each product.
+- **Framing:** leave room around the item so it can be cropped square (1:1) and for the 9:14 mobile hero.
+
+### Phase F steps (one approval per step)
+| Step | WI | Change | Where | Needs |
+|---|---|---|---|---|
+| F1 | WI-28, 29 | Move/rename the 18 photos; write `fabric-media.sh`; build D1–D4 (+D2c) and the banner; owner approves the contact sheet | Local | Owner approval of the images; F-2 answer |
+| F2 | WI-27 | `#/social-links`: Facebook, Instagram, TikTok on; theme footer social: Instagram, TikTok, Facebook before WhatsApp | Dashboard (owner) | Approval; F-1 (else the share link) |
+| F3 | WI-30 | Upload detail images via `#/upload-assets`; record URLs; byte-identical | Dashboard (owner) | Approval |
+| F4 | WI-30 | Pilot PATCH `melton-oversized-hoodie` (images only) | API | Approval |
+| F5 | WI-30 | PATCH the other products (one approval each) | API | Approval; F4 passed |
+| F6 | WI-29 | Banner upload + Home Builder section 6 after «تشكيلة الشتاء» | Dashboard (owner) | Approval |
+| F7 | WI-31, 32, 33 | CSS/JS built and previewed with `LOCAL=1`, then upload both files + Header Code | Dashboard upload | Approval |
+| F8 | all | Verify both domains (API + 390/1440 px, 24-view regression, menu check); `synced`; AGENTS.md change log; CHANGELOG section + next minor tag; commit `store: phase F` | — | — |
+
+**F2 verification:** footer icons visible and white on both domains at 390 / 1440 px, each opens the right profile in a new
+tab; `theme.yaml` and `social-links.yaml` `synced` after the owner confirms the `#/social-links` save (not in public data).
