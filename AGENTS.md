@@ -572,3 +572,8 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-14: Phase F step F7 live: the owner uploaded both files and updated Header Code. Both domains load the new files
   (byte-identical). Live at 390 and 1440 px (writes blocked): home + 5 products pass, mobile menu check passes, only Cairo.
   `assets.yaml` `synced`. Left: F8.
+- 2026-12-14: Phase F step F8: phase F verified end to end (read-only, writes blocked). Both domains serve identical settings; http and
+  www redirect 301; policy pages 200, demo pages 410. Catalog via API: 141 checks, 0 differences. Uploaded images match local (logos,
+  favicon, slider, trust icons, banners, size charts, fabric details), Header Code loads the current CSS/JS, palette and theme_data
+  match. Home + 5 products at 390 and 1440 px pass, mobile menu check passes. One difference: the live footer social order is
+  Instagram, Facebook, TikTok, WhatsApp; local has TikTok before Facebook (owner to choose, `theme.yaml` `ready`). Phase F closed.

@@ -5,6 +5,37 @@ All notable changes to the RED Line store and this repository. The format follow
 `0.x` covers setup and catalog work, and each `1.x` minor version is one blueprint phase. The per-change detail,
 with dates and verification notes, is in the change log at the end of [`AGENTS.md`](AGENTS.md).
 
+## [1.6.0] - 2026-12-14
+
+Phase F: social links, fabric photos and storefront additions (WI-27 to WI-33).
+
+### Added
+- Instagram, TikTok and Facebook links in the footer.
+- Fabric detail photos in the hoodie, sweatpants and hoodie tracksuit galleries.
+- Fabric banner as the last homepage section.
+- Fabric chips, a trust row and a delivery line on product pages.
+- Homepage FAQ with 8 questions.
+
+### Changed
+- New styling for the homepage category tiles and section titles.
+
+### Fixed
+- Size charts and detail photos were cropped in the desktop gallery, and the phone photo counter covered part of them.
+
+## [1.5.0] - 2026-12-10
+
+Phase E: size charts (WI-23 to WI-26).
+
+### Added
+- A size-chart image in every product gallery, two for the tracksuits (`scripts/size-charts.sh`).
+
+### Changed
+- Size tables replaced with the owner's measurements. The size popup shows every table of a product.
+- 3XL is now offered on the hoodie only. The other products run from M to 2XL.
+
+### Removed
+- The height column, the «لحد 3XL» hero wording and the badge on the tracksuits thumbnail.
+
 ## [1.4.1] - 2026-12-10
 
 ### Added
@@ -124,6 +155,8 @@ Blueprint phase A: quick fixes and policies (WI-01 to WI-06, WI-12 to WI-15).
 ### Changed
 - Cloudflare **Always Use HTTPS** turned on.
 
+[1.6.0]: https://github.com/AhmedUKamel/redline-wear/compare/v1.5.0...v1.6.0
+[1.5.0]: https://github.com/AhmedUKamel/redline-wear/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/AhmedUKamel/redline-wear/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/AhmedUKamel/redline-wear/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/AhmedUKamel/redline-wear/compare/v1.2.0...v1.3.0
