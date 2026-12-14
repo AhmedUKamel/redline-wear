@@ -4,10 +4,8 @@
 # Values come from the owner's 3 charts (2026-12-10). Images: scripts/size-charts.sh -> images/size-chart-<key>.webp.
 # Image upload is a dashboard step; record the URL in remote_url after upload.
 _sync: { method: dashboard, route: "#/upload-assets (then attached to products via PATCH)", remote_id: null, status: synced, last_synced: "2026-12-10" }   # images uploaded via #/upload-assets (E2), byte-identical
-_open: [crewneck_weights_m_l]
-_assumptions:   # local_only
-  crewneck_weights_m_l: >-
-    The owner's crewneck chart has M 65-75 kg and L 70-85 kg (they overlap by 5 kg). Kept as given until the owner confirms.
+_open: []
+# Crewneck M (65-75 kg) and L (70-85 kg) overlap; the owner confirmed on 2026-12-14 to keep the charts as they are.
 
 charts:
   hoodie:

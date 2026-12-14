@@ -660,7 +660,7 @@ if a value changes, edit the YAML, re-run `scripts/size-charts.sh`, and update t
 | XL | 62 سم | 68 سم | من 85 إلى 100 كجم |
 | 2XL | 64 سم | 70 سم | من 100 إلى 120 كجم |
 
-⚠ Open point E-1: M and L overlap (70–75 kg fits both). Kept exactly as the owner's chart until confirmed (`size-charts.yaml _open`).
+E-1 (M and L overlap, 70–75 kg fits both): closed 2026-12-14, the owner keeps the chart as it is.
 
 **Wide-leg sweatpants** (M–2XL). Same values as the live table, without 3XL.
 
@@ -766,7 +766,7 @@ Category intros and SEO texts say «مقاسات متعددة» (no range); suit
 WhatsApp templates mention no size. Not changed.
 
 ### Phase E steps (one approval per step)
-All done and verified 2026-12-10. Removing variants by leaving them out of a full-object PATCH works (E4 pilot). Open: E-1 (crewneck M/L weights).
+All done and verified 2026-12-10. Removing variants by leaving them out of a full-object PATCH works (E4 pilot). E-1 (crewneck M/L weights) closed 2026-12-14: kept.
 
 | Step | WI | Change | Where | Needs |
 |---|---|---|---|---|
@@ -792,7 +792,7 @@ both domains → `synced` → change log → commit.
 
 | WI | Work item | Decision | Sync | Status |
 |---|---|---|---|---|
-| WI-27 | Social links: footer icons + `#/social-links` | D50 | Dashboard | Local filled 2026-12-14; F-1 open |
+| WI-27 | Social links: footer icons + `#/social-links` | D50 | Dashboard | Done 2026-12-14; Facebook page address pending apply |
 | WI-28 | Fabric photo set: process 10 photos, build detail images | D51 | Local (new `scripts/fabric-media.sh`) | Done 2026-12-14 |
 | WI-29 | Homepage section 6: fabric callout banner | D53 | Local image + Home Builder | Done 2026-12-14 |
 | WI-30 | Product galleries: fabric detail images | D52 | Dashboard upload + API (full-object PATCH) | Done 2026-12-14 (both crewneck products get no fabric image) |
@@ -803,8 +803,9 @@ both domains → `synced` → change log → commit.
 **Open points (new):**
 | # | Input | Affects |
 |---|---|---|
-| F-1 | Facebook **page** address. The link given (`facebook.com/share/19AqmV1VB9/`) is a share link that Facebook can expire or change, and it refuses automated checks. Open it on a phone, tap ⋯ → «Copy link» on the page itself, send that (`facebook.com/<name>` or `facebook.com/profile.php?id=…`). The share link is used until then | WI-27 |
+| F-1 | Facebook **page** address. The link given (`facebook.com/share/19AqmV1VB9/`) is a share link that Facebook can expire or change, and it refuses automated checks. Open it on a phone, tap ⋯ → «Copy link» on the page itself, send that (`facebook.com/<name>` or `facebook.com/profile.php?id=…`). The share link is used until then **Resolved 2026-12-14** from the share link redirect: `https://www.facebook.com/profile.php?id=61596120346991` | WI-27 |
 | F-2 | Is the crewneck sweatshirt lined with the **same** fleece as the hoodie? Yes → it gets the illustrative inside-hem shot (D52). No → it gets no fabric image. **Answered 2026-12-14: no** | WI-30 |
+| F-3 | Is the crewneck sweatshirt lined inside? Its page and the crewneck tracksuit page say «مبطنة من جوه». Owner 2026-12-14: skip for now, not known | WI-11 |
 
 ### Reference stores: what we take and what we leave
 Captured 2026-12-14 at 390 px and 1440 px (home + one product page each, read-only). All three run Shopify themes; only

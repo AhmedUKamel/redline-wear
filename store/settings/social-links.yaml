@@ -1,8 +1,8 @@
 # Social Links (dashboard #/social-links). Dashboard-only. Leave url empty to keep disabled.
-_sync: { method: dashboard, route: "#/social-links", status: synced, last_synced: "2026-12-14" }
+_sync: { method: dashboard, route: "#/social-links", status: changed, last_synced: "2026-12-14" }
 # Open points: fields the user deferred. Remove an entry once its value is provided.
-_open: [facebook_page_url]  # owner 2026-12-14 gave a share link; replace with the page address (phase F, WI-27)
-facebook:  { url: "https://www.facebook.com/share/19AqmV1VB9/", active: true }   # share link (owner 2026-12-14); swap for the page URL
+_open: []
+facebook:  { url: "https://www.facebook.com/profile.php?id=61596120346991", active: true }   # page address, resolved from the owner's share link 2026-12-14
 instagram: { url: "https://www.instagram.com/red996863", active: true }   # owner 2026-12-14
 twitter:   { url: "", active: false }
 linkedin:  { url: "", active: false }
