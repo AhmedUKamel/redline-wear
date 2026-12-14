@@ -564,3 +564,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-14: Owner: size charts stay as they are (E-1 closed). Facebook share link resolved by its redirect to the page address
   `https://www.facebook.com/profile.php?id=61596120346991` (local only; `social-links.yaml` and `theme.yaml` `changed` until
   applied in the dashboard; F-1 closed). Crewneck lining unconfirmed, skipped for now (F-3); page texts unchanged.
+- 2026-12-14: Facebook page address applied by the owner (`#/social-links` user-confirmed; footer verified on both domains at 390 and
+  1440 px, writes blocked). `social-links.yaml` and `theme.yaml` `synced`. WI-27 done.

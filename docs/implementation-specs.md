@@ -792,7 +792,7 @@ both domains → `synced` → change log → commit.
 
 | WI | Work item | Decision | Sync | Status |
 |---|---|---|---|---|
-| WI-27 | Social links: footer icons + `#/social-links` | D50 | Dashboard | Done 2026-12-14; Facebook page address pending apply |
+| WI-27 | Social links: footer icons + `#/social-links` | D50 | Dashboard | Done 2026-12-14 |
 | WI-28 | Fabric photo set: process 10 photos, build detail images | D51 | Local (new `scripts/fabric-media.sh`) | Done 2026-12-14 |
 | WI-29 | Homepage section 6: fabric callout banner | D53 | Local image + Home Builder | Done 2026-12-14 |
 | WI-30 | Product galleries: fabric detail images | D52 | Dashboard upload + API (full-object PATCH) | Done 2026-12-14 (both crewneck products get no fabric image) |
