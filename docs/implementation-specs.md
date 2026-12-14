@@ -795,7 +795,7 @@ both domains → `synced` → change log → commit.
 | WI-27 | Social links: footer icons + `#/social-links` | D50 | Dashboard | Local filled 2026-12-14; F-1 open |
 | WI-28 | Fabric photo set: process 10 photos, build detail images | D51 | Local (new `scripts/fabric-media.sh`) | To build |
 | WI-29 | Homepage section 6: fabric callout banner | D53 | Local image + Home Builder | To build |
-| WI-30 | Product galleries: fabric detail images | D52 | Dashboard upload + API (full-object PATCH) | To build; F-2 open |
+| WI-30 | Product galleries: fabric detail images | D52 | Dashboard upload + API (full-object PATCH) | In progress; F-2 answered (no) |
 | WI-31 | Product page: fabric chips, trust row, delivery line | D54 | `redline-custom.js/.css` + Header Code | To build |
 | WI-32 | Homepage FAQ «أسئلة بتتكرر» | D55 | `redline-custom.js/.css` + Header Code | To build |
 | WI-33 | Homepage styling: category tiles, section titles | D56 | `redline-custom.css` + Header Code | To build |
@@ -804,7 +804,7 @@ both domains → `synced` → change log → commit.
 | # | Input | Affects |
 |---|---|---|
 | F-1 | Facebook **page** address. The link given (`facebook.com/share/19AqmV1VB9/`) is a share link that Facebook can expire or change, and it refuses automated checks. Open it on a phone, tap ⋯ → «Copy link» on the page itself, send that (`facebook.com/<name>` or `facebook.com/profile.php?id=…`). The share link is used until then | WI-27 |
-| F-2 | Is the crewneck sweatshirt lined with the **same** fleece as the hoodie? Yes → it gets the illustrative inside-hem shot (D52). No → it gets no fabric image | WI-30 |
+| F-2 | Is the crewneck sweatshirt lined with the **same** fleece as the hoodie? Yes → it gets the illustrative inside-hem shot (D52). No → it gets no fabric image. **Answered 2026-12-14: no** | WI-30 |
 
 ### Reference stores: what we take and what we leave
 Captured 2026-12-14 at 390 px and 1440 px (home + one product page each, read-only). All three run Shopify themes; only
@@ -897,7 +897,7 @@ the colour photos and before the chart image(s).
 | Product | Detail images (in order) | Gallery after |
 |---|---|---|
 | `melton-oversized-hoodie` | D2, D3 | 8 colours + 2 + 1 chart |
-| `melton-crewneck-sweatshirt` | D2c (only if F-2 = yes) | 5 colours + 1 + 1 chart |
+| `melton-crewneck-sweatshirt` | none (F-2 = no) | 5 colours + 1 + 1 chart |
 | `melton-wide-leg-sweatpants` | D1, D4 | 6 colours + 2 + 1 chart |
 | `melton-oversized-hoodie-tracksuit` | D1, D3, D4 | 6 colours + 3 + 2 charts |
 | `melton-crewneck-sweatshirt-tracksuit` | D1, D4 | 4 colours + 2 + 2 charts |

@@ -4,6 +4,6 @@ _sync: { method: dashboard, route: "#/upload-assets (then attached to products v
 images:
   D1:  { file: images/fabric-inside-fleece.webp,                remote_url: "https://files.easy-orders.net/1797211449269718657.webp" }
   D2:  { file: images/fabric-hoodie-fleece.webp,                remote_url: "https://files.easy-orders.net/1797211448782782673.webp" }
-  D2c: { file: images/fabric-hoodie-fleece-illustrative.webp,   remote_url: "https://files.easy-orders.net/1797211448704348667.webp" }   # crewneck, only if F-2 = yes
+  D2c: { file: images/fabric-hoodie-fleece-illustrative.webp,   remote_url: "https://files.easy-orders.net/1797211448704348667.webp" }   # not used: F-2 = no (crewneck fleece differs from the hoodie)
   D3:  { file: images/details-hoodie.webp,                      remote_url: "https://files.easy-orders.net/1797211449709002340.webp" }
   D4:  { file: images/details-sweatpants.webp,                  remote_url: "https://files.easy-orders.net/1797211449654323733.webp" }

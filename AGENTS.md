@@ -549,3 +549,4 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   tracksuit at 390 and 1440 px; upload pending, `assets.yaml` `ready`.
 - 2026-12-14: Gallery fix live: the owner uploaded the CSS and updated Header Code. Byte-identical on both domains; all 5 products at
   390 and 1440 px show detail images and size charts whole (colour photos unchanged), phone counter hidden on them. `assets.yaml` `synced`.
+- 2026-12-14: F-2 answered by the owner: the crewneck sweatshirt's fabric differs from the hoodie's, so it gets no fabric image (D2c unused).
