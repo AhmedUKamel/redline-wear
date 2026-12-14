@@ -1,7 +1,7 @@
 # Theme selection, palette and theme settings (dashboard #/themes and Home Builder -> Theme settings).
 # Dashboard-only. Verify after applying: python3 -I scripts/live-settings.py --raw  (themeSettings).
 # Baseline copied from the live store 2026-12-08 ("# from remote"); "# CHANGE" marks a value that differs from live.
-_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: changed, last_synced: "2026-12-10" }   # 2026-12-14: footer social (WI-27) pending
+_sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: synced, last_synced: "2026-12-14" }
 # 2026-12-08: synced. All 50 theme_data keys, palette, announcement bar, header (logo + links) and footer match the
 # live store; scripts/rendered-fonts.sh shows only Cairo loaded and used.
 theme: "sharp"   # from remote 2026-12-08: custom theme (is_custom_theme: true). Built-in options: free Luxify | Trend |
@@ -60,9 +60,9 @@ footer:
   categories: [melton-tracksuits, melton-hoodies, melton-sweatpants]   # from remote 2026-12-09 (Shop column)
   pages: [exchange-return-policy, shipping-policy]   # WI-15 (A8), synced 2026-12-10: «روابط مهمة» column, verified on both domains
   social:                       # types: facebook|instagram|twitter|linkedin|tiktok|youtube|snapchat|whatsapp
-    - { type: instagram, url: "https://www.instagram.com/red996863" }   # WI-27 (D50), pending
-    - { type: tiktok, url: "https://www.tiktok.com/@redline7168" }      # WI-27 (D50), pending
-    - { type: facebook, url: "https://www.facebook.com/share/19AqmV1VB9/" }   # WI-27 (D50), pending; page URL to replace the share link
+    - { type: instagram, url: "https://www.instagram.com/red996863" }   # WI-27 (D50), synced 2026-12-14
+    - { type: tiktok, url: "https://www.tiktok.com/@redline7168" }      # WI-27 (D50), synced 2026-12-14
+    - { type: facebook, url: "https://www.facebook.com/share/19AqmV1VB9/" }   # WI-27 (D50), synced 2026-12-14; page URL to replace the share link
     - { type: whatsapp, url: "https://wa.me/201129236728" }   # WI-20 (D5), synced 2026-12-10, verified on both domains
   payment_img: ""               # payment methods image
 

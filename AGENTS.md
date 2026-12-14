@@ -534,3 +534,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   images and the homepage fabric banner (closes I-3 when live); ideas from dxlr-eg.com, devotee-eg.com and mavin-wear.com
   (product-page fabric chips, trust row and delivery line, homepage FAQ, category-tile styling). WI-27..WI-33, steps F1-F8,
   decisions D50-D58 (mostly proposed), open points F-1 and F-2.
+- 2026-12-14: Phase F steps F1-F2: fabric detail images and banner built locally (owner approved; not uploaded yet). Social links
+  saved by the owner in `#/social-links` (user-confirmed, not public data) and the theme footer. Verified on both domains at 390
+  and 1440 px (home + hoodie page, non-GET requests blocked): Instagram, TikTok, Facebook, WhatsApp, white, open in a new tab;
+  theme otherwise unchanged. `social-links.yaml` and `theme.yaml` `synced`; open point F-1 (Facebook page URL).
