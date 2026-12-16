@@ -1,0 +1,294 @@
+# English catalog texts (route H). Mirrors store/catalog, store/pages and store/settings/seo.yaml (Arabic stays the synced source).
+# Never edit the Arabic synced files for this. Rendered by the «redline» theme when lang=en.
+# Prices are not stored here; the theme formats live prices as "EGP 849".
+# Facts only from the Arabic texts; "excellent finishing" renders «تقفيل ممتاز» (owner review).
+products:
+  melton-oversized-hoodie:
+    name_en: Melton Oversized Hoodie
+    subtitle_en: Heavy melton. Fleece-lined. Built for winter.
+    description_en: |
+      <div dir="ltr">
+      <p><strong>Melton Oversized Hoodie</strong></p>
+      <p>Heavy melton that keeps you warm all winter, in a roomy fit for going out, staying in and travelling.</p>
+
+      <h3>Features</h3>
+      <ul>
+        <li>Heavy melton, lined inside, pilling-free.</li>
+        <li>Oversized hoodie with a drop shoulder and a hood.</li>
+        <li>Front kangaroo pocket.</li>
+        <li>Ribbed cuffs and hem that keep the hoodie in shape.</li>
+        <li>Available in 8 colours: Light Grey, Burgundy, Off-White, Café, Brown, Olive, Black, Petrol.</li>
+        <li>Sizes: M, L, XL, 2XL, 3XL.</li>
+        <li>Price is for the hoodie only (no pants).</li>
+      </ul>
+
+      <h3>Size chart</h3>
+      <table>
+        <tbody>
+          <tr><td><strong>Size</strong></td><td><strong>Hoodie width</strong></td><td><strong>Hoodie length</strong></td><td><strong>Recommended weight</strong></td></tr>
+          <tr><td>M</td><td>58 cm</td><td>68 cm</td><td>55–70 kg</td></tr>
+          <tr><td>L</td><td>60 cm</td><td>70 cm</td><td>70–85 kg</td></tr>
+          <tr><td>XL</td><td>62 cm</td><td>72 cm</td><td>85–100 kg</td></tr>
+          <tr><td>2XL</td><td>64 cm</td><td>74 cm</td><td>100–110 kg</td></tr>
+          <tr><td>3XL</td><td>66 cm</td><td>76 cm</td><td>110–120 kg</td></tr>
+        </tbody>
+      </table>
+      <p>Hoodie width is measured from underarm to underarm.</p>
+      <p>Note: sizes are ±1 cm. If your weight falls between two sizes, take the larger one for a roomier fit.</p>
+      <p>The size chart image is at the end of the product images.</p>
+      </div>
+    colors_en:
+      رصاصي فاتح: Light Grey
+      برجاندي: Burgundy
+      اوف وايت: Off-White
+      كافيه: Café
+      بني: Brown
+      زيتي: Olive
+      اسود: Black
+      جنزاري: Petrol
+    sizes:
+    - M
+    - L
+    - XL
+    - 2XL
+    - 3XL
+  melton-crewneck-sweatshirt:
+    name_en: Melton Oversized Crewneck Sweatshirt
+    subtitle_en: Heavy melton. Fleece-lined. Built for winter.
+    description_en: |
+      <div dir="ltr">
+      <p><strong>Melton Oversized Crewneck Sweatshirt</strong></p>
+      <p>Heavy melton that keeps you warm all winter, in a simple roomy fit for going out, staying in and travelling.</p>
+
+      <h3>Features</h3>
+      <ul>
+        <li>Heavy melton, lined inside, pilling-free.</li>
+        <li>Oversized crewneck sweatshirt with a drop shoulder.</li>
+        <li>Ribbed collar, cuffs and hem that keep the sweatshirt in shape.</li>
+        <li>Available in 5 colours: Light Grey, Off-White, Brown, Petrol, Black.</li>
+        <li>Sizes: M, L, XL, 2XL.</li>
+        <li>Price is for the sweatshirt only (no pants).</li>
+      </ul>
+
+      <h3>Size chart</h3>
+      <table>
+        <tbody>
+          <tr><td><strong>Size</strong></td><td><strong>Sweatshirt width</strong></td><td><strong>Sweatshirt length</strong></td><td><strong>Recommended weight</strong></td></tr>
+          <tr><td>M</td><td>58 cm</td><td>64 cm</td><td>65–75 kg</td></tr>
+          <tr><td>L</td><td>60 cm</td><td>66 cm</td><td>70–85 kg</td></tr>
+          <tr><td>XL</td><td>62 cm</td><td>68 cm</td><td>85–100 kg</td></tr>
+          <tr><td>2XL</td><td>64 cm</td><td>70 cm</td><td>100–120 kg</td></tr>
+        </tbody>
+      </table>
+      <p>Sweatshirt width is measured from underarm to underarm.</p>
+      <p>Note: sizes are ±1 cm. If your weight falls between two sizes, take the larger one for a roomier fit.</p>
+      <p>The size chart image is at the end of the product images.</p>
+      </div>
+    colors_en:
+      رصاصي فاتح: Light Grey
+      اوف وايت: Off-White
+      بني: Brown
+      جنزاري: Petrol
+      اسود: Black
+    sizes: &id001
+    - M
+    - L
+    - XL
+    - 2XL
+  melton-wide-leg-sweatpants:
+    name_en: Melton Wide-Leg Sweatpants
+    subtitle_en: Heavy melton. Fleece-lined. Built for winter.
+    description_en: |
+      <div dir="ltr">
+      <p><strong>Melton Wide-Leg Sweatpants</strong></p>
+      <p>Heavy melton that keeps you warm all winter, in a roomy straight fit for going out, staying in and travelling.</p>
+
+      <h3>Features</h3>
+      <ul>
+        <li>Heavy melton, lined inside, pilling-free.</li>
+        <li>Wide-leg pants with a straight cut and an open hem, no elastic cuff.</li>
+        <li>Two side pockets and one back pocket.</li>
+        <li>A front seam line gives the pants a clean drop.</li>
+        <li>Matches the melton hoodie and sweatshirt colours.</li>
+        <li>Available in 6 colours: Light Grey, Café, Brown, Olive, Black, Petrol.</li>
+        <li>Sizes: M, L, XL, 2XL.</li>
+        <li>Price is for the pants only (no hoodie).</li>
+      </ul>
+
+      <h3>Size chart</h3>
+      <table>
+        <tbody>
+          <tr><td><strong>Size</strong></td><td><strong>Pants waist width</strong></td><td><strong>Pants length</strong></td><td><strong>Recommended weight</strong></td></tr>
+          <tr><td>M</td><td>58 cm</td><td>102 cm</td><td>60–75 kg</td></tr>
+          <tr><td>L</td><td>60 cm</td><td>104 cm</td><td>75–90 kg</td></tr>
+          <tr><td>XL</td><td>62 cm</td><td>106 cm</td><td>90–105 kg</td></tr>
+          <tr><td>2XL</td><td>64 cm</td><td>108 cm</td><td>105–120 kg</td></tr>
+        </tbody>
+      </table>
+
+      <p>Note: sizes are ±1 cm. If your weight falls between two sizes, take the larger one for a roomier fit.</p>
+      <p>The size chart image is at the end of the product images.</p>
+      </div>
+    colors_en:
+      رصاصي فاتح: Light Grey
+      كافيه: Café
+      بني: Brown
+      زيتي: Olive
+      اسود: Black
+      جنزاري: Petrol
+    sizes: *id001
+  melton-oversized-hoodie-tracksuit:
+    name_en: Melton Oversized Hoodie & Wide-Leg Pants Set
+    subtitle_en: Heavy melton. Fleece-lined. Built for winter.
+    description_en: |
+      <div dir="ltr">
+      <p><strong>Melton Oversized Hoodie & Wide-Leg Pants Set</strong></p>
+      <p><strong>Bought separately: EGP 1,639. As a set: EGP 1,299 (save EGP 340)</strong></p>
+      <p>Heavy melton that keeps you warm all winter, in a roomy fit for going out, staying in and travelling.</p>
+
+      <h3>Features</h3>
+      <ul>
+        <li>Heavy melton, lined inside, pilling-free.</li>
+        <li>Oversized hoodie with a drop shoulder and a hood.</li>
+        <li>Front kangaroo pocket.</li>
+        <li>Ribbed cuffs and hem that keep the hoodie in shape.</li>
+        <li>Wide-leg pants with a straight cut and side pockets.</li>
+        <li>Available in 6 colours: Light Grey, Café, Brown, Olive, Black, Petrol.</li>
+        <li>Sizes: M, L, XL, 2XL.</li>
+      </ul>
+
+      <h3>Size chart</h3>
+      <p><strong>Hoodie</strong></p>
+      <table>
+        <tbody>
+          <tr><td><strong>Size</strong></td><td><strong>Hoodie width</strong></td><td><strong>Hoodie length</strong></td><td><strong>Recommended weight</strong></td></tr>
+          <tr><td>M</td><td>58 cm</td><td>68 cm</td><td>55–70 kg</td></tr>
+          <tr><td>L</td><td>60 cm</td><td>70 cm</td><td>70–85 kg</td></tr>
+          <tr><td>XL</td><td>62 cm</td><td>72 cm</td><td>85–100 kg</td></tr>
+          <tr><td>2XL</td><td>64 cm</td><td>74 cm</td><td>100–110 kg</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pants</strong></p>
+      <table>
+        <tbody>
+          <tr><td><strong>Size</strong></td><td><strong>Pants waist width</strong></td><td><strong>Pants length</strong></td><td><strong>Recommended weight</strong></td></tr>
+          <tr><td>M</td><td>58 cm</td><td>102 cm</td><td>60–75 kg</td></tr>
+          <tr><td>L</td><td>60 cm</td><td>104 cm</td><td>75–90 kg</td></tr>
+          <tr><td>XL</td><td>62 cm</td><td>106 cm</td><td>90–105 kg</td></tr>
+          <tr><td>2XL</td><td>64 cm</td><td>108 cm</td><td>105–120 kg</td></tr>
+        </tbody>
+      </table>
+      <p>Hoodie width is measured from underarm to underarm.</p>
+      <p>Note: sizes are ±1 cm. If your weight falls between two sizes, take the larger one for a roomier fit.</p>
+      <p>The size chart images are at the end of the product images.</p>
+      </div>
+    colors_en:
+      رصاصي فاتح: Light Grey
+      كافيه: Café
+      بني: Brown
+      زيتي: Olive
+      اسود: Black
+      جنزاري: Petrol
+    sizes: *id001
+  melton-crewneck-sweatshirt-tracksuit:
+    name_en: Melton Crewneck Sweatshirt & Wide-Leg Pants Set
+    subtitle_en: Heavy melton. Fleece-lined. Built for winter.
+    description_en: |
+      <div dir="ltr">
+      <p><strong>Melton Crewneck Sweatshirt & Wide-Leg Pants Set</strong></p>
+      <p><strong>Bought separately: EGP 1,580. As a set: EGP 1,249 (save EGP 331)</strong></p>
+      <p>Heavy melton that keeps you warm all winter, in a simple roomy fit for going out, staying in and travelling.</p>
+
+      <h3>Features</h3>
+      <ul>
+        <li>Heavy melton, lined inside, pilling-free.</li>
+        <li>Crewneck sweatshirt with a drop shoulder.</li>
+        <li>Ribbed cuffs and hem that keep the sweatshirt in shape.</li>
+        <li>Wide-leg pants with a straight cut and side pockets.</li>
+        <li>Available in 4 colours: Light Grey, Brown, Petrol, Black.</li>
+        <li>Sizes: M, L, XL, 2XL.</li>
+      </ul>
+
+      <h3>Size chart</h3>
+      <p><strong>Sweatshirt</strong></p>
+      <table>
+        <tbody>
+          <tr><td><strong>Size</strong></td><td><strong>Sweatshirt width</strong></td><td><strong>Sweatshirt length</strong></td><td><strong>Recommended weight</strong></td></tr>
+          <tr><td>M</td><td>58 cm</td><td>64 cm</td><td>65–75 kg</td></tr>
+          <tr><td>L</td><td>60 cm</td><td>66 cm</td><td>70–85 kg</td></tr>
+          <tr><td>XL</td><td>62 cm</td><td>68 cm</td><td>85–100 kg</td></tr>
+          <tr><td>2XL</td><td>64 cm</td><td>70 cm</td><td>100–120 kg</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Pants</strong></p>
+      <table>
+        <tbody>
+          <tr><td><strong>Size</strong></td><td><strong>Pants waist width</strong></td><td><strong>Pants length</strong></td><td><strong>Recommended weight</strong></td></tr>
+          <tr><td>M</td><td>58 cm</td><td>102 cm</td><td>60–75 kg</td></tr>
+          <tr><td>L</td><td>60 cm</td><td>104 cm</td><td>75–90 kg</td></tr>
+          <tr><td>XL</td><td>62 cm</td><td>106 cm</td><td>90–105 kg</td></tr>
+          <tr><td>2XL</td><td>64 cm</td><td>108 cm</td><td>105–120 kg</td></tr>
+        </tbody>
+      </table>
+      <p>Sweatshirt width is measured from underarm to underarm.</p>
+      <p>Note: sizes are ±1 cm. If your weight falls between two sizes, take the larger one for a roomier fit.</p>
+      <p>The size chart images are at the end of the product images.</p>
+      </div>
+    colors_en:
+      رصاصي فاتح: Light Grey
+      بني: Brown
+      جنزاري: Petrol
+      اسود: Black
+    sizes: *id001
+categories:
+  melton-tracksuits:
+    name_en: Full Melton Sets
+    intro_en: |-
+      <p><strong>Full melton sets from RED Line</strong>: hoodie + sweatpants in heavy, warm melton with excellent finishing.</p>
+      <p>Order the full set for less than the pieces bought separately, with inspection before you accept.</p>
+  melton-hoodies:
+    name_en: Melton Hoodies
+    intro_en: |-
+      <p><strong>Melton hoodies from RED Line</strong>: heavy, warm fabric and a simple design for every day.</p>
+      <p>Pick your colour and size and order online. Cash on delivery, with <strong>inspection before you accept</strong> across Egypt. Complete the set with sweatpants and get the better set price.</p>
+  melton-sweatpants:
+    name_en: Melton Sweatpants
+    intro_en: |-
+      <p><strong>Melton sweatpants from RED Line</strong>: comfortable, warm fabric and excellent finishing, for home and for going out.</p>
+      <p>Multiple sizes and shipping across Egypt, with inspection before you accept. Want the full look? Order it with the hoodie as a set for less.</p>
+  winter-collection:
+    name_en: The Winter Collection
+    intro_en: ''
+pages:
+  shipping-policy:
+    title_en: Shipping policy
+    body_en: |
+      <ul>
+      <li>We ship to all governorates in Egypt.</li>
+      <li>Delivery time: 2 to 4 working days for Cairo and Giza, 5 to 7 working days for other governorates.</li>
+      <li>Shipping costs are shown at checkout before you confirm.</li>
+      <li>Our team contacts you on WhatsApp or by phone to confirm your order before shipping.</li>
+      </ul>
+  exchange-return-policy:
+    title_en: Exchange and return policy
+    body_en: |
+      <ul>
+      <li>You can inspect your order before you pay. If you don't like it, refuse it with the courier and pay the shipping cost only.</li>
+      <li><strong>Exchange is free</strong> within 14 days of delivery (change of size or colour), provided the piece is in its original condition: unworn, unwashed, with its tag.</li>
+      <li><strong>Returns are available</strong> within 14 days of delivery on the same conditions, and return shipping is paid by the customer. We refund within 7 working days of the piece reaching us.</li>
+      <li>If you receive a manufacturing defect or the wrong item, the exchange or refund is entirely at our cost.</li>
+      <li>To exchange or return, message us on WhatsApp 01129236728.</li>
+      </ul>
+seo:
+  site:
+    title_en: RED Line | Melton Hoodies, Sweatpants and Sets in Egypt
+    description_en: 'RED Line: melton hoodies, sweatpants and full sets in heavy fabric with excellent finishing. Order the full set for less, with inspection before you accept across Egypt.'
+  melton-tracksuits:
+    title_en: Full Melton Set (Hoodie + Sweatpants) | RED Line
+    description_en: 'Full melton set from RED Line: hoodie and sweatpants in heavy fabric, in multiple colours. The set costs less than the pieces separately, with inspection before you accept.'
+  melton-sweatpants:
+    title_en: Melton Sweatpants | RED Line
+    description_en: Comfortable melton sweatpants in warm fabric with excellent finishing, from RED Line. Multiple sizes, shipping across Egypt and inspection before you accept.
+  melton-hoodies:
+    title_en: Melton Hoodies | RED Line
+    description_en: Melton hoodies from RED Line in heavy, warm fabric with a simple design. Pick your colour and size and order online, with inspection before you accept across Egypt.

@@ -1,0 +1,187 @@
+# Single source of every theme/custom text, Arabic (default language).
+# Same key tree as en.yaml; scripts/i18n-check.py compares both.
+# Texts marked "NEW" are authored for the «redline» theme (not live yet) and need owner review.
+# Placeholders: {height} {weight} {size} {qty} {year} {phone}
+lang:
+  code: ar
+  dir: rtl
+  switch_to_label: "English"          # NEW: label of the switch that goes to the other language
+  switch_aria: "تغيير اللغة"           # NEW
+  menu_language: "اللغة"
+announcement:
+  - "🚚 شحن مجاني للطلبات فوق 1,500 ج.م"
+  - "✅ المعاينة قبل الاستلام متاحة — اطلب بثقة"
+  - "💵 الدفع عند الاستلام"
+  - "🔄 استبدال مجاني خلال 14 يوم"
+nav:
+  more: "المزيد"
+  search: "بحث"
+  cart: "السلة"                          # NEW
+  menu: "القائمة"                        # NEW
+  home: "الرئيسية"                       # NEW
+  tracksuits: "أطقم ميلتون كاملة"
+  hoodies: "هوديز ميلتون"
+  sweatpants: "سويت بانتس ميلتون"
+hero:                                      # NEW (all)
+  headline: "ميلتون تقيل. مبطّن من جوه. معمول للشتا."
+  subhead: "هوديز وسويت بانتس وأطقم ميلتون، ضد الوبر ومبطّنة من جوه."
+  button: "تسوّق الآن"
+  slide_alt:
+    - "أطقم ميلتون رجالي من RED Line"
+    - "هوديز ميلتون رجالي أوفر سايز"
+    - "سويت بانتس ميلتون رجالي واسع"
+trust:
+  fabric_title: "الخامة"
+  fabric_text: "خامة ميلتون تقيلة مبطنة ضد الوبر"
+  inspect_title: "المعاينة"
+  inspect_text: "عاين الأوردر قبل ما تدفع"
+  exchange_title: "الاستبدال"
+  exchange_text: "استبدال مجاني خلال 14 يوم"
+  delivery_title: "التوصيل"
+  delivery_text: "توصيل سريع لكل مصر"
+home:
+  categories_title: "تسوّق حسب القسم"
+  suits_title: "الأطقم الكاملة"
+  suits_banner_alt: "الطقم الكامل أوفر — وفّر لحد 340 ج.م عن شراء القطع منفصلة"
+  grid_title: "تشكيلة الشتاء"
+  new_arrivals: "وصل حديثًا"
+  winter_collection: "تشكيلة الشتاء"
+  shop: "تسوّق"
+  featured_banner: "اكتشف منتجات مختارة بعناية لإطلالة أنيقة وراحة كل يوم."
+  saving_line: "وفّر {amount} ج.م"       # NEW (amount placeholder filled from live prices)
+  fabric_banner_alt: "خامة ميلتون تقيلة مبطّنة من جوه — دافية ومش بتوبّر"
+  fabric:                                  # NEW fabric section callouts
+    title: "الخامة"
+    callout_heavy_title: "ميلتون تقيل"
+    callout_heavy_text: "خامة ميلتون تقيلة تدفّيك في الشتا."
+    callout_lined_title: "مبطّن من جوه"
+    callout_lined_text: "تبطين من جوه للدفا."
+    callout_pilling_title: "ضد الوبر"
+    callout_pilling_text: "ضد الوبر، فبيحافظ على شكله."
+  unboxing:                                # NEW «what you get» section
+    title: "اللي هيوصلك"
+    item_piece_title: "القطعة"
+    item_piece_text: "قطعة ميلتون تقيلة بالمقاس واللون اللي اخترتهم."
+    item_tag_title: "التيكت الأصلي"
+    item_tag_text: "بالتيكت، زي ما هي من RED Line."
+    item_inspect_title: "عاين قبل ما تدفع"
+    item_inspect_text: "افتح الأوردر مع المندوب وعاينه، وادفع كاش بعدها."
+product:
+  accordion_fabric: "الخامة"
+  accordion_sizes: "المقاسات"
+  accordion_shipping: "الشحن والاستبدال"
+  fabric_text: "ميلتون تقيلة، مبطّنة من جوه، ضد الوبر."
+  fit_line: "الموديل طوله {height} سم ووزنه {weight} كجم ولابس مقاس {size}."
+  size_button: "📏 جدول المقاسات بالوزن"
+  size_popup_title: "اختار مقاسك"
+  size_popup_note: "لو وزنك بين مقاسين، اختار المقاس الأكبر لو بتحب اللبس الواسع."
+  size_label: "المقاس"
+  color_label: "اللون"
+  stock_badge: "✅ متوفر في المخزن — جاهز للشحن"
+  delivery_line: "🚚 التوصيل: 2–4 أيام عمل للقاهرة والجيزة، و5–7 لباقي المحافظات"
+  sticky_bar: "اطلب الآن — الدفع عند الاستلام"
+  sale_badge: "وفّر"
+  card_cta: "أضف"
+  card_cta_hover: "أضف إلى السلة"
+  out_of_stock: "نفدت الكمية"
+  chips:
+    - "ميلتون تقيل"
+    - "مبطّن من جوه"
+    - "ضد الوبر"
+  trust_row:
+    - "ادفع عند الاستلام"
+    - "عاين قبل ما تدفع"
+    - "استبدال مجاني 14 يوم"
+cart:
+  add: "أضف للسلة"
+  added: "✅ اتضافت للسلة"
+  failed: "حصلت مشكلة ومتضافتش للسلة. جرّب تاني، أو اطلب على طول من الزرار الأحمر."
+  failed_title: "لم تتم الإضافة"
+  checkout: "إتمام الطلب"
+  continue: "كمّل تسوّق"
+  summary: "العدد: {qty}"
+  close: "إغلاق"
+faq:
+  title: "أسئلة بتتكرر"
+  items:
+    - q: "الدفع إزاي؟"
+      a: "كاش عند الاستلام، وتقدر تعاين الأوردر قبل ما تدفع."
+    - q: "الشحن بكام؟"
+      a: "100 ج.م لكل المحافظات، ومجاني للطلبات من 1,500 ج.م."
+    - q: "الأوردر يوصل إمتى؟"
+      a: "من 2 إلى 4 أيام عمل للقاهرة والجيزة، ومن 5 إلى 7 أيام عمل لباقي المحافظات."
+    - q: "أختار مقاسي إزاي؟"
+      a: "افتح «جدول المقاسات» في صفحة المنتج. لو وزنك بين مقاسين، اختار الأكبر لو بتحب اللبس الواسع."
+    - q: "لو المقاس مش مظبوط؟"
+      a: "الاستبدال مجاني خلال 14 يوم من الاستلام (مقاس أو لون)، والقطعة بحالتها الأصلية: مش ملبوسة، مش مغسولة، وبالتيكت."
+    - q: "ينفع أرجّع الأوردر؟"
+      a: "أيوه خلال 14 يوم بنفس الشروط، ومصاريف الشحن على العميل، والمبلغ بيرجع خلال 7 أيام عمل من وصول القطعة لينا."
+    - q: "الخامة إيه؟"
+      a: "ميلتون تقيلة، مبطّنة من جوه، ضد الوبر."
+    - q: "أتواصل معاكم إزاي؟"
+      a: "واتساب أو تليفون: {phone}"
+policies:
+  shipping:
+    title: "سياسة الشحن"
+    lines:
+      - "بنشحن لكل محافظات مصر."
+      - "مدة التوصيل: من 2 إلى 4 أيام عمل للقاهرة والجيزة، ومن 5 إلى 7 أيام عمل لباقي المحافظات."
+      - "مصاريف الشحن بتظهر في صفحة الطلب قبل التأكيد."
+      - "فريقنا بيتواصل معاك على واتساب أو تليفون لتأكيد الأوردر قبل الشحن."
+  cod:
+    title: "الدفع عند الاستلام"
+    content: "ادفع كاش للمندوب لما الأوردر يوصلك، بعد ما تعاينه."
+  returns:
+    title: "سياسة الاستبدال والاسترجاع"
+    lines:
+      - "تقدر تعاين الأوردر قبل ما تدفع. لو مش عاجبك، ترفضه مع المندوب وتدفع مصاريف الشحن بس."
+      - "الاستبدال مجاني خلال 14 يوم من الاستلام (تغيير مقاس أو لون)، بشرط إن القطعة تكون بحالتها الأصلية: مش ملبوسة، مش مغسولة، وبالتيكت."
+      - "الاسترجاع متاح خلال 14 يوم من الاستلام بنفس الشروط، ومصاريف الشحن على العميل. بنرجّع المبلغ خلال 7 أيام عمل من وصول القطعة لينا."
+      - "لو وصلك منتج فيه عيب صناعة أو غلط في الأوردر، الاستبدال أو الاسترجاع على حسابنا بالكامل."
+      - "للاستبدال أو الاسترجاع: كلمنا على واتساب {phone}."
+footer:
+  shop_title: "تسوّق"
+  help_title: "روابط مهمة"
+  contact_title: "تواصل معنا"
+  email_label: "البريد الإلكتروني"
+  phone_label: "الهاتف"
+  address_label: "العنوان"
+  whatsapp_label: "واتساب"               # NEW
+  subscribe_title: "اشترك في نشرتنا البريدية"
+  email_placeholder: "أدخل بريدك الإلكتروني"
+  subscribe_button: "اشترك"
+  powered_by: "مدعوم من"
+  copyright: "© {year} RED Line. جميع الحقوق محفوظة."   # NEW
+reviews:
+  heading: "كل التقييمات"
+  count_word: "تقييمات"
+  empty: "لا توجد تقييمات بعد."
+  anonymous: "عميل"
+  load_more: "عرض المزيد من التقييمات"
+  read_more: "اقرأ المزيد..."
+  show_less: "عرض أقل"
+  share_cta: "شارك تقييمك"
+thanks:
+  title: "شكرًا لك!"
+  subtitle: "تم تأكيد طلبك"
+  confirmation_label: "تأكيد الطلب"
+  confirmation_prefix: "تم إرسال تأكيد الطلب إلى"
+  whatsapp_note: "هنكلمك على واتساب لتأكيد الأوردر قبل الشحن."   # NEW (from shipping policy line 4)
+  continue_shopping: "تابع التسوّق"                                # NEW
+checkout:
+  full_name: "الاسم بالكامل"
+  phone: "رقم الموبايل"
+  phone_helper: "11 رقم يبدأ بـ 01"
+  governorate: "المحافظة"
+  address: "العنوان بالتفصيل"
+  address_helper: "المنطقة + اسم الشارع + رقم العمارة"
+  location: "رابط اللوكيشن على جوجل ماب (اختياري)"
+  location_helper: "من جوجل ماب: اضغط على مكانك ← مشاركة ← نسخ الرابط"
+  phone2: "رقم موبايل تاني (اختياري)"
+  phone2_helper: "لو مش عارفين نوصلك على الرقم الأول"
+  notes: "ملاحظات (اختياري)"
+  notes_helper: "مثلًا: أقرب علامة مميزة أو ميعاد مناسب للتوصيل"
+  phone_error: "رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015"
+contact:
+  phone: "01129236728"
+  email: "redline.wear.eg@gmail.com"
