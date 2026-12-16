@@ -1310,3 +1310,15 @@ checked again on the next run; a city-wide area gives way to a more specific are
 LibreOffice; the test addresses name no area, so column L is left for a manual pick as designed. A run with no new orders writes
 nothing. Still to do in G1: the owner shows the sample to Speedaf (G-6).
 
+**Multi-language plugin tried live (2026-12-17, owner-approved):** subscribed (free, plugin id `74b9de73-…`, renews monthly at
+price 0), switched on, checked, then toggled **off** again so visitors do not see a half-translated store. While on: the
+`sharp` header shows a globe button with **6 languages** (العربية, English, Français, Español, Italiano, Deutsch); choosing
+English sets cookie `lang=en`, flips the page to LTR and switches only the platform's own strings («View All», form and cart
+labels). Category names, section titles, product texts and our custom texts stay Arabic; the product API has no
+per-language fields. **Route H confirmed:** the «redline» theme renders English for catalog and theme texts from
+`store/theme/i18n/` + `product_theme_data`, offers only AR/EN, and the plugin is switched back on together with the theme
+go-live (G8). Snapshots: store settings and active plugins before the change (local `/tmp`, not kept).
+
+**G0 done (2026-12-17):** videos moved to `store/brand/assets/video/source/redline-01.mov … redline-12.mov` (gitignored); the
+template is only in `store/operations/speedaf/template.xlsx` (the root copy was byte-identical and was removed).
+

@@ -17,3 +17,6 @@ store/operations/speedaf/template.xlsx
 
 # Dashboard API responses (scripts/dashboard-pull.py), local only
 .dashboard-cache/
+
+# Video sources from the 2026-12-14 shoot (430 MB); masters stay on the owner disk
+store/brand/assets/video/source/
