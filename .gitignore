@@ -9,3 +9,8 @@ private/
 .DS_Store
 *.swp
 /tmp/
+
+# Order exports hold customer data (public repository)
+exports/
+# Third-party courier template (a person's name in its metadata) and video sources (size)
+store/operations/speedaf/template.xlsx

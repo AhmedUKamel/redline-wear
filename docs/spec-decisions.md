@@ -129,7 +129,7 @@ Owner inputs 2026-12-16: Arabic/English website; maximum-premium redesign (theme
 | D59 | Languages | **Arabic default (RTL) + English (LTR)**, switch in the header. Route picked after the WI-35 investigation: native Multi-language plugin first, hybrid with theme data second, custom switcher last. No second store |
 | D60 | English content | Drafted by Claude, approved by the owner; short premium voice; only approved facts (D33, D34, D43, WI-15); single source `store/theme/i18n/` + `*_en` fields |
 | D61 | Text in images | Hero and banners become photo/video + HTML text; size charts and fabric details get bilingual labels; category tiles become text-free stills |
-| D62 | Theme | **Own custom theme «redline»** built with the EasyOrders theme CLI, previewed on the real store, switched in `#/themes`; `sharp` kept as rollback. Alternative (G-9): stay on `sharp` + CSS |
+| D62 | Theme | **Confirmed 2026-12-16.** **Own custom theme «redline»** built with the EasyOrders theme CLI, previewed on the real store, switched in `#/themes`; `sharp` kept as rollback. Alternative (G-9): stay on `sharp` + CSS |
 | D63 | Visual direction | Dark editorial streetwear: same 3 colours + 3 neutrals, Cairo only, fixed type scale and ratios (4:5 cards, 9:16 video), restrained motion, logical CSS for RTL/LTR |
 | D64 | Videos | 9 of 12 on the site (hero #11, galleries #6 #12 #4/#5 #8, loops #7 #9 #10, fabric #3 cut, unboxing #1); #2 social only (non-RED Line jacket). Muted loops, no autoplay sound |
 | D65 | Video hosting | EasyOrders upload if it takes `.mp4`; else Cloudflare R2 on `media.redline-wear.com` (one new DNS record, approval). No YouTube embeds for site videos |
@@ -138,3 +138,12 @@ Owner inputs 2026-12-16: Arabic/English website; maximum-premium redesign (theme
 | D68 | Speedaf area | Automatic match of the address to the 519 Speedaf areas within the governorate; unmatched left for a dropdown pick; address helper text asks for the district first |
 | D69 | Quality bar | LCP ≤ 2.5 s on throttled 4G mobile, CLS < 0.1, AA contrast, 44 px targets, no mixed-language UI, no console errors from our code |
 | D70 | Not adopted | Second English store, machine auto-translation without review, autoplay sound, YouTube embeds in the hero, removing the same-page order form |
+
+## Round 15: owner answers, dashboard findings (2026-12-16)
+| # | Topic | Decision |
+|---|---|---|
+| D71 | Platform checks | Done by script with the owner's dashboard login token, GET only; any switch (plugin on, courier settings) needs its own approval |
+| D72 | Orders to Speedaf | Target: EasyOrders' built-in Speedaf integration (needs 4 API values from Speedaf). WI-34 Excel script is the bridge until then and the fallback |
+| D73 | Assumed values | Weights (G-5) and Speedaf insured value (G-6) use the assumptions in the spec, marked `assumed`; the model fit line (G-8) is never published with assumed values |
+| D74 | Design bar | «redline» is judged against mavin-wear.com (strongest of the 3 references) at 390 and 1440 px; bilingual AR/EN is the edge none of them has |
+

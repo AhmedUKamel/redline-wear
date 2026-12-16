@@ -1,0 +1,52 @@
+# Speedaf bulk-waybill export settings (WI-34, D67, D68, D73). Used by scripts/orders-to-speedaf.py.
+# local_only: never sent to EasyOrders. The template itself (template.xlsx) is gitignored: third-party file with a person's
+# name in its metadata. The 519 Speedaf areas are read from the template's sheet «بيانات العنوان لسبيداف» at run time.
+_open: [shipping_weight_kg, insured_value, goods_name_max, governorate_cities]
+
+# Fixed columns
+goods_type: "Normal"            # B, dropdown value
+allow_open_parcel: "Yes"        # H, the policy promises inspection before payment
+delivery_method: "Deliver"      # O, dropdown value
+insured_value: ""               # G «مبلغ ضمان السعر»: ASSUMED empty (optional cover, extra fee). G-6
+goods_name_max: 100             # C length limit: ASSUMED. G-6
+default_status: "confirmed"     # orders exported by default (after the WhatsApp confirmation, WI-16)
+
+# Packed weight per piece, kg (E = sum of quantity x weight). ASSUMED 2026-12-16 (owner asked to assume). G-5
+shipping_weight_kg:
+  assumed: true
+  melton-oversized-hoodie: 1.0
+  melton-crewneck-sweatshirt: 0.9
+  melton-wide-leg-sweatpants: 0.8
+  melton-oversized-hoodie-tracksuit: 1.8
+  melton-crewneck-sweatshirt-tracksuit: 1.7
+
+# Checkout governorate -> Speedaf «مدينة» groups searched for the area (column L). Drafted 2026-12-16 from the template's
+# 85 cities; a city may sit under two governorates where Speedaf's grouping crosses the border. To confirm with Speedaf.
+governorate_cities:
+  القاهرة: [وسط البلد, مدينة نصر, القاهرة الجديدة, المعادي, حلوان, المقطم, عين شمس, زيتون, الشروق, دار السلام, الخانكة, العبور, صحراء محافظة القاهرة, مدينة هليوبوليس الجديدة, العاصمه الاداريه]
+  الجيزة: [الدقي, الهرم, فيصل, كرداسة, طناش, الفردوس, السادس من أكتوبر, البدرشين, الصف]
+  القليوبية: [شبرا الخيمة, قليوب, الخانكة, العبور, بنها]
+  الإسكندرية: [الإسكندرية, محرم بك, العجمي, الساحل الشمالي]
+  البحيرة: [البحيرة, كفر الدوار, ابو المطامير]
+  الدقهلية: [المنصورة, دكرنس]
+  الغربية: [طنطا, المحلة الكبرى, كفر الزيات]
+  المنوفية: [المنوفية, السادات, أشمون]
+  كفر الشيخ: [كفر الشيخ, دسوق, الحامول]
+  الشرقية: [الشرقية, فاقوس, مدينة العاشر من رمضان]
+  دمياط: [دمياط]
+  بورسعيد: [بورسعيد]
+  الإسماعيلية: [الإسماعيلية]
+  السويس: [السويس, العين السخنه]
+  الفيوم: [الفيوم]
+  بني سويف: [بني سويف]
+  المنيا: [المنيا, ملوى, دير مواس]
+  أسيوط: [أسيوط, القوصية, ديروط]
+  سوهاج: [سوهاج, جرجا, البلينا, دار السلام]
+  قنا: [قنا, فرشوط, أبو تشت]
+  الأقصر: [الأقصر]
+  أسوان: [أسوان, أبو سنبل]
+  البحر الأحمر: [الغردقة, مرسى علم, شلاتين, حلايب, زعفرانة]
+  جنوب سيناء: [جنوب سيناء, شرم الشيخ, ابو رادس]
+  شمال سيناء: []
+  مطروح: [مطروح, الساحل الشمالي, سيدي براني, واحة سيوة, سلوم]
+  الوادي الجديد: [الواحات الخارجية, مركز الداخلة, مركز الفرافرة]

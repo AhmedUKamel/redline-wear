@@ -57,6 +57,7 @@ shipping) is done from here.
 - `scripts/category-thumbs.sh`: rebuilds the category thumbnails (600x600 webp + 1200 master) as collages of the real product photos.
 - `scripts/size-charts.sh`: rebuilds the 3 size-chart images (1200x1200 webp) from `store/catalog/size-charts/size-charts.yaml`, the single source for the size tables.
 - `scripts/fabric-media.sh`: rebuilds the fabric detail images (`store/catalog/fabric-details/images/`) and the fabric banner from the owner's photos in `store/brand/assets/fabric/source/`.
+- `scripts/orders-to-speedaf.py`: fills the Speedaf bulk-waybill template (`store/operations/speedaf/template.xlsx`, gitignored) with orders read by number from the Public API (GET only); settings, assumed weights and the governorate → Speedaf city table in `store/operations/speedaf/speedaf.yaml`. Output and state in `exports/` (gitignored, customer data).
 - `scripts/hero-slides.sh`: rebuilds the homepage hero slides (1920x840 desktop, 900x1400 mobile) from product photos via headless Chromium; Cairo font files in `store/brand/assets/fonts/`.
 
 ## Store configuration (`store/`): local first, then sync
@@ -581,3 +582,11 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   rollback), the 12 videos from the 2026-12-14 shoot (cut list, web loops, model stills, hosting), and order export to the
   owner's Speedaf bulk-waybill template via the Public API by order number (no real orders yet; #1-#3 are tests). WI-34..WI-42,
   steps G0-G9, decisions D59-D70 (proposed), open points G-1..G-9. Videos and the template are still in the repo root, untracked.
+- 2026-12-16: Phase G round 2 (nothing changed live). Owner: own theme «redline» (G-9, D62 confirmed); people in videos 2–4 may
+  be used; weights, Speedaf insured value and model measurements assumed and kept open (G-5, G-6, G-8). Read-only dashboard check
+  with the owner's login token (GET only, owner-approved exception to the private-API rule, see the dashboard automation work):
+  Multi-language plugin exists and is free, not active; **Speedaf is a built-in courier integration** in `#/shipping` (needs 4 API
+  values from Speedaf), so it becomes the target route (D72). Reference stores re-reviewed as the bar for the new theme (D74).
+  Step G1: `scripts/orders-to-speedaf.py` + `store/operations/speedaf/speedaf.yaml`; template copied to
+  `store/operations/speedaf/template.xlsx` (gitignored; the original is still in the repo root); sample from test orders #1–#3
+  opens in LibreOffice with headers, values and dropdowns intact; area matching checked on 10 sample addresses. Decisions D71–D74.

@@ -1255,12 +1255,58 @@ G1 does not depend on the other steps and can start now; G2 decides the bilingua
 **Open points (new):**
 | # | Input | Affects |
 |---|---|---|
-| G-1 | Multi-language plugin: exists? languages, per-language fields, direction, price (WI-35 a/b) | WI-38, WI-40 route |
+| G-1 | Multi-language plugin: exists? languages, per-language fields, direction, price (WI-35 a/b) **Partly answered 2026-12-16** (read-only dashboard check, below): the plugin exists and is free; its settings show only once it is switched on | WI-38, WI-40 route |
 | G-2 | Approval of the English texts (drafted in G4) | WI-38 |
 | G-3 | Video hosting choice if EasyOrders refuses `.mp4` (R2 needs a billing method on the Cloudflare account) | WI-37 |
-| G-4 | Colour names in the videos (dark navy = «جنزاري» or «اسود»? off-white = «اوف وايت»?); videos 2–4 speech: OK to use the people and voices on the site? | WI-36, WI-41 |
-| G-5 | Packed weight per product (kg) for Speedaf column E | WI-34 |
-| G-6 | Speedaf: value for «مبلغ ضمان السعر», name-length limit, whether this template is current, how to validate a file without creating shipments | WI-34 |
+| G-4 | Colour names in the videos (dark navy = «جنزاري» or «اسود»? off-white = «اوف وايت»?); videos 2–4 speech: OK to use the people and voices on the site? **People and voices: OK (owner 2026-12-16).** Colour names still open; working assumption: the dark shade is «جنزاري» when it reads blue on screen, else «اسود», checked against the catalog photos in G3 | WI-36, WI-41 |
+| G-5 | Packed weight per product (kg) for Speedaf column E. **Assumed 2026-12-16** (owner asked to assume): hoodie 1.0, crewneck 0.9, sweatpants 0.8, hoodie tracksuit 1.8, crewneck tracksuit 1.7 kg (`shipping_weight_kg`, marked assumed). Still open: weigh one packed parcel of each | WI-34 |
+| G-6 | Speedaf: value for «مبلغ ضمان السعر», name-length limit, whether this template is current, how to validate a file without creating shipments. **Assumed 2026-12-16:** insured value left empty (optional cover, extra fee), goods name cut to 100 characters, template current; the owner sends the sample to the Speedaf account manager to check before the first real upload. Still open | WI-34 |
 | G-7 | Dashboard order export: format and columns (WI-35 d) | Route 1 |
-| G-8 | Model in the videos: height, weight, size worn per product (= I-6) | WI-40 fit line |
-| G-9 | OK to build our own theme (several sessions of work), or stay on `sharp` with CSS only (cheaper, less premium, bilingual limited to route C quality) | WI-40 |
+| G-8 | Model in the videos: height, weight, size worn per product (= I-6). **Requested by the owner 2026-12-16, not received.** The theme builds the fit line with placeholder values that are **never published**: the line stays hidden until real values arrive | WI-40 fit line |
+| G-9 | OK to build our own theme (several sessions of work), or stay on `sharp` with CSS only (cheaper, less premium, bilingual limited to route C quality) **Answered 2026-12-16: build our own theme** (D62 confirmed) | WI-40 |
+
+### Owner answers and dashboard findings (2026-12-16, round 2)
+Owner answers: own theme (G-9, D62 confirmed); the people and voices in videos 2–4 may be used (G-4); weights, insured value
+and the model's measurements are assumed for now and stay open (G-5, G-6, G-8); the platform checks are done by Claude with
+the dashboard login token instead of owner screenshots (WI-35).
+
+**WI-35 results (read-only, dashboard token, GET only, 2026-12-16):**
+| # | Check | Result |
+|---|---|---|
+| a | Multi-language plugin | Listed as «Multi language» (`multi-lang`, id `d0b3de15-…`), **price 0**, «automatically or manually translate the store into multiple languages». Not active (`is-active` → «plugin not active»). Store `lang` is `ar`. Languages offered, per-language product fields and LTR switching show only after it is switched on |
+| b | English product fields | Unknown until the plugin is on (next: switch it on, read its settings, switch the storefront button off again; one owner approval, free, reversible) |
+| c | **Speedaf in the courier list** | **Yes.** The dashboard has a built-in Speedaf integration (`#/shipping`): app code, secret key, customer code and platform source, «issued offline through your Speedaf sales contact»; settings for parcel type (Express PT01), delivery type (DE01), payment method (monthly account PA02 typical), currency and «allow customer to open parcel before payment». Not configured |
+| d | Dashboard order export | `/orders/excel` exists (file export); columns not read (no real orders) |
+| e | Google Sheets app | `sheet` app exists («send your orders to sheet»), none configured |
+| f/g | Theme source, CLI login | Not checked yet (needs the CLI token approval, step G5) |
+
+Only active app: `vpn-block`. Consequence for orders: **route 5 (Speedaf built in) is the target**: the owner asks the Speedaf
+account manager for the 4 API values, then the orders go to Speedaf from the dashboard without Excel. WI-34 (the Excel script)
+stays as the bridge until then and as the fallback.
+
+### Reference stores, round 2: the bar for the «redline» theme
+Re-captured 2026-12-16 (390 px home + product page each, 1440 px home for Mavin and DXLR). The owner wants the new theme
+**as good as or better than** these three. All three are Shopify, **English only, left-to-right**: none is bilingual, so a
+clean Arabic/English switch is where RED Line can beat all of them.
+
+| Area | Mavin (strongest) | Devotee | DXLR | «redline» target |
+|---|---|---|---|---|
+| Hero | Full-bleed dark campaign photo, huge display type, group of models, «LIVE NOW» + one button | Full-bleed model photo, one button | Large photo (soft on mobile), marquee under it | Video hero (#11) with sharp HTML type; group/lookbook still as the poster; one button |
+| Photography | Every product on a model, same studio light and off-white backdrop | Same model and backdrop across the catalog | Model on white | **Biggest gap today.** Model stills from videos #7/#8 on one consistent backdrop; colour photos keep the flat-lay as second image |
+| Product cards | 4:5 model photo, badge (NEW / RESTOCKED), colour dots, fit name («Wide Leg»), rating | 4:5 photo, add-to-cart under the card, rating | Photo, colour dots | 4:5 model photo, colour dots, fit name («Oversized», «Wide-leg»); no fake badges or ratings (D17/D18) |
+| Category tiles | 4 tall tiles, name on the photo | 2 columns of tall tiles, name + arrow | — | 3 tall 4:5 tiles with name on the photo (have the styling since WI-33; new stills) |
+| Product page | Fabric chips («100% COTTON · 440 GSM»), size chart + size help, delivery timeline with dates, icon row, accordions (description / size & fit / material), reviews | Size per piece of a set, «runs large» note, timeline, FAQ | Recommended products | Have chips, trust row, delivery line, size popup (Phase F); add accordions, model fit line (G-8), gallery video, «complete the look» row from the same category |
+| Type | Bricolage Grotesque / Poppins (grotesk, uppercase titles) | Serif, burgundy brand colour | Bodoni Moda + Inter | Cairo for both languages, uppercase tracked Latin titles, one red accent |
+| Extras | Email popup, reviews app | Bundles, reviews | Bottom app bar, wishlist | Not adopted (D57 stands): popup, app bar, %-off badges, fake stars, payment logos |
+
+Accept (added to WI-42): side-by-side screenshots of «redline» vs Mavin at 390 and 1440 px (home + product) reviewed by the
+owner in G6; «redline» must not be weaker on hero, photography consistency, card layout or product-page information.
+
+**G1 built (2026-12-16):** `scripts/orders-to-speedaf.py` as specified above, with these differences: weights, insured value,
+name limit and the governorate table live in `store/operations/speedaf/speedaf.yaml` (not in `product.yaml`, so synced product
+files stay untouched); orders seen with another status (e.g. still pending) are kept in `exports/.exported.json` `waiting` and
+checked again on the next run; a city-wide area gives way to a more specific area of the same city. Sample
+(`--from 1 --to 3 --status any --sample`): 3 rows, only `sheet1.xml` differs from the template, dropdowns intact, opens in
+LibreOffice; the test addresses name no area, so column L is left for a manual pick as designed. A run with no new orders writes
+nothing. Still to do in G1: the owner shows the sample to Speedaf (G-6).
+
