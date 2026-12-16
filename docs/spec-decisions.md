@@ -119,3 +119,22 @@ wide-leg sweatpants with inside/detail shots (the open fabric photo, D38 / I-3);
 | D56 | Homepage styling | **Proposed:** category tiles with the name on a dark gradient over the image and an arrow chip; centred section titles with a short red underline. CSS only, no new images |
 | D57 | Not adopted from the references | Newsletter/signup popup, bottom app bar (account/wishlist), strike-through prices and %-off badges (D18), star counts without real reviews (D17), «runs large, size down» hints (no return data), payment-logo rows (COD only, D8), «Complete the look» cross-sell (D23 skipped; owner may reopen), quick-add icon on product cards (sizes must be picked first) |
 | D58 | Next photo shoot | Follow the shoot brief in `implementation-specs.md` §Phase F (shade, watermark off, model fit line for I-6) |
+
+## Round 14: bilingual, premium, videos, order export (2026-12-16)
+Owner inputs 2026-12-16: Arabic/English website; maximum-premium redesign (theme change allowed); 12 videos from the
+2026-12-14 shoot; the Speedaf bulk-waybill Excel template. All rows **Proposed** (spec: `implementation-specs.md` Phase G).
+
+| # | Topic | Decision |
+|---|---|---|
+| D59 | Languages | **Arabic default (RTL) + English (LTR)**, switch in the header. Route picked after the WI-35 investigation: native Multi-language plugin first, hybrid with theme data second, custom switcher last. No second store |
+| D60 | English content | Drafted by Claude, approved by the owner; short premium voice; only approved facts (D33, D34, D43, WI-15); single source `store/theme/i18n/` + `*_en` fields |
+| D61 | Text in images | Hero and banners become photo/video + HTML text; size charts and fabric details get bilingual labels; category tiles become text-free stills |
+| D62 | Theme | **Own custom theme «redline»** built with the EasyOrders theme CLI, previewed on the real store, switched in `#/themes`; `sharp` kept as rollback. Alternative (G-9): stay on `sharp` + CSS |
+| D63 | Visual direction | Dark editorial streetwear: same 3 colours + 3 neutrals, Cairo only, fixed type scale and ratios (4:5 cards, 9:16 video), restrained motion, logical CSS for RTL/LTR |
+| D64 | Videos | 9 of 12 on the site (hero #11, galleries #6 #12 #4/#5 #8, loops #7 #9 #10, fabric #3 cut, unboxing #1); #2 social only (non-RED Line jacket). Muted loops, no autoplay sound |
+| D65 | Video hosting | EasyOrders upload if it takes `.mp4`; else Cloudflare R2 on `media.redline-wear.com` (one new DNS record, approval). No YouTube embeds for site videos |
+| D66 | Stills from video | 4:5 model stills (front/back/side per colour) and detail stills from the videos; partly fulfils D36 (back/fit photos) |
+| D67 | Order export | Local script: Public API by order number → filled Speedaf template; `confirmed` orders only by default; never twice; customer data never in git (`exports/` ignored) |
+| D68 | Speedaf area | Automatic match of the address to the 519 Speedaf areas within the governorate; unmatched left for a dropdown pick; address helper text asks for the district first |
+| D69 | Quality bar | LCP ≤ 2.5 s on throttled 4G mobile, CLS < 0.1, AA contrast, 44 px targets, no mixed-language UI, no console errors from our code |
+| D70 | Not adopted | Second English store, machine auto-translation without review, autoplay sound, YouTube embeds in the hero, removing the same-page order form |

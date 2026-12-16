@@ -577,3 +577,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   favicon, slider, trust icons, banners, size charts, fabric details), Header Code loads the current CSS/JS, palette and theme_data
   match. Home + 5 products at 390 and 1440 px pass, mobile menu check passes. One difference: the live footer social order is
   Instagram, Facebook, TikTok, WhatsApp; local has TikTok before Facebook (owner to choose, `theme.yaml` `ready`). Phase F closed.
+- 2026-12-16: Phase G specified (nothing changed live): Arabic/English website, own premium custom theme «redline» (sharp kept as
+  rollback), the 12 videos from the 2026-12-14 shoot (cut list, web loops, model stills, hosting), and order export to the
+  owner's Speedaf bulk-waybill template via the Public API by order number (no real orders yet; #1-#3 are tests). WI-34..WI-42,
+  steps G0-G9, decisions D59-D70 (proposed), open points G-1..G-9. Videos and the template are still in the repo root, untracked.

@@ -143,3 +143,16 @@ A mixed cart (hoodie + sweatpants, 1,639) gets the free-shipping discount on `/c
   by category id, whatever order is sent and whatever the position. A second category can therefore replace the breadcrumb.
 - `PATCH /categories/:id` (full object) also clears the category's product links; re-add the category on its products afterwards.
 - `POST /categories` returns `hidden: null` even when `hidden: true` is sent; check the flag in the dashboard.
+
+## 10. Languages, order export, video (checked 2026-12-16)
+- **Store language:** one setting (`#/main-settings`, live `lang: ar`). The theme docs reference a **Multi-language plugin**:
+  the theme's language control uses ids `header-lang-btn` / `header-lang-mobile`, class `lang-btn`, event `lang-click`, and
+  stays hidden while the plugin is off. Its languages, per-language fields, direction handling and price are not documented
+  (Phase G, WI-35).
+- **Order export routes:** dashboard export (format undocumented), Google Sheets app, webhooks, Public API by order number
+  (`GET /orders/short/:n`, sequential; an unused number returns 400), courier integration in `#/shipping` (couriers not
+  named in the docs). Speedaf bulk template: data from row 3, dropdowns for goods type, open-package, area (519 districts)
+  and delivery method.
+- **Custom theme CLI:** `npm i -g easyorders`; `easyorders theme create|dev`; login by a token the owner approves at
+  `#/approve-cli-token`; preview through a tunnel with `?load_theme=…` (only the previewing browser); upload as folder/zip.
+  The platform keeps variant pickers, cart, checkout and the same-page order form.

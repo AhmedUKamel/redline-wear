@@ -1,6 +1,6 @@
 # RED Line: implementation specs (blueprint alignment)
 
-Version 1.2, 2026-12-10: Phase D added (WI-20 to WI-22: phone, mobile menu colour, free-shipping threshold). Version 1.1, 2026-12-09 (owner inputs: sizes accepted, policies/templates approved, fabric photo and pixels left as open points). Built from:
+Version 1.3, 2026-12-16: Phase G added (WI-34 to WI-42: order export, bilingual, premium theme, videos). Version 1.2, 2026-12-10: Phase D added (WI-20 to WI-22: phone, mobile menu colour, free-shipping threshold). Version 1.1, 2026-12-09 (owner inputs: sizes accepted, policies/templates approved, fabric photo and pixels left as open points). Built from:
 - `docs/reference/2026-11-30_store-blueprint-developer-checklist.pdf` (the blueprint),
 - `docs/blueprint-plan.md` (differences between the blueprint and the live store),
 - `docs/spec-decisions.md` (decisions D1 to D36, agreed point by point with the owner).
@@ -980,3 +980,287 @@ For the coming real shoot (D5, D36, I-6), from what these photos taught:
 
 **F2 verification:** footer icons visible and white on both domains at 390 / 1440 px, each opens the right profile in a new
 tab; `theme.yaml` and `social-links.yaml` `synced` after the owner confirms the `#/social-links` save (not in public data).
+
+---
+
+## Phase G: bilingual, premium redesign, videos, order export (2026-12-16)
+
+Owner request 2026-12-16: (1) the website in **Arabic and English**; (2) take the whole website to a **maximum-premium**
+level, a theme change is acceptable; (3) use the 12 new videos (whole, cut, or as stills) and optimize them for the web;
+(4) find out how orders can be extracted, and fill the courier Excel template in the repo root. Decisions D59–D70 in
+`spec-decisions.md` Round 14 (all **Proposed** until the owner confirms). Same rules as phases A–F: local first → diff →
+approval per change → apply → verify on both domains → `synced` → change log → commit.
+
+| WI | Work item | Decision | Sync | Depends on |
+|---|---|---|---|---|
+| WI-34 | Order export to the Speedaf template (script) | D67, D68 | Local script, API **read-only** | G-5, G-6 (weight, insured value) |
+| WI-35 | Platform investigation: languages, couriers, order export, video upload, theme source | D59, D62, D65 | Owner screenshots + read-only checks | — |
+| WI-36 | Video set: cut list, web exports, posters, stills | D64, D66 | Local (new `scripts/video-media.sh`) | G-4 |
+| WI-37 | Video hosting | D65 | Dashboard upload, or Cloudflare R2 + 1 DNS record | WI-35 result |
+| WI-38 | English content: dictionary + catalog + pages | D60 | Local, then plugin / API / theme data | G-1, G-2 |
+| WI-39 | Text out of images (hero, banners, size charts, fabric labels) | D61 | Local scripts + uploads | WI-40 |
+| WI-40 | Own custom theme «redline» (premium design system, RTL + LTR) | D62, D63, D69 | EasyOrders theme CLI (preview tunnel), then `#/themes` | WI-35, G-9 |
+| WI-41 | Product pages: videos, model stills, fit line | D64, D66 | API (full-object PATCH) + theme | WI-36, WI-37, G-8 |
+| WI-42 | Go-live, rollback, quality bar | D69 | `#/themes` switch | all above |
+
+### What was checked (2026-12-16, read-only)
+- **Videos** (repo root, `redline 1.mov` … `redline 12.mov`, 430 MB): all H.264 1080×1920 portrait, 30 fps, BT.709 SDR, AAC
+  audio, 12–47 s, ~10 Mbit/s, shot 2026-12-14. Contact sheets of 8 frames each were reviewed (table below).
+- **Excel** (`النموذج  -2026-1.xlsx`): a **Speedaf** bulk-waybill template. Sheet `0` (row 1 groups, row 2 headers, data
+  from row 3) with dropdowns; hidden sheet `Sheet` (519 delivery areas, named range `area`); sheet «بيانات العنوان لسبيداف»
+  (area / city / label). The 519 areas are **districts** in 85 cities, not governorates.
+- **Orders API**: `GET /orders/short/:n` works by sequential order number; `#1–#3` are the canceled test orders, `#4`
+  returns 400, so **no real order exists yet**. An order holds `full_name`, `phone`, `phone_alt`, `government`
+  (governorate), `address`, `sa_national_address` (maps link), `note`, `total_cost`, `payment_method`, `status`,
+  `cart_items[]` (product name/slug, quantity, price, variant «اللون»/«المقاس»).
+- **Languages**: live `appSettings.lang = "ar"`, one language only. The EasyOrders theme docs
+  (`developers-docs.easyorders.ai/themes/`) reference a **Multi-language plugin**: a theme puts `header-lang-btn` /
+  `header-lang-mobile` + class `lang-btn` + event `lang-click` on its language control, and the storefront hides it while the
+  plugin is off. Nothing documents which languages, whether product texts are entered per language, whether the direction
+  flips, how a theme reads the active language, or the price. → investigation WI-35.
+- **Custom themes**: LiquidJS sections (header, footer, slider, categories, product lists/grids, gallery, product details,
+  description, breadcrumbs, reviews, fixed buy button, thanks, invoice, blog, plus own home sections); per-product extra
+  fields via `product-data-schema.json` (`product_theme_data`). The platform keeps the **variant pickers, cart, checkout
+  form and same-page order form**. CLI: `npm i -g easyorders` → `easyorders theme create` → `easyorders theme dev` (local
+  server + Cloudflare tunnel, store opened with `?load_theme=…`, visible only to the browser that has the preview cookie);
+  login is a token the owner approves in the dashboard (`#/approve-cli-token`). Upload: folder/zip in the dashboard. This is
+  the documented theme tool, not the dashboard's private API.
+- **Courier integrations / order export**: the dashboard docs mention export «in different formats», «resend to shipping
+  companies», a Google Sheets app and courier integration in `#/shipping`, but name no format, columns or courier. → WI-35.
+- **Current custom assets**: `redline-custom.css` 213 lines (only 1 physical left/right rule, so LTR is cheap);
+  `redline-custom.js` 378 lines with 59 Arabic strings (become dictionary keys). Gallery rules list image ids (fragile).
+
+### Ways to get orders out (answer to request 4)
+| # | Route | What you get | Status |
+|---|---|---|---|
+| 1 | Dashboard → Orders → Export | A file from the dashboard (format/columns not documented) | Owner exports once (test orders) and shares the column list (G-7) |
+| 2 | Google Sheets app (`#/plugins`) | New orders appended to a Google Sheet automatically | Columns not documented; optional |
+| 3 | Webhook «order created» → Google Apps Script → Google Sheet in Speedaf column order | Automatic, free; needs a webhook secret kept in Apps Script | Later option (after WI-34 proves the mapping) |
+| 4 | **Public API by order number → local script → Speedaf `.xlsx`** | The exact template, filled, dropdowns kept | **WI-34, recommended first**: works today, no new account |
+| 5 | Speedaf built into `#/shipping` (if listed) | Orders sent to Speedaf from the dashboard, no Excel at all | Owner checks the courier list (WI-35); if present it beats all of the above |
+
+### WI-34: order export to the Speedaf template (D67, D68)
+New `scripts/orders-to-speedaf.py` (python3 stdlib only; GET only; ≤ 40 calls/min, 1.6 s between calls).
+- **Input:** `--from N --to M`, or default «since last export» (state in `exports/.exported.json`); stops after 2
+  consecutive 400s. Status filter default `confirmed` (after the WhatsApp confirmation of WI-16), `--status` to change.
+  An order already exported is skipped unless `--reexport N` (no double shipment).
+- **Template:** `store/operations/speedaf/template.xlsx` (the owner's file, moved in step G0). The script copies it and
+  writes cells as inline strings into `xl/worksheets/sheet1.xml` from row 3; every other part stays byte-identical, so the
+  dropdowns (`B`, `H`, `L`, `O`) keep working. Output: `exports/speedaf/<YYYY-MM-DD_HHMM>_speedaf.xlsx` +
+  `<…>_review.txt`.
+- **One row per order:**
+
+| Col | Header | Value |
+|---|---|---|
+| A | رقم بوليصة العميل | `short_id` (e.g. `1005`) |
+| B | نوع البضاعة | `Normal` |
+| C | اسم البضاعة | `هودي ميلتون أوفر سايز (برجاندي / XL) ×2 + …` (Speedaf length limit: G-6) |
+| D | العدد | sum of quantities |
+| E | وزن الطلب | Σ quantity × `shipping_weight_kg` from each `product.yaml` (new field, **G-5**; empty until known) |
+| F | قيمة التحصيل | `total_cost` (COD amount incl. shipping) |
+| G | مبلغ ضمان السعر | per G-6 (empty / items value) |
+| H | السماح بفتح الحزمة | `Yes` (the policy promises inspection before payment) |
+| I | ملاحظة | `note` + «تليفون بديل: …» when `phone_alt` is set |
+| J | الاسم | `full_name` |
+| K | هاتف | `phone` normalized to `01XXXXXXXXX` |
+| L | منطقة | matched Speedaf label (below) or **empty for manual pick** |
+| M | عنوان المرسل إليه | `government` + `address` (+ maps link if present) |
+| N | البريد الإلكتروني | empty (email field is off) |
+| O | طريقة التوصيل | `Deliver` |
+
+- **Area matching (column L):** `store/operations/speedaf/areas.yaml` generated from the template (519 rows) plus a
+  hand-written `governorate → Speedaf cities` table (27 governorates → 85 cities; drafted, confirmed by the owner/Speedaf).
+  Normalize Arabic (أ/إ/آ→ا, ة→ه, ى→ي, drop tatweel/diacritics, optional «ال»), search the address for area names within
+  the governorate's cities: exactly one hit → fill; none or several → leave empty and list the order with its candidates in
+  `_review.txt`, so the owner picks it from the dropdown in Excel. Expect manual picks at first; the hit rate is reported.
+- **Better input (small dashboard change, approval):** `#/checkout-fields` address helper text «اكتب المنطقة أو الحي، ثم
+  الشارع ورقم العمارة» (English version in WI-38).
+- **Privacy:** exports hold customer data and the repository is public: `exports/` is gitignored and `chmod 700`; nothing
+  from an order is printed to the terminal beyond counts; old exports are deleted after an owner-chosen period.
+- **Not in scope:** changing order status (e.g. `waiting_for_pickup`) after export. Possible later via
+  `PATCH /orders/:uuid/status`, one approval per batch.
+**Accept:** a sample from the 3 canceled test orders (`--status any`) opens in Excel/LibreOffice with all dropdowns working,
+values in the right columns, review file correct; the owner confirms with Speedaf that the file is accepted **without**
+submitting test shipments (G-6). Script re-run with no new orders writes nothing.
+
+### WI-35: platform investigation (D59, D62, D65)
+Owner does these in the dashboard and sends screenshots; nothing is switched on without a separate approval.
+| # | Check | Decides |
+|---|---|---|
+| a | `#/plugins`: is a «Multi-language» / «اللغات» app listed? Price? Open its settings (do not activate yet): languages offered, per-language fields for products/categories/pages, auto-translation, direction | Bilingual route (below) |
+| b | Product editor: any «English name / description» field once the plugin is on (checked on a hidden test copy only if needed) | Where English catalog text lives |
+| c | `#/shipping` → courier integration list: is **Speedaf** there? | Route 5 vs WI-34 |
+| d | Orders → Export on the test orders: file type and columns | Route 1 |
+| e | `#/upload-assets` and the product image uploader: is an `.mp4` accepted? size limit? hosted URL? | WI-37 |
+| f | `#/themes` → the `sharp` theme: is its source visible in the built-in code editor (download/zip)? | WI-40 starting point |
+| g | CLI login: owner approves one `easyorders` CLI token for theme preview | WI-40 preview |
+
+**Bilingual route (decided after a/b):**
+- **N, native:** the plugin offers per-language content + UI strings + LTR → use it; our theme adds the `lang-btn` control
+  and reads the active language for its own texts.
+- **H, hybrid (expected):** the plugin switches platform UI strings (buttons, checkout labels) but not catalog text → English
+  product names/descriptions go into `product_theme_data` fields (`name_en`, `subtitle_en`, `description_en`) defined in the
+  theme's `product-data-schema.json`; theme texts come from `store/theme/i18n/{ar,en}.yaml`.
+- **C, custom only (no plugin):** the theme's own switcher (cookie `rl_lang`) translates theme texts and catalog text, but
+  platform-rendered parts (checkout labels, variant headings, cart) stay Arabic. Owner decides if that is acceptable.
+- **Not adopted:** a second English store (`en.redline-wear.com`): two catalogs, two order streams, double upkeep.
+Known limit in every route: unless the plugin gives `/en/…` URLs, English pages are not separately indexed by Google; SEO
+stays Arabic-first.
+
+### WI-36: video set (D64, D66)
+Sources move to `store/brand/assets/video/source/` (gitignored: 430 MB; masters stay on the owner's disk and backup). Cut
+list in `store/brand/assets/video/videos.yaml` (source, in/out seconds, crop, outputs), built by `scripts/video-media.sh`
+(ffmpeg + ImageMagick), so re-runs are identical. Colour names below are what the frames look like: the owner confirms
+them against the catalog (G-4).
+
+| # | Length | Content (contact sheet) | Use on the site |
+|---|---|---|---|
+| 1 | 47 s | Unboxing at home: package arrives, RED Line bag opened, hoodie + pants laid out, then worn (off-white crewneck, grey pants) | Home section «اللي هيوصلك» (what you get), 10–12 s cut |
+| 2 | 24 s | Talking to camera in a black hoodie tracksuit; later a jacket that is not a RED Line product | Social only (not on the site) |
+| 3 | 32 s | Talking beside the pieces on a chair; inside-fleece close-up of the off-white hoodie | Fabric section: the close-up part (~6 s), no sound |
+| 4 | 26 s | Light-grey hoodie tracksuit, seated, pocket/drawstring close-ups, talking | Hoodie-tracksuit gallery video (muted, captions not needed) |
+| 5 | 17 s | Blue light: black tank → puts on the light-grey hoodie tracksuit, ends on the logo card | Hoodie-tracksuit gallery or category header loop |
+| 6 | 13 s | Split screen of 3: off-white / dark navy / light-grey hoodie with dark pants | **Hoodie gallery video** (colours side by side) |
+| 7 | 20 s | Hoodie lookbook (dark navy, light grey, off-white), orange light, walk + turn | Hoodies category header loop; stills (front/back/side) |
+| 8 | 37 s | Crewneck lookbook (dark navy, light grey, off-white), red light | Crewneck gallery video; stills |
+| 9 | 32 s | Hoodie close-ups: sleeve, pocket, hood, rib | Fabric/detail loop; detail stills |
+| 10 | 18 s | Crewneck + hoodie close-ups: hem, drawstring, cuff | Fabric/detail loop |
+| 11 | 41 s | Outdoor brand film: Egyptian decorated trucks, mosque street, off-white crewneck + light-grey pants | **Homepage hero loop** (8–10 s) |
+| 12 | 12 s | Split screen of 3: off-white / light-grey / dark navy crewneck | **Crewneck gallery video** |
+
+**Web exports** (from `videos.yaml`):
+- **Loops (hero, category, detail):** 6–10 s, no audio track (`-an`), 720×1280 H.264 High, CRF 26–28, 30 fps,
+  `-movflags +faststart`, ≤ 2.5 MB; seamless loop point chosen by hand; poster = first frame, webp ≤ 100 KB.
+- **Gallery videos:** 10–15 s, 720×1280, CRF 27, no audio, ≤ 4 MB; poster webp.
+- **Desktop hero:** the sources are portrait, so the desktop hero is a split layout (video panel 9:16 on one side, headline
+  and button on the other), not a stretched crop.
+- **Stills:** sharpest frames (ffmpeg `thumbnail` filter, then by eye) → 4:5 crop 1080×1350 webp q82 (+ png master): per
+  colour seen, front / back / side on the model, plus detail stills. These add the model and back photos that D36 waited
+  for. 1080 px wide limits zoom; still better than no model shot.
+- `media-specs.yaml` gets `video_loop`, `video_gallery`, `video_poster`, `model_still` entries; `product_video max_mb` 20 → 6.
+- Playback rules (theme): `muted autoplay loop playsinline preload="none"` + poster, start only when on screen
+  (IntersectionObserver), no autoplay when `prefers-reduced-motion` or `Save-Data` is set (poster only), never sound
+  without a tap.
+**Accept:** contact sheet of all stills and a preview page of all loops approved by the owner (step G3); each file within
+its size limit; no logo card in a loop unless it is the end of the film.
+
+### WI-37: video hosting (D65)
+1. **Preferred:** EasyOrders hosting, if WI-35e shows `.mp4` uploads with a public URL (product media or `#/upload-assets`).
+2. **Fallback:** Cloudflare R2 bucket (free tier 10 GB, no egress fee) served from `media.redline-wear.com`. Needs R2
+   enabled on the account, a token with R2 rights (new `.env` variable), and **one new DNS record** (Rule 4: approval +
+   change-log entry). The 2 store CNAMEs are not touched.
+3. **Not adopted** for site videos: YouTube embeds (heavy player, branding, no clean loop).
+Record every URL in `videos.yaml` `remote_url`. **Accept:** each URL returns 200 with `video/mp4`, byte-identical to local,
+plays inline on iPhone Safari and Android Chrome (the owner checks once on a phone).
+
+### WI-38: English content (D60)
+- **Single source:** `store/theme/i18n/ar.yaml` and `en.yaml` (every theme/custom string: header, footer, trust bar, FAQ,
+  chips, delivery line, size popup, add-to-cart messages, phone-check error, announcement lines); per product
+  `name_en`, `subtitle_en`, `description_en.html`; per category `name_en`, `intro_en`; per page `<slug>.en.html`; SEO
+  `title_en`, `description_en`.
+- **Drafting:** Claude drafts the English; the owner approves (G-2). Voice: short, confident, premium («Heavy melton.
+  Fleece-lined. Built for winter.»); no claims beyond the approved facts (D33 fabric, D34 delivery, D43 shipping, WI-15
+  policies). Prices `EGP 849`; phone `01129236728`; Arabic stays Egyptian colloquial as today.
+- **Check:** a script lists any key missing in one language and, on the rendered English view, any Arabic text outside an
+  allowlist (customer-entered data, the logo).
+
+### WI-39: text out of images (D61)
+Baked-in Arabic text cannot switch language and looks soft on large screens.
+| Image | Today | Phase G |
+|---|---|---|
+| Hero slides (3 × desktop/mobile) | Text in the image | Replaced by the video hero + HTML headline/button per language |
+| Suits saving banner (2) | Text + prices in the image | Theme section: photo + HTML text (prices from the products) |
+| Fabric banner (2) | Text in the image | Theme section: photo/loop + HTML text |
+| Size charts (3) | Arabic labels | Rebuilt by `size-charts.sh` with bilingual labels («المقاس / Size», …); numbers unchanged |
+| Fabric detail images (5) | Arabic labels | Rebuilt by `fabric-media.sh` with bilingual labels; same crops |
+| Category thumbs (4) | No text | Replaced by tall 4:5 stills from WI-36 (name rendered by the theme) |
+Gallery images are re-uploaded once (new ids), so the id-based gallery CSS rules go away with WI-40.
+
+### WI-40: own custom theme «redline» (D62, D63, D69)
+Built locally in `store/theme/redline-theme/` (git-tracked), previewed through the CLI tunnel on the real store (visitors
+keep seeing `sharp`), switched live only in step G8. `sharp` stays installed and untouched as the rollback.
+
+**Design system (D63)**
+- **Colour:** unchanged 3 colours (`#111111`, `#FFFFFF`, `#DC2626`) + neutrals `#F5F5F4`, `#E5E5E5`, `#737373`; red only for
+  the order button, price emphasis and one accent per section.
+- **Type:** Cairo for both languages (one family, already self-hosted, Latin included), weights 400/600/800; scale
+  12/14/16/20/28/40/56 px (mobile max 40); tight headline tracking, generous line height for Arabic body (1.8).
+- **Grid and rhythm:** 4-px base, section spacing 64 px mobile / 120 px desktop, max content width 1320 px, product cards
+  4:5, videos 9:16, one image ratio per context.
+- **Motion:** fade/translate ≤ 250 ms, no parallax, no autoplay carousels; `prefers-reduced-motion` respected.
+- **Direction:** all CSS with logical properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`); icons
+  that point (arrows) mirror in LTR; `<html dir>` and `lang` follow the active language.
+
+**Templates**
+| Area | Design |
+|---|---|
+| Announcement bar | Thin `#111111` bar, 1 static line on mobile (rotating every 5 s), 4 lines from `i18n` |
+| Header | Transparent over the hero, solid on scroll; logo centred on mobile; menu, search, cart; **AR/EN switch** with the plugin hooks (`header-lang-btn`, `lang-btn`) |
+| Home | 1 video hero (WI-36 #11, split layout on desktop) → trust strip (4 icons, one line) → «تسوّق حسب القسم» 3 tall 4:5 tiles → suits section (photo + live prices + saving line) → hoodies lookbook loop + products → winter grid → fabric section (detail loop + 3 callouts) → «اللي هيوصلك» unboxing cut → FAQ → footer |
+| Category | Header with the category loop or still, intro in a slim card, 2-column grid (mobile) / 4 (desktop), second image on hover (desktop) |
+| Product | Gallery: colour photos → model stills → video → fabric details → size charts; title, English/Arabic subtitle, price, chips; platform variant pickers and order form styled to the system; trust row; delivery line; accordion «الخامة» / «المقاسات» / «الشحن والاستبدال»; fit line «الموديل طوله … ولابس …» (G-8); sticky order bar on mobile |
+| Footer | 3 columns (shop, help, contact), social icons, policies, © line; no payment logos |
+| Thank-you / invoice | Theme `thanks` section: order number, WhatsApp confirmation note (WI-16), «تابع التسوّق» |
+
+**Ported from `redline-custom.js/.css`:** sticky bar (F1), size popup (F2), stock badge (F3), phone check (F4),
+add-to-cart (F5), chips/trust row/delivery line (WI-31), FAQ (WI-32), tile and title styling (WI-33), checkout header,
+cart-drawer colour fix. What the theme renders itself moves into sections; what touches platform parts (phone check, cart
+API, form styling) stays in a slimmer script loaded by the theme. Header Code then loads only what is still needed.
+**Accept (preview, both languages, 390 and 1440 px):** every page type renders with real data; all ported features pass
+the existing 24-view regression and `mobile-menu-check.sh` (adapted to the new header); LTR has no mirrored-wrong element;
+see the quality bar in WI-42.
+
+### WI-41: product pages with videos and model stills (D64, D66)
+One full-object `PATCH /products/:id` per product (fresh GET; images only): model stills after the colour photos, then the
+`.mp4` gallery video if the gallery accepts an mp4 URL (`easyorders-guide.md` §6), else the theme shows it from
+`product_theme_data.video_url`. Fit line from G-8. Pilot on the hoodie (video #6, stills from #7), then one approval each.
+| Product | Video | Stills from |
+|---|---|---|
+| `melton-oversized-hoodie` | #6 | #7, #9 |
+| `melton-crewneck-sweatshirt` | #12 | #8, #10 |
+| `melton-oversized-hoodie-tracksuit` | #5 or #4 | #4, #5 |
+| `melton-crewneck-sweatshirt-tracksuit` | #8 (cut) | #8, #11 |
+| `melton-wide-leg-sweatpants` | — (no pants-only video) | #7, #8 (pants crops) |
+**Accept:** API images identical to the plan, everything else identical to the pre-PATCH GET; colour switching still selects
+that colour's photo; video plays muted inline with its poster.
+
+### WI-42: go-live and quality bar (D69)
+**Quality bar** (measured in the preview, then live on both domains):
+- Mobile (390 px, throttled 4G in headless Chromium): LCP ≤ 2.5 s on home and product pages, CLS < 0.1, home transfer
+  before interaction ≤ 1.5 MB (video starts after load). This also closes the open «throttled-4G load-time» item.
+- Text contrast WCAG AA; visible focus states; every image has alt text in the active language; tap targets ≥ 44 px.
+- No console errors from our code; no English text on the Arabic view and no Arabic UI text on the English view (WI-38 check).
+- No demo/placeholder text, no baked-in text left in hero/banners, one image ratio per context.
+**Go-live (G8):** owner switches `#/themes` to «redline» (approval). Then: custom domain vs native URL identical, both
+languages, all page types, test order on a phone (owner; canceled via API with approval), menu check, regression.
+**Rollback:** switch `#/themes` back to `sharp` (restores today's store; Header Code still loads the old CSS/JS until the
+cleanup step, so the cleanup comes only after 7 quiet days).
+
+### Phase G steps (one approval per step)
+| Step | WI | Change | Where | Needs |
+|---|---|---|---|---|
+| G0 | 34, 36 | Move videos to `store/brand/assets/video/source/` and the template to `store/operations/speedaf/template.xlsx` (both gitignored: size; third-party file with a person's name in its metadata); add `exports/` to `.gitignore` | Local | Owner OK |
+| G1 | 34 | `orders-to-speedaf.py`, `areas.yaml`, governorate table; sample file from the test orders | Local, API GET | G-5/G-6 for full columns |
+| G2 | 35 | Investigation a–g | Owner screenshots | — |
+| G3 | 36 | `video-media.sh` + `videos.yaml`; loops, posters, stills; owner approves the contact sheet | Local | G-4 |
+| G4 | 38 | English drafts for every key, owner review | Local | Route from G2 |
+| G5 | 39, 40 | Theme build + bilingual images, previewed via the CLI tunnel | Local + preview | G2 f/g, G-9 |
+| G6 | 40 | Owner reviews the preview (both languages, phone + desktop) and approves the look | Preview | — |
+| G7 | 37, 38, 41 | Video hosting (DNS record if R2), English content into the store, product PATCHes (one approval each), checkout helper text | API / dashboard / Cloudflare | Each its own approval |
+| G8 | 42 | Theme switch, full verification, rollback ready | Dashboard | Approval |
+| G9 | all | Header Code cleanup after 7 days; docs, AGENTS.md change log, CHANGELOG + tag; commit `store: phase G` | — | — |
+
+G1 does not depend on the other steps and can start now; G2 decides the bilingual route and the hosting.
+
+**Open points (new):**
+| # | Input | Affects |
+|---|---|---|
+| G-1 | Multi-language plugin: exists? languages, per-language fields, direction, price (WI-35 a/b) | WI-38, WI-40 route |
+| G-2 | Approval of the English texts (drafted in G4) | WI-38 |
+| G-3 | Video hosting choice if EasyOrders refuses `.mp4` (R2 needs a billing method on the Cloudflare account) | WI-37 |
+| G-4 | Colour names in the videos (dark navy = «جنزاري» or «اسود»? off-white = «اوف وايت»?); videos 2–4 speech: OK to use the people and voices on the site? | WI-36, WI-41 |
+| G-5 | Packed weight per product (kg) for Speedaf column E | WI-34 |
+| G-6 | Speedaf: value for «مبلغ ضمان السعر», name-length limit, whether this template is current, how to validate a file without creating shipments | WI-34 |
+| G-7 | Dashboard order export: format and columns (WI-35 d) | Route 1 |
+| G-8 | Model in the videos: height, weight, size worn per product (= I-6) | WI-40 fit line |
+| G-9 | OK to build our own theme (several sessions of work), or stay on `sharp` with CSS only (cheaper, less premium, bilingual limited to route C quality) | WI-40 |
