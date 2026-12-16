@@ -14,3 +14,6 @@ private/
 exports/
 # Third-party courier template (a person's name in its metadata) and video sources (size)
 store/operations/speedaf/template.xlsx
+
+# Dashboard API responses (scripts/dashboard-pull.py), local only
+.dashboard-cache/

@@ -58,6 +58,7 @@ shipping) is done from here.
 - `scripts/size-charts.sh`: rebuilds the 3 size-chart images (1200x1200 webp) from `store/catalog/size-charts/size-charts.yaml`, the single source for the size tables.
 - `scripts/fabric-media.sh`: rebuilds the fabric detail images (`store/catalog/fabric-details/images/`) and the fabric banner from the owner's photos in `store/brand/assets/fabric/source/`.
 - `scripts/orders-to-speedaf.py`: fills the Speedaf bulk-waybill template (`store/operations/speedaf/template.xlsx`, gitignored) with orders read by number from the Public API (GET only); settings, assumed weights and the governorate → Speedaf city table in `store/operations/speedaf/speedaf.yaml`. Output and state in `exports/` (gitignored, customer data).
+- `scripts/dashboard-pull.py`: read-only pull of dashboard-only settings via the dashboard private API (GET only, owner's login token); raw JSON in `.dashboard-cache/` (gitignored), prints a drift summary against `store/` (SEO, header code, social links, pages, home sections). Never writes to `store/`.
 - `scripts/env.sh`: safe `.env` loader (`source scripts/env.sh`): reads values as text, prints nothing, strips a `Bearer ` prefix from `EASYORDERS_DASHBOARD_TOKEN`.
 - `scripts/hero-slides.sh`: rebuilds the homepage hero slides (1920x840 desktop, 900x1400 mobile) from product photos via headless Chromium; Cairo font files in `store/brand/assets/fonts/`.
 
@@ -107,8 +108,14 @@ All store configuration and content is written here first, then moved to EasyOrd
      the storefront shows it (the custom theme overrides the Store Settings font).
    - Store Settings, SEO, theme and pages have **no Public API endpoint** (probed 2026-12-08: `/store`, `/settings`,
      `/stores`, `/store-settings`, `/info`, `/me`, `/theme`, `/themes`, `/theme-settings`, `/home-builder`, `/ui-blocks` all
-     return 404; the public docs list only products, categories, orders and shipping). Do not promise an API sync for them,
-     and do not use the dashboard's private API.
+     return 404; the public docs list only products, categories, orders and shipping). Do not promise a Public API sync for them.
+   - **Dashboard private API** (owner-approved 2026-12-16): `https://api.easy-orders.net/api/v1` with the owner's login token
+     (`EASYORDERS_DASHBOARD_TOKEN` in `.env`, stored without the `Bearer ` prefix) may be used to **read** dashboard-only settings,
+     through `python3 -I scripts/dashboard-pull.py` (GET only; drift report against `store/`). Every **write** through it still
+     needs the owner's approval for that specific change, with the diff shown first. GET the full object and send back only the
+     changed fields: `stores/settings` holds SEO, header code, store info and other settings together. The token has no refresh
+     flow; after a logout copy it again (dashboard console: `JSON.parse(localStorage['user-accounts']).state.currentAccount.token`).
+     Endpoints are in the EasyOrders reference section below.
 8. **Secrets** (payment gateway keys, Conversion API tokens, webhook secrets, staff passwords) never go in `store/`.
    Store them in `.env` and reference the variable name (`*_env_var` fields).
 9. **YAML** must stay valid: `python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" <file>`.
@@ -183,6 +190,15 @@ Endpoints:
 - `PATCH /shipping` with body `{"is_active":true,"cities":"cairo:30,alexander:40"}`
 - Query params: `filter=field||op||value` (eq, ne, gt, lt, gte, lte, $in, cont, isnull, notnull), `sort=field,DESC`, `limit`, `page`, `fields`, `join`
 - Webhooks are created in the dashboard (Public API, then Webhooks). Events: order created, order status update. The secret arrives in a `secret` header.
+
+Dashboard private API (read via `scripts/dashboard-pull.py`; writes need per-change approval, see store rule 7):
+| Item | Value |
+|---|---|
+| API base | `https://api.easy-orders.net/api/v1` (some areas use other hosts: `apps.easy-orders.net/api/v1` shipping options, categories, ui-blocks; `p.easyorders.shop/api/v1` pixels; `payments.easy-orders.net/api/v1` payment methods) |
+| Auth header | `Authorization: Bearer $EASYORDERS_DASHBOARD_TOKEN` (no cookies; the Public API key does not work here) |
+| Read (verified 200, 2026-12-16) | `stores/settings`, `simple-pages`, `plugins/social-links`, `checkout-fields`, `pages/home` (ordered home sections), `coupons/settings`, `general-settings`, `users/me/store` |
+| Write endpoints (from the dashboard code, untested) | `PATCH stores/settings`, `PATCH plugins/social-links`, `simple-pages[/:id]`, `POST upload` (multipart `file`), `PATCH checkout-fields/:id`, `PATCH coupons/settings` |
+| Home Builder | edited on the storefront, not via this API: the dashboard calls `POST pages/storefront-update-token` and opens `<store>/home-builder?storefrontt=<token>` |
 
 ## Commands
 Always load the secrets first, inside this directory:
@@ -593,3 +609,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   opens in LibreOffice with headers, values and dropdowns intact; area matching checked on 10 sample addresses. Decisions D71–D74.
 - 2026-12-16: Added `scripts/env.sh` and switched the Commands section to it: `source .env` broke on the dashboard token's
   `Bearer ` prefix and printed the value. The owner keeps the current token (no rotation).
+- 2026-12-16: Dashboard private API allowed for reads (owner approval): store rule 7 updated, endpoint table added to the
+  EasyOrders reference, new `scripts/dashboard-pull.py` (GET only, refuses other methods and hosts, 40 req/min, raw JSON in the
+  gitignored `.dashboard-cache/`). First run: 7 GETs, 0 differences (SEO, header code, social links, both pages, home section order,
+  slider/banner images, product-section titles). Writes through it still need the owner's approval per change.
