@@ -1,0 +1,10 @@
+<section class="rl-sec rl-thanks rl-wrap">
+  <div class="rl-thanks__card">
+    <svg class="rl-thanks__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>
+    <h1 class="rl-h2">{{t:thanks.title}}</h1>
+    <p class="rl-thanks__sub">{{t:thanks.subtitle}}</p>
+    {% if content %}<div class="rl-thanks__content">{{ content | raw }}</div>{% endif %}
+    <p class="rl-thanks__wa">{{t:thanks.whatsapp_note}}</p>
+    <button type="button" class="rl-btn rl-btn--red" onclick="this.dispatchEvent(new CustomEvent('go-home',{bubbles:true}))"><span>{{t:thanks.continue_shopping}}</span></button>
+  </div>
+</section>

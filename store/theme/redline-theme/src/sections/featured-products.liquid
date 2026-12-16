@@ -1,0 +1,17 @@
+<section class="rl-sec rl-plist rl-plist--featured-products" data-rl-carousel>
+  <div class="rl-wrap">
+    <div class="rl-sechead">
+      {% if section_title %}<h2 class="rl-h2">{{ section_title }}</h2>{% else %}<h2 class="rl-h2">{{t:home.new_arrivals}}</h2>{% endif %}
+      <div class="rl-sechead__end">
+        {% if category.slug %}<a class="rl-link" href="/collections/{{ category.slug }}">{{ shop_now | default: 'عرض الكل' }}</a>{% endif %}
+        <div class="rl-arrows">
+          <button type="button" class="rl-arrow" data-rl-prev {{ta:nav.prev}}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button type="button" class="rl-arrow" data-rl-next {{ta:nav.next}}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="rl-track">
+      {% for product in products %}<div class="rl-track__item">{{inc:card}}</div>{% endfor %}
+    </div>
+  </div>
+</section>

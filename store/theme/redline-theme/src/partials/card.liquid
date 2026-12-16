@@ -1,0 +1,32 @@
+{% assign color_variation = product.variations | where: "type", "color" | first %}
+{% assign has_sale = false %}{% if product.sale_price and product.sale_price < product.price %}{% assign has_sale = true %}{% endif %}
+{% assign badge = '' %}{% if product.product_theme_data %}{% assign badge = product.product_theme_data.custom_badge_title | strip %}{% endif %}
+{% assign has_variants = false %}{% if product.variations and product.variations.size > 0 %}{% assign has_variants = true %}{% endif %}
+{% assign oos = false %}
+{% assign stock_flag = product.in_stock | default: product.available | append: '' | downcase | strip %}
+{% if stock_flag == 'false' or stock_flag == '0' %}{% assign oos = true %}{% endif %}
+<article class="rl-card{% if oos %} is-oos{% endif %}" data-slug="{{ product.slug }}">
+  <a class="rl-card__media" href="/products/{{ product.slug }}" aria-label="{{ product.name }}">
+    <img class="rl-card__img" src="{{ product.thumb }}" alt="{{ product.name }}" loading="lazy" decoding="async" width="800" height="1000">
+    {% if product.images and product.images[0] and product.images[0] != product.thumb %}<img class="rl-card__img rl-card__img--hover" src="{{ product.images[0] }}" alt="" loading="lazy" decoding="async" width="800" height="1000" aria-hidden="true">{% endif %}
+    {% if badge != '' %}<span class="rl-card__badge">{{ badge }}</span>{% endif %}
+    {% if oos %}<span class="rl-card__badge rl-card__badge--oos">{{t:product.out_of_stock}}</span>{% endif %}
+  </a>
+  <div class="rl-card__body">
+    <h3 class="rl-card__name"><a href="/products/{{ product.slug }}" data-pname="{{ product.slug }}">{{ product.name }}</a></h3>
+    <div class="rl-price{% if has_sale %} rl-price--sale{% endif %}" data-price>
+      {% if has_sale %}<span class="rl-price__now"><bdi>{{ product.sale_price }}</bdi> <span class="rl-cur">{{ currency }}</span></span>
+      <s class="rl-price__old"><bdi>{{ product.price }}</bdi> <span class="rl-cur">{{ currency }}</span></s>
+      {% else %}<span class="rl-price__now"><bdi>{{ product.price }}</bdi> <span class="rl-cur">{{ currency }}</span></span>{% endif %}
+    </div>
+    {% if color_variation and color_variation.props %}
+    <ul class="rl-swatches" aria-hidden="true">
+      {% for prop in color_variation.props limit: 6 %}<li class="rl-swatch" style="background: {{ prop.value }}" title="{{ prop.name }}"></li>{% endfor %}
+      {% if color_variation.props.size > 6 %}<li class="rl-swatch-more">+{{ color_variation.props.size | minus: 6 }}</li>{% endif %}
+    </ul>
+    {% endif %}
+  </div>
+  {% unless oos and has_variants == false %}
+  <button type="button" class="rl-card__quick" onclick="event.preventDefault();event.stopPropagation();this.dispatchEvent(new CustomEvent('quick-add',{bubbles:true,detail:{productId:'{{ product.id }}'}}))">{{t:product.card_cta}}</button>
+  {% endunless %}
+</article>

@@ -1,0 +1,1 @@
+{"icon":"https://files.easy-orders.net/1796853891695416643.png","label":"RED Line unboxing","section_schema":[{"name":"video_url","type":"string","default":"","description":"Unboxing video mp4 (9:16, empty = hidden)"},{"name":"poster_url","type":"image","default":"","description":"Poster"}]}

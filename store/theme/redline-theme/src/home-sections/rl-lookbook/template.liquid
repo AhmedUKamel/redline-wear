@@ -1,0 +1,6 @@
+<section class="rl-sec rl-lookbook">
+  <div class="rl-wrap">
+    <h2 class="rl-h2">{% if section_data.title_key == 'new' %}{{t:home.new_arrivals}}{% else %}{{t:home.grid_title}}{% endif %}</h2>
+    <div class="rl-grid rl-grid--3" data-rl-hydrate data-slugs="{{ section_data.slugs | default: 'melton-oversized-hoodie,melton-crewneck-sweatshirt,melton-wide-leg-sweatpants' }}"></div>
+  </div>
+</section>

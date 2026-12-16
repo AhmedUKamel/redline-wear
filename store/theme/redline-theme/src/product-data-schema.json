@@ -1,0 +1,57 @@
+[
+  {
+    "name": "custom_badge_title",
+    "type": "string",
+    "default": "",
+    "description": "عنوان البادج "
+  },
+  {
+    "name": "desc",
+    "type": "object_array",
+    "fields": [
+      {
+        "name": "title_headline",
+        "type": "string",
+        "default": "",
+        "description": "headline"
+      },
+      {
+        "name": "title_desc",
+        "type": "string",
+        "default": "",
+        "description": "description"
+      }
+    ],
+    "description": "Product Tabs"
+  },
+  {
+    "name": "name_en",
+    "type": "string",
+    "default": "",
+    "description": "English product name"
+  },
+  {
+    "name": "subtitle_en",
+    "type": "string",
+    "default": "",
+    "description": "English subtitle"
+  },
+  {
+    "name": "description_en",
+    "type": "string",
+    "default": "",
+    "description": "English description (HTML)"
+  },
+  {
+    "name": "video_url",
+    "type": "string",
+    "default": "",
+    "description": "Product video (mp4, 9:16)"
+  },
+  {
+    "name": "video_poster",
+    "type": "string",
+    "default": "",
+    "description": "Product video poster"
+  }
+]

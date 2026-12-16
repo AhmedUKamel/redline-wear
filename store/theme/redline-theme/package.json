@@ -1,0 +1,17 @@
+{
+  "name": "redline-theme",
+  "version": "0.1.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "dev": "python3 tools/build.py && easyorders theme dev",
+    "zip": "python3 tools/build.py --zip"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "easyorders": "^0.3.0"
+  },
+  "private": true
+}

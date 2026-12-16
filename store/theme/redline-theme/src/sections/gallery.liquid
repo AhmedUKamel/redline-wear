@@ -1,0 +1,22 @@
+<div class="rl-gal" data-rl-gal>
+  <div class="rl-gal__track" data-gallery-track>
+    {% for img in images %}
+    <div class="rl-gal__slide" data-slide-index="{{ forloop.index0 }}" data-src="{{ img }}">
+      {% if img contains '.mp4' %}
+      <video src="{{ img }}" muted loop playsinline preload="none" data-rl-video></video>
+      {% else %}
+      <img {% if forloop.first %}id="gallery-main-image" fetchpriority="high"{% else %}loading="lazy"{% endif %} src="{{ img }}" alt="{{ product_name }}" decoding="async" data-img-id="{{ img | split: '/' | last | split: '.' | first }}">
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="rl-gal__dots" data-gallery-dots>{% for img in images %}<button type="button" class="rl-dot{% if forloop.first %} is-on{% endif %}" data-dot-index="{{ forloop.index0 }}" aria-label="{{ forloop.index }}"></button>{% endfor %}</div>
+  <div class="rl-gal__thumbs" aria-hidden="true">{% for img in images %}{% unless img contains '.mp4' %}<button type="button" class="rl-gal__thumb{% if forloop.first %} is-on{% endif %}" data-thumb="{{ forloop.index0 }}"><img src="{{ img }}" alt="" loading="lazy" width="72" height="90"></button>{% endunless %}{% endfor %}</div>
+</div>
+<div class="rl-lb" data-lightbox hidden role="dialog" aria-modal="true">
+  <button type="button" class="rl-lb__x" data-lightbox-close aria-label="x">&times;</button>
+  <button type="button" class="rl-lb__nav rl-lb__prev" data-lightbox-prev aria-label="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+  <img data-lightbox-img alt=""><video data-lightbox-video controls playsinline hidden></video>
+  <button type="button" class="rl-lb__nav rl-lb__next" data-lightbox-next aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg></button>
+  <span class="rl-lb__n" data-lightbox-counter></span>
+</div>

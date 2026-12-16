@@ -61,6 +61,8 @@ shipping) is done from here.
 - `scripts/dashboard-pull.py`: read-only pull of dashboard-only settings via the dashboard private API (GET only, owner's login token); raw JSON in `.dashboard-cache/` (gitignored), prints a drift summary against `store/` (SEO, header code, social links, pages, home sections). Never writes to `store/`.
 - `scripts/env.sh`: safe `.env` loader (`source scripts/env.sh`): reads values as text, prints nothing, strips a `Bearer ` prefix from `EASYORDERS_DASHBOARD_TOKEN`.
 - `scripts/hero-slides.sh`: rebuilds the homepage hero slides (1920x840 desktop, 900x1400 mobile) from product photos via headless Chromium; Cairo font files in `store/brand/assets/fonts/`.
+- `scripts/video-media.sh`: rebuilds the web video set (loops, gallery videos, posters, 4:5 model stills) from `store/brand/assets/video/videos.yaml` and the sources in `store/brand/assets/video/source/` (gitignored); ffmpeg + ImageMagick.
+- `scripts/i18n-check.py`: offline check of `store/theme/i18n/` (same keys in ar/en, no empty values, no Arabic in English values, matching `{placeholders}`, catalog covers every product/category/page); run `python3 -I scripts/i18n-check.py` after editing any i18n file.
 
 ## Store configuration (`store/`): local first, then sync
 All store configuration and content is written here first, then moved to EasyOrders. Layout:
@@ -68,9 +70,11 @@ All store configuration and content is written here first, then moved to EasyOrd
 | Path | Holds |
 |---|---|
 | `store/_sync.example.yaml` | The `_sync` block every synced file carries |
-| `store/brand/` | `brand.yaml` (names, slogan, colors, fonts, logo refs), `media-specs.yaml` (sizes/formats), `assets/` (logo, favicon, social image) |
+| `store/brand/` | `brand.yaml` (names, slogan, colors, fonts, logo refs), `media-specs.yaml` (sizes/formats), `assets/` (logo, favicon, social image; `video/web/` web video set with its uploaded URLs in `video/remote-urls.yaml`) |
 | `store/settings/` | general, store-info, seo, social-links, payment-methods, checkout-fields, thank-you-page, notifications |
 | `store/theme/` | `theme.yaml` (theme, 22-color palette, announcement bar, header, footer, typography), `header-code.html`, `ui-blocks/`, `custom-assets/` |
+| `store/theme/i18n/` | `ar.yaml` + `en.yaml` (identical key trees: every theme/custom text in both languages) and `catalog.en.yaml` (English product, category, page and SEO texts for the «redline» theme; the Arabic synced files are not edited) |
+| `store/theme/redline-theme/` | the own «redline» theme (phase G): `src/` (sections, style, script, schema), `tools/build.py` builds `theme/` (and `dist/redline-theme.zip` with `--zip`), `tools/shot.mjs` screenshots. Preview: `npm run dev` here (EasyOrders CLI `eo theme dev`, Cloudflare quick tunnel, link `?load_theme=…` works only while it runs). There is no theme upload in the dashboard API: installing a custom theme goes through EasyOrders. `.cli-tokens.json` (preview token) and build output are gitignored |
 | `store/home/` | `home-builder.yaml` (ordered homepage sections) and `media/` (slider, banners) |
 | `store/catalog/` | `categories/<slug>.yaml` + `images/`; `products/<slug>/` with `product.yaml`, `description.html`, `images/`; `size-charts/` (shared size data + chart images) |
 | `store/pages/` | `<slug>.yaml` + `<slug>.html` per page |
@@ -613,3 +617,8 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   EasyOrders reference, new `scripts/dashboard-pull.py` (GET only, refuses other methods and hosts, 40 req/min, raw JSON in the
   gitignored `.dashboard-cache/`). First run: 7 GETs, 0 differences (SEO, header code, social links, both pages, home section order,
   slider/banner images, product-section titles). Writes through it still need the owner's approval per change.
+- 2026-12-17: Phase G overnight (owner approval for the night): Multi-language plugin subscribed, inspected, then switched off
+  (translates platform strings only; route H confirmed). Steps G0, G3, G4 done. The 65 web video files (loops, gallery videos,
+  posters, stills) uploaded via dashboard `POST upload` (new files only, nothing on the live store uses them yet); URLs in
+  `store/brand/assets/video/remote-urls.yaml`. Theme «redline» built (step G5, round 2) and shown through an `eo theme dev`
+  preview link; the live store still runs `sharp`. Not activated.

@@ -1,0 +1,17 @@
+{% assign v = section_data.video_url | default: theme_data.hero_video_url | default: '{{u:loops/hero-outdoor-trucks.mp4}}' %}
+{% assign vm = section_data.video_mobile_url | default: theme_data.hero_video_mobile_url %}
+{% assign p = section_data.poster_url | default: theme_data.hero_poster_url | default: '{{u:posters/hero-outdoor-trucks.webp}}' %}
+{% assign pm = section_data.poster_mobile_url | default: theme_data.hero_poster_mobile_url | default: p %}
+<section class="rl-hero rl-hero--video">
+  <picture class="rl-hero__bg">
+    <source media="(max-width: 767px)" srcset="{{ pm }}">
+    <img src="{{ p }}" alt="{{ar:hero.slide_alt.0}}" data-t-alt="hero.slide_alt.0" fetchpriority="high" decoding="async">
+  </picture>
+  <video class="rl-hero__video" autoplay muted loop playsinline preload="metadata" poster="{{ p }}" data-rl-video src="{{ v }}" data-src="{{ v }}" data-src-m="{{ vm }}" aria-hidden="true"></video>
+  <div class="rl-hero__shade" aria-hidden="true"></div>
+  <div class="rl-hero__copy rl-wrap">
+    <h1 class="rl-hero__h">{{t:hero.headline}}</h1>
+    <p class="rl-hero__p">{{t:hero.subhead}}</p>
+    <a class="rl-btn rl-btn--red rl-btn--lg" href="{{ section_data.link | default: slides[0].url | default: '/collections/melton-hoodies' }}"><span>{{t:hero.button}}</span></a>
+  </div>
+</section>

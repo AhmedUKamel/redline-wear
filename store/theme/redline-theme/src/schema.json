@@ -1,0 +1,62 @@
+[
+  {
+    "name": "hero_video_url",
+    "type": "string",
+    "default": "{{u:loops/hero-outdoor-trucks.mp4}}",
+    "description": "Hero video, desktop (mp4, 16:9, loop, no sound)"
+  },
+  {
+    "name": "hero_video_mobile_url",
+    "type": "string",
+    "default": "",
+    "description": "Hero video, mobile (mp4, 9:16). Empty = use the main hero video"
+  },
+  {
+    "name": "hero_poster_url",
+    "type": "string",
+    "default": "{{u:posters/hero-outdoor-trucks.webp}}",
+    "description": "Hero poster / fallback image, desktop"
+  },
+  {
+    "name": "hero_poster_mobile_url",
+    "type": "string",
+    "default": "{{u:posters/hero-outdoor-trucks.webp}}",
+    "description": "Hero poster / fallback image, mobile"
+  },
+  {
+    "name": "unboxing_video_url",
+    "type": "string",
+    "default": "{{u:gallery/unboxing-package-opened.mp4}}",
+    "description": "Unboxing video (mp4), optional"
+  },
+  {
+    "name": "whatsapp_number",
+    "type": "string",
+    "default": "201129236728",
+    "description": "WhatsApp number (international, no +)"
+  },
+  {
+    "name": "show_payment_icons",
+    "type": "checkbox",
+    "default": false,
+    "description": "Show payment icons in the footer"
+  },
+  {
+    "name": "fit_height",
+    "type": "string",
+    "default": "",
+    "description": "Model height in cm (empty hides the fit line)"
+  },
+  {
+    "name": "fit_weight",
+    "type": "string",
+    "default": "",
+    "description": "Model weight in kg"
+  },
+  {
+    "name": "fit_size",
+    "type": "string",
+    "default": "",
+    "description": "Size the model wears"
+  }
+]

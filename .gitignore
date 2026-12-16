@@ -23,3 +23,12 @@ store/brand/assets/video/source/
 
 # Video still masters (png, large); the web exports are committed
 store/brand/assets/video/stills-master/
+
+# Theme dev tool state: CLI preview token, tunnel url/pid, build output, packages
+store/theme/redline-theme/.cli-tokens.json
+store/theme/redline-theme/.tunnel-url
+store/theme/redline-theme/.tunnel-pid
+store/theme/redline-theme/.auth-ready
+store/theme/redline-theme/node_modules/
+store/theme/redline-theme/theme/
+store/theme/redline-theme/dist/

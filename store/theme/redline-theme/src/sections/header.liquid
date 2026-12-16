@@ -1,0 +1,79 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<script>(function(){try{var m=document.cookie.match(/(?:^|; )lang=(ar|en)/),l=m?m[1]:(localStorage.getItem('rl-lang')||'ar'),h=document.documentElement;h.setAttribute('lang',l);h.setAttribute('dir',l==='en'?'ltr':'rtl');}catch(e){}})();</script>
+{% assign rl_logo = logo | default: 'https://files.easy-orders.net/1796760506165248157.png' %}
+<div class="rl-top" id="rl-top">
+  <div class="rl-ann" role="region" {{ta:nav.announcement_aria}}>
+    <ul class="rl-ann__list" data-rl-ann>
+      <li class="rl-ann__item is-on">{{t:announcement.0}}</li>
+      <li class="rl-ann__item">{{t:announcement.1}}</li>
+      <li class="rl-ann__item">{{t:announcement.2}}</li>
+      <li class="rl-ann__item">{{t:announcement.3}}</li>
+    </ul>
+  </div>
+  <header id="eo-header" class="rl-header">
+    <div class="rl-header__in">
+      <div class="rl-header__start">
+        <button type="button" id="eo-menu-btn" class="rl-icon-btn rl-menu-btn" aria-expanded="false" aria-controls="eo-mobile-menu" {{ta:nav.menu}}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+        <nav class="rl-nav" {{ta:nav.menu}}>
+          {% for cat in categories %}
+            {% assign cslug = cat.url | split: '/' | last %}
+            <a class="rl-nav__link" href="{{ cat.url }}" data-cat="{{ cslug }}">{{ cat.name }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+      <a class="rl-logo" href="/" aria-label="{{ store_name | default: 'RED Line' }}">
+        <img src="{{ rl_logo }}" alt="{{ store_name | default: 'RED Line' }}" width="132" height="36" decoding="async" fetchpriority="high">
+      </a>
+      <div class="rl-header__end">
+        <button type="button" class="rl-lang" data-rl-lang-btn {{ta:lang.switch_aria}}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+          <span>{{t:lang.switch_to_label}}</span>
+        </button>
+        <a href="/search" class="rl-icon-btn search-btn" {{ta:nav.search}}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        </a>
+        {% if is_register_active %}
+        <button type="button" id="header-register" class="rl-icon-btn register-btn" onclick="this.dispatchEvent(new CustomEvent('register-click',{bubbles:true}))" {{ta:nav.account}}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
+        </button>
+        {% endif %}
+        <button type="button" class="rl-icon-btn cart-btn" onclick="this.dispatchEvent(new CustomEvent('cart-click',{bubbles:true}))" {{ta:nav.cart}}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span id="header-cart-count" class="rl-badge" hidden>{{ cart_count }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+</div>
+<div class="rl-top-spacer" aria-hidden="true"></div>
+
+<div id="eo-mobile-overlay" class="rl-overlay" hidden></div>
+<aside id="eo-mobile-menu" class="rl-drawer" aria-hidden="true" {{ta:nav.menu}}>
+  <div class="rl-drawer__head">
+    <img src="{{ rl_logo }}" alt="" width="110" height="30" loading="lazy">
+    <button type="button" id="eo-mobile-close" class="rl-icon-btn" {{ta:cart.close}}>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="rl-drawer__nav">
+    <a href="/" class="rl-drawer__link">{{t:nav.home}}</a>
+    {% for cat in categories %}
+      {% assign cslug = cat.url | split: '/' | last %}
+      <a href="{{ cat.url }}" class="rl-drawer__link" data-cat="{{ cslug }}">{{ cat.name }}</a>
+      {% for child in cat.children %}
+        {% assign chslug = child.url | split: '/' | last %}
+        <a href="{{ child.url }}" class="rl-drawer__link rl-drawer__link--sub" data-cat="{{ chslug }}">{{ child.name }}</a>
+      {% endfor %}
+    {% endfor %}
+    <a href="/search" class="rl-drawer__link">{{t:nav.search}}</a>
+  </nav>
+  <div class="rl-drawer__foot">
+    <button type="button" class="rl-lang rl-lang--drawer" data-rl-lang-btn {{ta:lang.switch_aria}}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+      <span>{{t:lang.switch_to_label}}</span>
+    </button>
+    <a class="rl-drawer__wa" href="https://wa.me/2{{ar:contact.phone}}" rel="noopener" target="_blank">{{t:footer.whatsapp_label}} <bdi dir="ltr">{{ar:contact.phone}}</bdi></a>
+  </div>
+</aside>

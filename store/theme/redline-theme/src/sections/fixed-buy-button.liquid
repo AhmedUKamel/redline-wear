@@ -1,0 +1,13 @@
+<div class="rl-buybar" data-rl-buybar>
+  {% if thumb %}<img class="rl-buybar__img" src="{{ thumb }}" alt="" width="48" height="60">{% endif %}
+  <div class="rl-buybar__info"><strong data-pname-bar>{{ product_name }}</strong>
+    <span class="rl-price"><bdi>{% if sale_price and sale_price < price %}{{ sale_price }}{% else %}{{ price }}{% endif %}</bdi> <span class="rl-cur">{{ currency }}</span></span></div>
+  {% unless hide_quantity %}
+  <div class="rl-qty">
+    <button type="button" aria-label="-" onclick="this.dispatchEvent(new CustomEvent('decrement-quantity',{bubbles:true}))">&minus;</button>
+    <span>{{ quantity }}</span>
+    <button type="button" aria-label="+" {% if increase_disabled %}disabled{% endif %} onclick="this.dispatchEvent(new CustomEvent('increment-quantity',{bubbles:true}))">+</button>
+  </div>
+  {% endunless %}
+  <button type="button" class="rl-btn rl-btn--red rl-buybar__btn" {% if disabled %}disabled{% endif %} onclick="event.preventDefault();this.dispatchEvent(new CustomEvent('buy-now',{bubbles:true}))">{{ buy_now_text }}</button>
+</div>

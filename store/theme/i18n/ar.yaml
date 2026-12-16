@@ -18,6 +18,10 @@ nav:
   search: "بحث"
   cart: "السلة"                          # NEW
   menu: "القائمة"                        # NEW
+  announcement_aria: "القسم الإعلاني"
+  account: "حسابي"
+  prev: "السابق"
+  next: "التالي"
   home: "الرئيسية"                       # NEW
   tracksuits: "أطقم ميلتون كاملة"
   hoodies: "هوديز ميلتون"
@@ -47,6 +51,16 @@ home:
   new_arrivals: "وصل حديثًا"
   winter_collection: "تشكيلة الشتاء"
   shop: "تسوّق"
+  suits_banner:
+    kicker: "الأطقم الكاملة"
+    headline: "الطقم الكامل أوفر"
+    sub: "وفّر لحد 340 ج.م عن شراء القطع منفصلة."
+    cta: "شوف الأطقم"
+  fabric_banner:
+    kicker: "الخامة"
+    headline: "ميلتون تقيل، مبطّن من جوه"
+    sub: "دافي ومش بيوبّر."
+    cta: "اكتشف الخامة"
   featured_banner: "اكتشف منتجات مختارة بعناية لإطلالة أنيقة وراحة كل يوم."
   saving_line: "وفّر {amount} ج.م"       # NEW (amount placeholder filled from live prices)
   fabric_banner_alt: "خامة ميلتون تقيلة مبطّنة من جوه — دافية ومش بتوبّر"
@@ -142,6 +156,8 @@ policies:
 footer:
   shop_title: "تسوّق"
   help_title: "روابط مهمة"
+  shipping_policy: "سياسة الشحن"
+  return_policy: "سياسة الاستبدال والاسترجاع"
   contact_title: "تواصل معنا"
   email_label: "البريد الإلكتروني"
   phone_label: "الهاتف"

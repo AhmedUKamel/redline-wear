@@ -1,0 +1,56 @@
+<footer class="rl-footer">
+  <div class="rl-wrap">
+    <div class="rl-footer__top">
+      <div class="rl-footer__brand">
+        <img class="rl-footer__logo" src="{{ logo | default: 'https://files.easy-orders.net/1796760506165248157.png' }}" alt="{{ store_name }}" width="150" height="40" loading="lazy">
+      </div>
+      {% if categories.size > 0 %}
+      <nav class="rl-footer__col" {{ta:footer.shop_title}}>
+        <h4 class="rl-footer__h">{{t:footer.shop_title}}</h4>
+        <ul>{% for c in categories %}<li><a href="/collections/{{ c.slug }}" data-cat="{{ c.slug }}">{{ c.name }}</a></li>{% endfor %}</ul>
+      </nav>
+      {% else %}
+      <nav class="rl-footer__col" {{ta:footer.shop_title}}>
+        <h4 class="rl-footer__h">{{t:footer.shop_title}}</h4>
+        <ul>
+          <li><a href="/collections/melton-tracksuits" data-cat="melton-tracksuits">أطقم ميلتون كاملة</a></li>
+          <li><a href="/collections/melton-hoodies" data-cat="melton-hoodies">هوديز ميلتون</a></li>
+          <li><a href="/collections/melton-sweatpants" data-cat="melton-sweatpants">سويت بانتس ميلتون</a></li>
+        </ul>
+      </nav>
+      {% endif %}
+      {% if pages.size > 0 %}
+      <nav class="rl-footer__col" {{ta:footer.help_title}}>
+        <h4 class="rl-footer__h">{{t:footer.help_title}}</h4>
+        <ul>{% for p in pages %}<li><a href="/pages/{{ p.slug }}">{{ p.title }}</a></li>{% endfor %}</ul>
+      </nav>
+      {% else %}
+      <nav class="rl-footer__col" {{ta:footer.help_title}}>
+        <h4 class="rl-footer__h">{{t:footer.help_title}}</h4>
+        <ul>
+          <li><a href="/pages/shipping-policy">{{t:footer.shipping_policy}}</a></li>
+          <li><a href="/pages/exchange-return-policy">{{t:footer.return_policy}}</a></li>
+        </ul>
+      </nav>
+      {% endif %}
+      <div class="rl-footer__col">
+        <h4 class="rl-footer__h">{{t:footer.contact_title}}</h4>
+        <ul class="rl-footer__contact">
+          {% if phone %}<li><a href="tel:{{ phone }}" dir="ltr">{{ phone }}</a></li>{% endif %}
+          <li><a href="https://wa.me/{{ theme_data.whatsapp_number | default: '201129236728' }}" target="_blank" rel="noopener">{{t:footer.whatsapp_label}}</a></li>
+          {% if email %}<li><a href="mailto:{{ email }}" dir="ltr">{{ email }}</a></li>{% endif %}
+          {% if address %}<li>{{ address }}</li>{% endif %}
+        </ul>
+        <ul class="rl-social">
+          {% for s in social %}{% assign sk = s.url | append: ' ' | append: s.type | append: ' ' | append: s.label | append: ' ' | append: s.icon | downcase %}{% unless sk contains 'twitter' or sk contains 'x.com' or sk contains 'linkedin' or sk contains 'youtube' or sk contains 'whatsapp' or sk contains 'wa.me' %}<li><a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label | default: s.type }}"><span class="rl-social__ic" style="-webkit-mask-image:url({{ s.icon }});mask-image:url({{ s.icon }})"></span></a></li>{% endunless %}{% endfor %}
+          <li><a href="https://wa.me/{{ theme_data.whatsapp_number | default: '201129236728' }}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.5-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600-.3.400c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400Z"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rl-footer__bottom">
+      <p>{{t:footer.copyright}}</p>
+      {% if show_powered %}<p class="rl-footer__pw">{{t:footer.powered_by}} EasyOrders</p>{% endif %}
+      {% if theme_data.show_payment_icons and payment_img %}<img src="{{ payment_img }}" alt="" loading="lazy" height="24">{% endif %}
+    </div>
+  </div>
+</footer>

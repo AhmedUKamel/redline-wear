@@ -1,0 +1,15 @@
+<section class="rl-sec rl-wrap rl-invoice">
+  <h1 class="rl-h2">{{ t_order | default: 'Order' }}</h1>
+  {% if order %}
+  <dl class="rl-invoice__meta">
+    <dt>{{ t_date | default: '' }}</dt><dd>{{ order.created_at }}</dd>
+    <dt>{{ t_name | default: '' }}</dt><dd>{{ order.full_name }}</dd>
+    <dt>{{ t_phone | default: '' }}</dt><dd dir="ltr">{{ order.phone }}</dd>
+    <dt>{{ t_address | default: '' }}</dt><dd>{{ order.address }}</dd>
+    <dt>{{ t_status | default: '' }}</dt><dd>{{ order.status_label }}</dd>
+  </dl>
+  <ul class="rl-invoice__items">{% for it in order.cart_items %}<li>{{ it.name | default: it.product_name }} <span>x{{ it.quantity }}</span></li>{% endfor %}</ul>
+  <dl class="rl-invoice__tot"><dt>{{ t_shipping | default: '' }}</dt><dd><bdi>{{ order.shipping_cost }}</bdi> {{ currency }}</dd><dt>{{ t_total | default: '' }}</dt><dd><strong><bdi>{{ order.total_cost }}</bdi> {{ currency }}</strong></dd></dl>
+  {% endif %}
+  {% if tracking_link %}<button type="button" class="rl-btn rl-btn--ghost" onclick="this.dispatchEvent(new CustomEvent('copy-tracking-link',{bubbles:true,detail:{link:'{{ tracking_link }}'}}))">{{ t_copy_link | default: 'Copy' }}</button>{% endif %}
+</section>

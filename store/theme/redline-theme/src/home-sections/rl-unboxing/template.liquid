@@ -1,0 +1,14 @@
+<section class="rl-sec rl-unbox">
+  <div class="rl-wrap rl-unbox__grid">
+    {% assign uv = section_data.video_url | default: theme_data.unboxing_video_url | default: '{{u:gallery/unboxing-package-opened.mp4}}' %}
+    {% if uv != blank %}<div class="rl-unbox__media"><video autoplay muted loop playsinline preload="none" data-rl-video data-src="{{ uv }}" data-src-m="{{ uv }}" poster="{{ section_data.poster_url | default: '{{u:posters/unboxing-package-opened.webp}}' }}" aria-hidden="true"></video></div>{% endif %}
+    <div class="rl-unbox__copy">
+      <h2 class="rl-h2">{{t:home.unboxing.title}}</h2>
+      <ol class="rl-unbox__list">
+        <li><strong>{{t:home.unboxing.item_piece_title}}</strong><p>{{t:home.unboxing.item_piece_text}}</p></li>
+        <li><strong>{{t:home.unboxing.item_tag_title}}</strong><p>{{t:home.unboxing.item_tag_text}}</p></li>
+        <li><strong>{{t:home.unboxing.item_inspect_title}}</strong><p>{{t:home.unboxing.item_inspect_text}}</p></li>
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+<div class="rl-acc" data-rl-acc>
+  {% if description and description != "" %}
+  <details class="rl-acc__item" open><summary>{{ description_label | default: 'Description' }}</summary>
+    <div class="rl-acc__body product_description"><div class="ql-editor" data-desc-ar>{{ description | raw }}</div><div class="ql-editor" data-desc-en-body hidden></div></div></details>
+  {% endif %}
+  {% if product_theme_data.desc and product_theme_data.desc.size > 0 %}{% for d in product_theme_data.desc %}
+  <details class="rl-acc__item"><summary>{{ d.title_headline }}</summary><div class="rl-acc__body"><p>{{ d.title_desc }}</p></div></details>
+  {% endfor %}{% endif %}
+  <details class="rl-acc__item"><summary>{{t:product.accordion_fabric}}</summary><div class="rl-acc__body"><p>{{t:product.fabric_text}}</p></div></details>
+  {% if policies and policies.size > 0 %}{% for p in policies %}
+  <details class="rl-acc__item"><summary>{{ p.title }}</summary><div class="rl-acc__body">{{ p.content | raw }}</div></details>
+  {% endfor %}{% endif %}
+</div>

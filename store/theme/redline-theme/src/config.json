@@ -1,0 +1,91 @@
+{
+  "footer": {
+    "logo": "",
+    "pages": [
+      {
+        "id": "ADD_PAGE_ID_HERE"
+      }
+    ],
+    "social": [
+      {
+        "url": "https://facebook.com",
+        "type": "facebook"
+      },
+      {
+        "url": "https://facebook.com",
+        "type": "instagram"
+      },
+      {
+        "url": "https://facebook.com",
+        "type": "twitter"
+      },
+      {
+        "url": "https://facebook.com",
+        "type": "linkedin"
+      },
+      {
+        "url": "https://facebook.com",
+        "type": "tiktok"
+      },
+      {
+        "url": "https://facebook.com",
+        "type": "youtube"
+      }
+    ],
+    "categories": [
+      {
+        "id": "ADD_CATEGORY_ID_HERE"
+      }
+    ],
+    "payment_img": "https://easyorders.fra1.digitaloceanspaces.com/1773958283329740254payment_icons.svg",
+    "is_use_config": true
+  },
+  "header": {
+    "logo": "",
+    "links": [
+      {
+        "id": "ADD_CATEGORY_ID_HERE",
+        "type": "category"
+      },
+      {
+        "id": "ADD_PAGE_ID_HERE",
+        "type": "page"
+      }
+    ],
+    "is_use_config": true
+  },
+  "palette": {
+    "hd_bg": "#111111",
+    "hd_text": "#FFFFFF",
+    "ann_bg": "#111111",
+    "ann_text": "#FFFFFF",
+    "ft_bg": "#111111",
+    "ft_text": "#FFFFFF",
+    "buy_btn_bg": "#DC2626",
+    "buy_btn_text": "#FFFFFF",
+    "buy_btn_border": "#DC2626",
+    "crt_btn_bg": "#111111",
+    "crt_btn_text": "#FFFFFF",
+    "crt_btn_border": "#111111",
+    "product_name_text": "#111111",
+    "product_price_text": "#111111",
+    "product_sale_price_text": "#DC2626",
+    "body_bg": "#FFFFFF",
+    "body_text": "#111111",
+    "input_border": "#E5E5E5",
+    "input_bg": "#FFFFFF",
+    "input_text": "#111111",
+    "checkout_form_bg": "#F5F5F4",
+    "checkout_heading_text": "#111111"
+  },
+  "announcement_bar": {
+    "text": [
+      "شحن مجاني للطلبات فوق 1,500 ج.م",
+      "المعاينة قبل الدفع",
+      "الدفع عند الاستلام",
+      "استبدال مجاني خلال 14 يوم"
+    ],
+    "type": "marquee",
+    "is_use_config": true
+  }
+}

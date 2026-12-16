@@ -1,0 +1,11 @@
+<section class="rl-sec rl-reviews rl-wrap">
+  <h2 class="rl-h2">{{t:reviews.heading}}</h2>
+  {% if reviews_count > 0 %}<p class="rl-reviews__sum"><bdi>{{ average_rating_display }}</bdi> / 5 &middot; <bdi>{{ reviews_count }}</bdi> {{t:reviews.count_word}}</p>{% endif %}
+  {% if reviews.size > 0 %}
+  <ul class="rl-reviews__list">{% for r in reviews %}
+    <li class="rl-review"><div class="rl-review__h"><strong>{% if r.user_name != blank %}{{ r.user_name }}{% else %}{{t:reviews.anonymous}}{% endif %}</strong><span class="rl-review__r"><bdi>{{ r.rating }}</bdi>/5</span></div>
+    <p>{{ r.comment }}</p>{% if r.image %}<img src="{{ r.image }}" alt="" loading="lazy" width="120" height="120">{% endif %}</li>
+  {% endfor %}</ul>
+  {% else %}<p class="rl-muted">{{t:reviews.empty}}</p>{% endif %}
+  <button type="button" class="rl-btn rl-btn--ghost" onclick="this.dispatchEvent(new CustomEvent('review-open',{bubbles:true}))">{{t:reviews.share_cta}}</button>
+</section>

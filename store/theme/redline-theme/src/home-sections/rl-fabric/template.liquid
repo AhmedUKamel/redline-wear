@@ -1,0 +1,19 @@
+<section class="rl-sec rl-fabric">
+  <div class="rl-wrap">
+    <div class="rl-banner rl-banner--fabric" data-fade>
+      <video class="rl-banner__media" autoplay muted loop playsinline preload="none" poster="{{ section_data.poster | default: '{{u:posters/fabric-fleece-inside.webp}}' }}" data-rl-video data-src="{{ section_data.video | default: '{{u:loops/fabric-fleece-inside.mp4}}' }}" aria-hidden="true"></video>
+      <div class="rl-banner__shade" aria-hidden="true"></div>
+      <div class="rl-banner__copy">
+        <p class="rl-banner__kicker">{{t:home.fabric_banner.kicker}}</p>
+        <h2 class="rl-banner__h">{{t:home.fabric_banner.headline}}</h2>
+        <p class="rl-banner__p">{{t:home.fabric_banner.sub}}</p>
+        <a class="rl-btn rl-btn--red" href="/collections/melton-hoodies"><span>{{t:home.fabric_banner.cta}}</span></a>
+      </div>
+    </div>
+    <ul class="rl-fabric__calls">
+      <li><span class="rl-num">01</span><strong>{{t:home.fabric.callout_heavy_title}}</strong><p>{{t:home.fabric.callout_heavy_text}}</p></li>
+      <li><span class="rl-num">02</span><strong>{{t:home.fabric.callout_lined_title}}</strong><p>{{t:home.fabric.callout_lined_text}}</p></li>
+      <li><span class="rl-num">03</span><strong>{{t:home.fabric.callout_pilling_title}}</strong><p>{{t:home.fabric.callout_pilling_text}}</p></li>
+    </ul>
+  </div>
+</section>

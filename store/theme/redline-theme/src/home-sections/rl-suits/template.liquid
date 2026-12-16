@@ -1,0 +1,15 @@
+<section class="rl-sec rl-suits">
+  <div class="rl-wrap">
+    <div class="rl-banner" data-fade>
+      <video class="rl-banner__media" autoplay muted loop playsinline preload="none" poster="{{ section_data.poster | default: '{{u:posters/crewneck-lookbook-off-white.webp}}' }}" data-rl-video data-src="{{ section_data.video | default: '{{u:loops/crewneck-lookbook-off-white.mp4}}' }}" aria-hidden="true"></video>
+      <div class="rl-banner__shade" aria-hidden="true"></div>
+      <div class="rl-banner__copy">
+        <p class="rl-banner__kicker">{{t:home.suits_banner.kicker}}</p>
+        <h2 class="rl-banner__h">{{t:home.suits_banner.headline}}</h2>
+        <p class="rl-banner__p">{{t:home.suits_banner.sub}}</p>
+        <a class="rl-btn rl-btn--red" href="/collections/melton-tracksuits"><span>{{t:home.suits_banner.cta}}</span></a>
+      </div>
+    </div>
+    <div class="rl-grid rl-grid--2" data-rl-hydrate data-slugs="{{ section_data.slugs | default: 'melton-oversized-hoodie-tracksuit,melton-crewneck-sweatshirt-tracksuit' }}" data-saving="1"></div>
+  </div>
+</section>
