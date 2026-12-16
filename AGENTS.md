@@ -58,6 +58,7 @@ shipping) is done from here.
 - `scripts/size-charts.sh`: rebuilds the 3 size-chart images (1200x1200 webp) from `store/catalog/size-charts/size-charts.yaml`, the single source for the size tables.
 - `scripts/fabric-media.sh`: rebuilds the fabric detail images (`store/catalog/fabric-details/images/`) and the fabric banner from the owner's photos in `store/brand/assets/fabric/source/`.
 - `scripts/orders-to-speedaf.py`: fills the Speedaf bulk-waybill template (`store/operations/speedaf/template.xlsx`, gitignored) with orders read by number from the Public API (GET only); settings, assumed weights and the governorate → Speedaf city table in `store/operations/speedaf/speedaf.yaml`. Output and state in `exports/` (gitignored, customer data).
+- `scripts/env.sh`: safe `.env` loader (`source scripts/env.sh`): reads values as text, prints nothing, strips a `Bearer ` prefix from `EASYORDERS_DASHBOARD_TOKEN`.
 - `scripts/hero-slides.sh`: rebuilds the homepage hero slides (1920x840 desktop, 900x1400 mobile) from product photos via headless Chromium; Cairo font files in `store/brand/assets/fonts/`.
 
 ## Store configuration (`store/`): local first, then sync
@@ -186,7 +187,7 @@ Endpoints:
 ## Commands
 Always load the secrets first, inside this directory:
 ```bash
-cd /home/warriorduck/Work/ClaudeCode/RedLine && set -a && source .env && set +a
+cd /home/warriorduck/Work/ClaudeCode/RedLine && source scripts/env.sh   # never `source .env` directly: a value with a space (e.g. "Bearer …") runs as a command and prints it
 ```
 
 Cloudflare:
@@ -590,3 +591,5 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   Step G1: `scripts/orders-to-speedaf.py` + `store/operations/speedaf/speedaf.yaml`; template copied to
   `store/operations/speedaf/template.xlsx` (gitignored; the original is still in the repo root); sample from test orders #1–#3
   opens in LibreOffice with headers, values and dropdowns intact; area matching checked on 10 sample addresses. Decisions D71–D74.
+- 2026-12-16: Added `scripts/env.sh` and switched the Commands section to it: `source .env` broke on the dashboard token's
+  `Bearer ` prefix and printed the value. The owner keeps the current token (no rotation).
