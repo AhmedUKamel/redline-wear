@@ -1,0 +1,204 @@
+# Cut list for the web video set (WI-36). Built by scripts/video-media.sh; sources in source/ are never modified.
+# Times are seconds in the source file. Sources are 1080x1920 portrait H.264, 30 fps.
+# kinds: loop (hero/category/detail, 6-10 s, <=2.5 MB), gallery (10-15 s, <=4 MB), poster (webp, <=100 KB, first frame of a video),
+#        still (4:5 1080x1350 webp q82 + png master in stills-master/).
+# loop: xfade = seconds of cross-dissolve that blends the end into the start so the loop restarts without a jump
+#       (output length = out - in - xfade).
+# still: at = time of the wanted pose; the script picks the sharpest frame within +-0.3 s. y = top of the 1080x1350 crop
+#        inside the 1080x1920 frame (default 150 = head to knees).
+# Colours (open point G-4): "black" = the dark shade in the footage. It reads as a near-black charcoal with a faint cool
+#        cast under the studio light, not the bright blue of the catalog «جنزاري» (petrol) photos, so it is assumed to be
+#        «اسود». "light-grey", "off-white" = «رمادي فاتح», «اوف وايت».
+# Not used on the site: video 2 (social only). Logo end cards are cut off in every output.
+defaults:
+  loop:    { crf: 27, max_mb: 2.5, xfade: 0.6 }
+  gallery: { crf: 27, max_mb: 4.0, xfade: 0 }
+  poster:  { max_kb: 100 }
+  still:   { y: 150, quality: 82 }
+remote_url: {}   # filled by WI-37 (hosting)
+
+videos:
+  # ---- Home ----
+  - id: hero-outdoor-trucks
+    source: redline-11.mov
+    in: 3.0
+    out: 11.0
+    kind: loop
+    output: web/loops/hero-outdoor-trucks.mp4
+    colour: off-white crewneck, light-grey pants
+    use: "Home hero loop (split layout on desktop), WI-36 #11, trucks and the walk-up to the camera"
+  - id: loop-outdoor-mosque
+    source: redline-11.mov
+    in: 27.0
+    out: 35.0
+    kind: loop
+    output: web/loops/outdoor-mosque-walk.mp4
+    colour: off-white crewneck, light-grey pants
+    use: "Spare outdoor loop (home second section or crewneck/tracksuit header), walk toward camera in front of the mosque"
+  - id: gallery-unboxing
+    source: redline-01.mov
+    in: 22.0
+    out: 33.0
+    kind: gallery
+    output: web/gallery/unboxing-package-opened.mp4
+    colour: off-white hoodie, light-grey pants
+    use: "Home section «اللي هيوصلك»: package on the table, bag opened, hoodie and pants laid out"
+  # ---- Hoodies ----
+  - id: loop-hoodies-lookbook
+    source: redline-07.mov
+    in: 3.0
+    out: 13.0
+    kind: loop
+    output: web/loops/hoodies-lookbook.mp4
+    colour: black, light-grey, off-white hoodies (orange light)
+    use: "Hoodies category header loop and home hoodies lookbook section"
+  - id: gallery-hoodies-colours
+    source: redline-06.mov
+    in: 0.0
+    out: 10.5
+    kind: gallery
+    output: web/gallery/hoodies-three-colours-split.mp4
+    colour: off-white / black / light-grey hoodie, black pants (split screen)
+    use: "Hoodie product gallery video (colours side by side)"
+  # ---- Hoodie tracksuit ----
+  - id: gallery-tracksuit-seated
+    source: redline-04.mov
+    in: 10.0
+    out: 21.0
+    kind: gallery
+    output: web/gallery/hoodie-tracksuit-light-grey-seated.mp4
+    colour: light-grey hoodie tracksuit
+    use: "Hoodie-tracksuit gallery video: seated, pocket and drawstring close-ups, hood"
+  - id: gallery-tracksuit-dressing
+    source: redline-05.mov
+    in: 4.0
+    out: 14.5
+    kind: gallery
+    output: web/gallery/hoodie-tracksuit-light-grey-turn.mp4
+    colour: light-grey hoodie tracksuit
+    use: "Hoodie-tracksuit gallery video or category header (blue light), ends before the logo card"
+  # ---- Crewneck ----
+  - id: gallery-crewneck-lookbook
+    source: redline-08.mov
+    in: 5.0
+    out: 18.0
+    kind: gallery
+    output: web/gallery/crewneck-lookbook-black-light-grey.mp4
+    colour: black, light-grey crewneck (red light)
+    use: "Crewneck gallery video (lookbook walk and turns)"
+  - id: loop-crewneck-white
+    source: redline-08.mov
+    in: 24.5
+    out: 34.2
+    kind: loop
+    output: web/loops/crewneck-lookbook-off-white.mp4
+    colour: off-white crewneck, black pants (red light)
+    use: "Crewneck category header loop"
+  - id: gallery-crewneck-colours
+    source: redline-12.mov
+    in: 0.0
+    out: 9.8
+    kind: gallery
+    output: web/gallery/crewneck-three-colours-split.mp4
+    colour: off-white / light-grey / black crewneck (split screen)
+    use: "Crewneck product gallery video (colours side by side); ends before the fade to black"
+  # ---- Fabric / detail ----
+  - id: loop-detail-hoodie-black
+    source: redline-09.mov
+    in: 0.0
+    out: 8.0
+    kind: loop
+    output: web/loops/detail-hoodie-black-pocket-cuff.mp4
+    colour: black hoodie and pants
+    use: "Fabric/detail loop: pocket, drawstring, cuff, pants pocket"
+  - id: loop-detail-hoodie-off-white
+    source: redline-09.mov
+    in: 19.0
+    out: 27.0
+    kind: loop
+    output: web/loops/detail-hoodie-off-white.mp4
+    colour: off-white hoodie, black pants
+    use: "Fabric/detail loop (second colour): front, pocket, pants"
+  - id: loop-detail-crewneck
+    source: redline-10.mov
+    in: 0.0
+    out: 8.5
+    kind: loop
+    output: web/loops/detail-crewneck-black-light-grey.mp4
+    colour: black and light-grey crewneck
+    use: "Detail loop: hem, drawstring, cuff"
+  - id: loop-detail-crewneck-white
+    source: redline-10.mov
+    in: 9.5
+    out: 16.5
+    kind: loop
+    output: web/loops/detail-crewneck-off-white.mp4
+    colour: off-white crewneck, black pants
+    use: "Detail loop: hem, drawstring, pants pocket"
+  - id: loop-fabric-inside
+    source: redline-03.mov
+    in: 12.0
+    out: 18.0
+    kind: loop
+    output: web/loops/fabric-fleece-inside.mp4
+    colour: black and off-white hoodie
+    use: "Fabric section: inside-fleece close-up of the off-white hoodie, hood close-ups (no sound)"
+
+posters:
+  - { of: hero-outdoor-trucks,         output: web/posters/hero-outdoor-trucks.webp }
+  - { of: loop-outdoor-mosque,         output: web/posters/outdoor-mosque-walk.webp }
+  - { of: gallery-unboxing,            output: web/posters/unboxing-package-opened.webp }
+  - { of: loop-hoodies-lookbook,       output: web/posters/hoodies-lookbook.webp }
+  - { of: gallery-hoodies-colours,     output: web/posters/hoodies-three-colours-split.webp }
+  - { of: gallery-tracksuit-seated,    output: web/posters/hoodie-tracksuit-light-grey-seated.webp }
+  - { of: gallery-tracksuit-dressing,  output: web/posters/hoodie-tracksuit-light-grey-turn.webp }
+  - { of: gallery-crewneck-lookbook,   output: web/posters/crewneck-lookbook-black-light-grey.webp }
+  - { of: loop-crewneck-white,         output: web/posters/crewneck-lookbook-off-white.webp }
+  - { of: gallery-crewneck-colours,    output: web/posters/crewneck-three-colours-split.webp }
+  - { of: loop-detail-hoodie-black,    output: web/posters/detail-hoodie-black-pocket-cuff.webp }
+  - { of: loop-detail-hoodie-off-white, output: web/posters/detail-hoodie-off-white.webp }
+  - { of: loop-detail-crewneck,        output: web/posters/detail-crewneck-black-light-grey.webp }
+  - { of: loop-detail-crewneck-white,  output: web/posters/detail-crewneck-off-white.webp }
+  - { of: loop-fabric-inside,          output: web/posters/fabric-fleece-inside.webp }
+
+stills:
+  # video 7: hoodie lookbook
+  - { name: hoodie-black-front,            source: redline-07.mov, at: 5.3,  colour: black,      use: "hoodie PDP / category tile" }
+  - { name: hoodie-black-side,             source: redline-07.mov, at: 2.2,  colour: black,      use: "hoodie PDP model shot" }
+  - { name: hoodie-black-back,             source: redline-07.mov, at: 3.2,  colour: black,      use: "hoodie PDP back shot" }
+  - { name: hoodie-light-grey-front,       source: redline-07.mov, at: 9.4,  colour: light-grey, use: "hoodie PDP model shot" }
+  - { name: hoodie-light-grey-back,        source: redline-07.mov, at: 8.2,  colour: light-grey, use: "hoodie PDP back shot" }
+  - { name: hoodie-light-grey-side,        source: redline-07.mov, at: 10.2, colour: light-grey, use: "hoodie PDP side shot" }
+  - { name: hoodie-off-white-front,        source: redline-07.mov, at: 11.2, colour: off-white,  use: "hoodie PDP model shot" }
+  - { name: hoodie-off-white-side,         source: redline-07.mov, at: 12.2, colour: off-white,  use: "hoodie PDP side shot" }
+  - { name: hoodie-off-white-back,         source: redline-09.mov, at: 24.5, y: 0, colour: off-white, use: "hoodie PDP back shot (close, from detail video)" }
+  # video 8: crewneck lookbook
+  - { name: crewneck-black-front,          source: redline-08.mov, at: 7.5,  colour: black,      use: "crewneck PDP model shot" }
+  - { name: crewneck-black-side,           source: redline-08.mov, at: 3.3,  colour: black,      use: "crewneck PDP side shot" }
+  - { name: crewneck-black-back,           source: redline-08.mov, at: 4.5,  colour: black,      use: "crewneck PDP back shot" }
+  - { name: crewneck-light-grey-front,     source: redline-08.mov, at: 12.2, colour: light-grey, use: "crewneck PDP model shot" }
+  - { name: crewneck-light-grey-back,      source: redline-08.mov, at: 13.3, colour: light-grey, use: "crewneck PDP back shot" }
+  - { name: crewneck-light-grey-side,      source: redline-08.mov, at: 11.3, colour: light-grey, use: "crewneck PDP side shot" }
+  - { name: crewneck-off-white-front,      source: redline-08.mov, at: 33.5, colour: off-white,  use: "crewneck PDP model shot" }
+  - { name: crewneck-off-white-back,       source: redline-08.mov, at: 27.5, colour: off-white,  use: "crewneck PDP back shot" }
+  - { name: crewneck-off-white-side,       source: redline-08.mov, at: 24.4, colour: off-white,  use: "crewneck PDP side shot" }
+  # videos 4/5: hoodie tracksuit
+  - { name: hoodie-tracksuit-light-grey-front, source: redline-05.mov, at: 4.5, colour: light-grey, use: "hoodie tracksuit PDP / category tile" }
+  - { name: hoodie-tracksuit-light-grey-side,  source: redline-05.mov, at: 7.3, colour: light-grey, use: "hoodie tracksuit PDP side shot" }
+  - { name: hoodie-tracksuit-light-grey-back,  source: redline-05.mov, at: 8.4, colour: light-grey, use: "hoodie tracksuit PDP back shot" }
+  - { name: hoodie-tracksuit-light-grey-seated, source: redline-04.mov, at: 6.0, y: 380, colour: light-grey, use: "suits section, seated mood shot" }
+  # video 11: outdoor film
+  - { name: crewneck-off-white-outdoor-trucks, source: redline-11.mov, at: 4.2,  colour: off-white, use: "home hero / lifestyle, with light-grey pants" }
+  - { name: crewneck-off-white-outdoor-closeup, source: redline-11.mov, at: 12.3, y: 300, colour: off-white, use: "lifestyle close-up" }
+  - { name: crewneck-off-white-outdoor-mosque, source: redline-11.mov, at: 37.0, colour: off-white, use: "lifestyle, front, with light-grey pants" }
+  - { name: pants-light-grey-outdoor-detail,   source: redline-11.mov, at: 33.0, y: 300, colour: light-grey, use: "pants detail: drawstring and waist" }
+  # details from 9 / 10
+  - { name: detail-hoodie-black-pocket,        source: redline-09.mov, at: 5.2,  y: 250, colour: black,      use: "fabric / detail still" }
+  - { name: detail-hoodie-black-cuff,          source: redline-09.mov, at: 6.3,  y: 250, colour: black,      use: "fabric / detail still" }
+  - { name: detail-hoodie-black-drawstring,    source: redline-09.mov, at: 0.3,  y: 300, colour: black,      use: "fabric / detail still" }
+  - { name: detail-hoodie-light-grey-hood,     source: redline-09.mov, at: 17.3, y: 0,   colour: light-grey, use: "hood detail" }
+  - { name: detail-hoodie-off-white-pocket,    source: redline-09.mov, at: 26.4, y: 150, colour: off-white,  use: "fabric / detail still" }
+  - { name: detail-crewneck-black-cuff-drawstring, source: redline-10.mov, at: 3.2, y: 150, colour: black,   use: "cuff and drawstring detail" }
+  - { name: detail-crewneck-light-grey-hem,    source: redline-10.mov, at: 4.4,  y: 300, colour: light-grey, use: "crewneck hem detail" }
+  - { name: detail-crewneck-off-white-hem-drawstring, source: redline-10.mov, at: 11.5, y: 300, colour: off-white, use: "hem and drawstring detail" }
+  - { name: detail-pants-black-back-pocket,    source: redline-10.mov, at: 13.5, y: 300, colour: black,      use: "pants back-pocket detail" }

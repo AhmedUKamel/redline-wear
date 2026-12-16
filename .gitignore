@@ -20,3 +20,6 @@ store/operations/speedaf/template.xlsx
 
 # Video sources from the 2026-12-14 shoot (430 MB); masters stay on the owner disk
 store/brand/assets/video/source/
+
+# Video still masters (png, large); the web exports are committed
+store/brand/assets/video/stills-master/

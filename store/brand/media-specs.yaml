@@ -10,7 +10,11 @@ logo:        { format: [svg, png], png_width_px: 512, background: transparent, m
 favicon:     { sizes_px: [16, 32, 180], format: png }
 social_share: { size_px: [1200, 630], format: jpg }
 product_image: { size_px: [1200, 1200], ratio: "1:1", min_count: 3, background: "consistent, plain" }
-product_video: { format: mp4, max_mb: 20 }
+product_video: { format: mp4, max_mb: 6 }
+video_loop:    { size_px: [720, 1280], ratio: "9:16", format: mp4, codec: "H.264 High", crf: [26, 28], fps: 30, audio: none, duration_s: [6, 10], max_mb: 2.5, faststart: true, note: "WI-36: seamless xfade loops, built by scripts/video-media.sh from store/brand/assets/video/videos.yaml" }
+video_gallery: { size_px: [720, 1280], ratio: "9:16", format: mp4, codec: "H.264 High", crf: [26, 28], fps: 30, audio: none, duration_s: [10, 15], max_mb: 4, faststart: true }
+video_poster:  { size_px: [720, 1280], ratio: "9:16", format: webp, max_kb: 100, note: "first frame of its video" }
+model_still:   { size_px: [1080, 1350], ratio: "4:5", format: webp, quality: 82, master: "png in store/brand/assets/video/stills-master/ (gitignored)" }
 trust_icon:  { size_px: [96, 96], format: png, background: transparent, color: "#DC2626", master: svg }  # shown at 26px by redline-custom.css
 category_thumb: { size_px: [600, 600], ratio: "1:1" }
 size_chart:  { size_px: [1200, 1200], ratio: "1:1", format: webp, note: "WI-23: last gallery image(s), shared by the products, built by scripts/size-charts.sh" }
