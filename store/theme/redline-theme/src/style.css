@@ -329,3 +329,7 @@ div.rl-trust:has(> .rl-trust-row),.rl-sticky-bar{display:none!important}
 .rl-grid--five>.rl-card{flex:0 0 calc((100% - 12px)/2);min-width:0}
 @media(min-width:768px){.rl-grid--five{gap:40px 24px}.rl-grid--five>.rl-card{flex-basis:calc((100% - 48px)/3)}}
 @media(min-width:1200px){.rl-grid--five>.rl-card{flex-basis:calc((100% - 96px)/5)}}
+
+/* The platform prints `body, html{direction:rtl}` from the language it saw at page load: follow the live switch instead. */
+html[dir=ltr],html[dir=ltr] body{direction:ltr!important;text-align:left!important}
+html[dir=rtl],html[dir=rtl] body{direction:rtl!important;text-align:right!important}
