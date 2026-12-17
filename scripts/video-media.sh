@@ -2,6 +2,7 @@
 # Rebuilds the web video set from store/brand/assets/video/videos.yaml (WI-36).
 # Needs: ffmpeg, ffprobe, ImageMagick (magick), python3 + PyYAML. Local only: no network, no API.
 # Reads  store/brand/assets/video/source/redline-NN.mov (gitignored, never modified)
+# kind loop-hd = 1080x1920 desktop copies (web/loops-hd/), posters may set max_kb/quality (HD posters: q85).
 # Writes store/brand/assets/video/web/{loops,gallery,posters,stills}/ and stills-master/ (png masters, gitignored).
 # Usage: scripts/video-media.sh [id-or-name ...]   (no args = everything)
 set -euo pipefail
@@ -24,9 +25,9 @@ d = yaml.safe_load(open(sys.argv[1])); df = d["defaults"]
 for v in d["videos"]:
     k = v["kind"]; c = df[k]
     print("\t".join(map(str, ["video", v["id"], k, v["source"], v["in"], v["out"], v["output"],
-          v.get("crf", c["crf"]), v.get("max_mb", c["max_mb"]), v.get("xfade", c["xfade"])])))
+          v.get("crf", c["crf"]), v.get("max_mb", c["max_mb"]), v.get("xfade", c["xfade"]), c.get("scale", "720:1280")])))
 for p in d["posters"]:
-    print("\t".join(map(str, ["poster", p["of"], p["output"], df["poster"]["max_kb"]])))
+    print("\t".join(map(str, ["poster", p["of"], p["output"], p.get("max_kb", df["poster"]["max_kb"]), p.get("quality", 80)])))
 for s in d["stills"]:
     print("\t".join(map(str, ["still", s["name"], s["source"], s["at"], s.get("y", df["still"]["y"]),
           s.get("quality", df["still"]["quality"])])))
@@ -36,10 +37,10 @@ size_bytes() { stat -c %s "$1"; }
 declare -A VOUT   # video id -> output file
 REPORT=()
 
-while IFS=$'\t' read -r kind a b c d e f g h i; do
+while IFS=$'\t' read -r kind a b c d e f g h i j; do
   case "$kind" in
   video)
-    id=$a k=$b src=$c tin=$d tout=$e out="$V/$f" crf=$g maxmb=$h xf=$i
+    id=$a k=$b src=$c tin=$d tout=$e out="$V/$f" crf=$g maxmb=$h xf=$i scl=$j
     VOUT[$id]="$out"
     want "$id" || continue
     mkdir -p "$(dirname "$out")"
@@ -48,9 +49,9 @@ while IFS=$'\t' read -r kind a b c d e f g h i; do
       # seamless loop: end of the cut dissolves into its own first xf seconds; the file restarts without a jump
       lena=$(python3 -c "print(round($dur-$xf,3))")
       off=$(python3 -c "print(round($lena-$xf,3))")
-      FC="[0:v]trim=start=$xf:end=$dur,setpts=PTS-STARTPTS[a];[0:v]trim=start=0:end=$xf,setpts=PTS-STARTPTS[b];[a][b]xfade=transition=fade:duration=$xf:offset=$off,scale=720:1280:flags=lanczos,fps=30,format=yuv420p[v]"
+      FC="[0:v]trim=start=$xf:end=$dur,setpts=PTS-STARTPTS[a];[0:v]trim=start=0:end=$xf,setpts=PTS-STARTPTS[b];[a][b]xfade=transition=fade:duration=$xf:offset=$off,scale=$scl:flags=lanczos,fps=30,format=yuv420p[v]"
     else
-      FC="[0:v]trim=start=0:end=$dur,setpts=PTS-STARTPTS,scale=720:1280:flags=lanczos,fps=30,format=yuv420p[v]"
+      FC="[0:v]trim=start=0:end=$dur,setpts=PTS-STARTPTS,scale=$scl:flags=lanczos,fps=30,format=yuv420p[v]"
     fi
     limit=$(python3 -c "print(int($maxmb*1024*1024))")
     while :; do
@@ -62,11 +63,10 @@ while IFS=$'\t' read -r kind a b c d e f g h i; do
     REPORT+=("$f crf=$crf $(python3 -c "print(round($sz/1048576,2))") MB $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$out" | cut -c1-5)s")
     ;;
   poster)
-    id=$a out="$V/$b" maxkb=$c
+    id=$a out="$V/$b" maxkb=$c q=$d
     want "$id" || [ "$ONLY" = "  " ] || continue
     mkdir -p "$(dirname "$out")"
     "${FF[@]}" -i "${VOUT[$id]}" -frames:v 1 "$WORK/poster.png"
-    q=80
     while :; do
       magick "$WORK/poster.png" -strip -quality $q -define webp:method=6 "$out"
       [ "$(size_bytes "$out")" -le $((maxkb*1024)) ] && break

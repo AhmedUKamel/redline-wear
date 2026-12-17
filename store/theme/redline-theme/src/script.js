@@ -176,6 +176,8 @@
       var p = $('[data-rl-prev]', c), n = $('[data-rl-next]', c);
       if (p) p.addEventListener('click', function () { step(-1); });
       if (n) n.addEventListener('click', function () { step(1); });
+      function fit() { var h = $('.rl-sechead', c); if (h) h.classList.toggle('is-fit', tr.scrollWidth <= tr.clientWidth + 2); }
+      fit(); W.addEventListener('resize', fit); W.addEventListener('load', fit); setTimeout(fit, 1500);
     });
   }
   function accordions() {
@@ -388,6 +390,32 @@
     var form = $('form', d), btn = $('.checkout_btn', d) || $('.form_checkout_btn', d);
     b.hidden = !!((btn && btn.disabled) || (form && OOS.test(form.textContent || '')));
   }
+  function ensureMeas() {
+    var d = details(); if (!d || $('.rl-meas', d)) return;
+    var S = window.RL_SIZES || {}, sl = slug(), top = null, pants = null;
+    if (/sweatpants/.test(sl)) pants = 'sweatpants';
+    else if (/crewneck/.test(sl)) top = 'crewneck';
+    else if (/hoodie/.test(sl)) top = 'hoodie';
+    if (/tracksuit/.test(sl)) pants = 'sweatpants';
+    if ((top && !S[top]) || (pants && !S[pants]) || (!top && !pants)) return;
+    var fe = $('[data-fit]'), fitSize = (fe && fe.getAttribute('data-size')) || '';
+    function tbl(key, wk, lk, partKey) {
+      var rows = S[key], max = (top && pants && key === 'hoodie') ? 5 : rows.length, h = '';
+      if (partKey) h += '<p class="rl-meas__part"><span data-l="ar">' + esc(I18N.ar[partKey]) + '</span><span data-l="en">' + esc(I18N.en[partKey]) + '</span></p>';
+      function th(k) { return '<th><span data-l="ar">' + esc(I18N.ar[k]) + '</span><span data-l="en">' + esc(I18N.en[k]) + '</span></th>'; }
+      h += '<table><thead><tr>' + th('product.meas_size') + th(wk) + th(lk) + '</tr></thead><tbody>';
+      rows.slice(0, max).forEach(function (r) { h += '<tr' + (String(r[0]) === fitSize ? ' class="is-model"' : '') + '><td>' + esc(String(r[0])) + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; });
+      return h + '</tbody></table>';
+    }
+    var box = el('div', 'rl-meas'), h = '<h3 class="rl-meas__h"><span data-l="ar">' + esc(I18N.ar['product.meas_title']) + '</span><span data-l="en">' + esc(I18N.en['product.meas_title']) + '</span></h3>';
+    h += '<p class="rl-meas__note"><span data-l="ar">' + esc(I18N.ar['product.meas_note']) + '</span><span data-l="en">' + esc(I18N.en['product.meas_note']) + '</span></p>';
+    if (top) h += tbl(top, 'product.meas_width', 'product.meas_length', pants ? 'product.meas_top' : '');
+    if (pants) h += tbl('sweatpants', 'product.meas_waist', 'product.meas_plen', top ? 'product.meas_pants' : '');
+    box.innerHTML = h;
+    var anchor = $('.rl-trustrow', d); if (!anchor) return;
+    anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    applyLang(lang, false);
+  }
   function ensureTrust() {
     var d = details(); if (!d || $('.rl-trustrow', d)) return;
     var btn = $('.product_form_checkout .form_checkout_btn', d) || $('.checkout_btn', d); if (!btn) return;
@@ -536,7 +564,7 @@
     safe(ann); safe(heroSlider); safe(carousels); safe(accordions); safe(gallery); safe(videos); safe(hydrate); safe(fades);
     safe(function () { translate(D); });
     safe(headerState);
-    if (isProduct()) { safe(buyBar); safe(ensureSizeBtn); safe(ensureBadge); safe(ensureTrust); safe(ensureCartBtn); }
+    if (isProduct()) { safe(buyBar); safe(ensureSizeBtn); safe(ensureBadge); safe(ensureTrust); safe(ensureMeas); safe(ensureCartBtn); }
     else { if (bar) bar.classList.remove('is-on'); closePop(); }
   }
   function queue() { if (!queued) { queued = true; setTimeout(run, 150); } }

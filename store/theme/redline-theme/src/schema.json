@@ -3,7 +3,7 @@
     "name": "hero_video_url",
     "type": "string",
     "default": "{{u:loops/hero-outdoor-trucks.mp4}}",
-    "description": "Hero video, desktop (mp4, 16:9, loop, no sound)"
+    "description": "Hero video for mobile/tablet (mp4 720x1280, loop, no sound)"
   },
   {
     "name": "hero_video_mobile_url",
@@ -12,15 +12,33 @@
     "description": "Hero video, mobile (mp4, 9:16). Empty = use the main hero video"
   },
   {
+    "name": "hero_video_hd_url",
+    "type": "string",
+    "default": "{{u:loops-hd/hero-outdoor-trucks.mp4}}",
+    "description": "Desktop split hero, video 1 (mp4 1080x1920 portrait)"
+  },
+  {
+    "name": "hero_video_hd2_url",
+    "type": "string",
+    "default": "{{u:loops-hd/outdoor-mosque-walk.mp4}}",
+    "description": "Desktop split hero, video 2 (mp4 1080x1920 portrait)"
+  },
+  {
+    "name": "hero_poster_hd2_url",
+    "type": "string",
+    "default": "{{u:posters-hd/outdoor-mosque-walk.webp}}",
+    "description": "Poster of desktop hero video 2"
+  },
+  {
     "name": "hero_poster_url",
     "type": "string",
-    "default": "{{u:posters/hero-outdoor-trucks.webp}}",
+    "default": "{{u:posters-hd/hero-outdoor-trucks.webp}}",
     "description": "Hero poster / fallback image, desktop"
   },
   {
     "name": "hero_poster_mobile_url",
     "type": "string",
-    "default": "{{u:posters/hero-outdoor-trucks.webp}}",
+    "default": "{{u:posters-hd/hero-outdoor-trucks.webp}}",
     "description": "Hero poster / fallback image, mobile"
   },
   {
@@ -44,19 +62,19 @@
   {
     "name": "fit_height",
     "type": "string",
-    "default": "",
-    "description": "Model height in cm (empty hides the fit line)"
+    "default": "180",
+    "description": "Model height in cm. ASSUMED value (G-8) until the real one arrives; empty hides the fit line"
   },
   {
     "name": "fit_weight",
     "type": "string",
-    "default": "",
-    "description": "Model weight in kg"
+    "default": "78",
+    "description": "Model weight in kg. ASSUMED value (G-8)"
   },
   {
     "name": "fit_size",
     "type": "string",
-    "default": "",
-    "description": "Size the model wears"
+    "default": "L",
+    "description": "Size the model wears. ASSUMED value (G-8)"
   }
 ]

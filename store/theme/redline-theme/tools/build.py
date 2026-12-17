@@ -30,6 +30,9 @@ PHONE = FA['contact.phone']
 REMOTE = yaml.safe_load(open(ROOT.parent.parent / 'brand' / 'assets' / 'video' / 'remote-urls.yaml', encoding='utf-8'))
 
 
+_sc = yaml.safe_load(open(ROOT.parent.parent / 'catalog' / 'size-charts' / 'size-charts.yaml', encoding='utf-8'))['charts']
+SIZES = {k: [[r[0], r[1], r[2]] for r in v['rows']] for k, v in _sc.items()}
+
 
 def val(key, lang):
     v = (FA if lang == 'ar' else FE).get(key)
@@ -75,14 +78,17 @@ def catalog_js():
 
 
 def build():
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
+    # build into a temp dir, then sync into theme/ in place so the live dev preview never sees a missing dir
+    final, OUT_ = OUT, ROOT / '.build-tmp'
+    if OUT_.exists():
+        shutil.rmtree(OUT_)
+    OUT_.mkdir()
+    out = OUT_
     for f in SRC.rglob('*'):
         if f.is_dir() or 'partials' in f.parts:
             continue
         rel = f.relative_to(SRC)
-        dst = OUT / rel
+        dst = out / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         txt = f.read_text(encoding='utf-8')
         if f.suffix in ('.liquid', '.css', '.json', '.js'):
@@ -90,12 +96,26 @@ def build():
         if rel.as_posix() == 'script.js':
             cats, prods, colors = catalog_js()
             data = {'ar': FA, 'en': FE}
-            txt = txt.replace('/*RL_DATA*/', 'window.RL_I18N=%s;window.RL_CAT=%s;window.RL_PROD=%s;window.RL_COLORS=%s;' % tuple(
-                json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in (data, cats, prods, colors)))
+            txt = txt.replace('/*RL_DATA*/', 'window.RL_I18N=%s;window.RL_CAT=%s;window.RL_PROD=%s;window.RL_COLORS=%s;window.RL_SIZES=%s;' % tuple(
+                json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in (data, cats, prods, colors, SIZES)))
         if f.suffix == '.json':
             json.loads(txt)
         dst.write_text(txt, encoding='utf-8')
-    print('built', sum(1 for _ in OUT.rglob('*') if _.is_file()), 'files')
+    final.mkdir(exist_ok=True)
+    keep = set()
+    for f in OUT_.rglob('*'):
+        if f.is_file():
+            rel = f.relative_to(OUT_)
+            keep.add(rel.as_posix())
+            d = final / rel
+            d.parent.mkdir(parents=True, exist_ok=True)
+            if not d.exists() or d.read_bytes() != f.read_bytes():
+                shutil.copyfile(f, d)
+    for f in list(final.rglob('*')):
+        if f.is_file() and f.relative_to(final).as_posix() not in keep:
+            f.unlink()
+    shutil.rmtree(OUT_)
+    print('built', len(keep), 'files')
 
 
 def zip_theme():

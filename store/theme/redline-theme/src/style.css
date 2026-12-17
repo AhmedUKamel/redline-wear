@@ -91,20 +91,21 @@ html[dir=rtl] .rl-drawer{transform:translateX(102%)}
 @media(min-width:1024px){.rl-trust__row span{display:block}}
 /* categories tiles */
 .rl-cats__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:768px){.rl-cats__grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}}
-.rl-tile{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--rl-bg2);display:block}
-.rl-tile img{width:100%;height:100%;object-fit:cover;transition:transform .25s var(--rl-ease)}
+@media(min-width:768px){.rl-cats__grid{grid-template-columns:repeat(4,1fr);gap:20px}.rl-cats__grid--3{grid-template-columns:repeat(3,1fr)}.rl-cats__grid--2{grid-template-columns:repeat(2,1fr);max-width:880px}}
+@media(min-width:768px) and (max-width:1023px){.rl-cats__grid{grid-template-columns:repeat(2,1fr)}.rl-cats__grid--3{grid-template-columns:repeat(3,1fr)}}
+.rl-tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:#e9e9ea;display:block}
+.rl-tile img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .3s var(--rl-ease)}
 .rl-tile:hover img{transform:scale(1.03)}
-.rl-tile__label{position:absolute;inset-inline:0;bottom:0;padding:56px 14px 16px;color:#fff;background:linear-gradient(to top,#000b,#0000);line-height:1.3;display:flex;flex-direction:column;gap:2px}
-.rl-tile__name{font-weight:800;font-size:18px}
-.rl-tile__shop{font-size:13px;font-weight:700;opacity:.9}
+.rl-tile__label{position:absolute;inset-inline:0;bottom:0;padding:12px 14px;color:var(--rl-ink);background:#fff;line-height:1.3;display:flex;flex-direction:column;gap:1px;border-top:3px solid var(--rl-red)}
+.rl-tile__name{font-weight:800;font-size:16px}
+.rl-tile__shop{font-size:13px;font-weight:700;color:var(--rl-red)}
 .rl-tile__shop i{font-style:normal;display:inline-block}
 html[dir=rtl] .rl-tile__shop i{transform:scaleX(-1)}
-@media(min-width:768px){.rl-tile__name{font-size:24px}.rl-tile__label{padding:72px 22px 22px}.rl-tile__shop{font-size:14px}}
+@media(min-width:768px){.rl-tile__name{font-size:22px}.rl-tile__label{padding:16px 20px}.rl-tile__shop{font-size:14px}}
 /* grid + cards */
 .rl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 12px}
 @media(min-width:768px){.rl-grid{grid-template-columns:repeat(4,1fr);gap:40px 24px}.rl-grid--3{grid-template-columns:repeat(3,1fr)}.rl-grid--2{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:767px){.rl-grid--3>:last-child:nth-child(odd):not(:only-child){display:none}.rl-cats__grid>.rl-tile:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/10}}
+@media(max-width:767px){.rl-grid--3>:last-child:nth-child(odd):not(:only-child){display:none}.rl-cats__grid>.rl-tile:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:4/3}}
 .rl-grid-sec{padding-block:var(--rl-sec)}
 .rl-card{position:relative}
 .rl-card__media{position:relative;display:block;aspect-ratio:4/5;background:var(--rl-bg2);overflow:hidden}
@@ -140,7 +141,8 @@ html[dir=rtl] .rl-arrow svg,html[dir=rtl] .rl-arrow span{transform:scaleX(-1)}
 .rl-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .rl-track::-webkit-scrollbar{display:none}
 .rl-track__item{flex:0 0 66%;scroll-snap-align:start}
-@media(min-width:768px){.rl-track{gap:24px}.rl-track__item{flex:1 0 calc((100% - 72px)/4);max-width:calc((100% - 48px)/3)}.rl-track__item:first-child{margin-inline-start:auto}.rl-track__item:last-child{margin-inline-end:auto}}
+@media(min-width:768px){.rl-track{gap:24px}.rl-track__item{flex:0 0 calc((100% - 72px)/4)}}
+.rl-sechead.is-fit .rl-arrows{display:none}
 /* suits / lookbook / fabric / unboxing */
 .rl-save{display:inline-block;margin-top:4px;color:var(--rl-red);font-weight:800;font-size:14px}
 /* banners */
@@ -281,3 +283,48 @@ h1,h2,h3,h4,h5,h6,button,input,select,textarea{font-family:'Cairo',sans-serif}
 
 /* Dashboard image banners carry baked Arabic text: hide them in English */
 html[lang=en] .home_banner{display:none}
+
+/* footer social: one horizontal row (beats .rl-footer__col ul grid) */
+.rl-footer__col ul.rl-social{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center}
+.rl-footer__col ul.rl-social li{display:block;flex:0 0 auto}
+/* split hero (desktop): text panel + two portrait loops at 360x640 or less, sharp */
+.rl-hero__duo{display:none}
+@media(min-width:900px){
+  .rl-hero--video{--dw:clamp(200px,calc((min(100vw,1384px) - 476px)/2),360px);display:flex;align-items:center;gap:56px;min-height:0;padding:calc(var(--rl-hdr) + 36px + 48px) max(var(--rl-gut),calc((100% - var(--rl-max))/2 + var(--rl-gut))) 72px}
+  .rl-hero--video .rl-hero__bg,.rl-hero--video .rl-hero__video,.rl-hero--video .rl-hero__shade{display:none}
+  .rl-hero--video .rl-hero__copy{flex:1 1 0;min-width:0;width:auto;max-width:none;margin:0;padding:0}
+  .rl-hero--video .rl-hero__h{font-size:clamp(38px,4vw,56px);max-width:12em}
+  .rl-hero__duo{display:flex;flex:none;gap:16px;align-items:flex-start}
+  .rl-hero__duo video,.rl-hero__duo video.is-still{display:block;width:var(--dw);aspect-ratio:9/16;height:auto;object-fit:cover;background:#111;border-radius:2px}
+  .rl-hero__duo video+video{margin-top:56px}
+}
+/* platform home banner (baked image): keep it inside the content width on wide screens */
+.home_banner{max-width:var(--rl-max)!important;margin-inline:auto!important;padding-inline:var(--rl-gut)}
+@media(min-width:768px){.home_banner{padding-inline:var(--rl-gut)}}
+/* product page: two columns on desktop, gallery sticks while the details scroll */
+@media(min-width:1024px){
+  .product_container{max-width:var(--rl-max)!important}
+  .p_content_container{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start;max-width:none!important}
+  .p_content_container>.p_gallery_container{position:sticky;top:calc(var(--rl-hdr) + 24px);width:100%!important;max-width:none!important}
+  .p_content_container>.p_details_container{margin-top:0!important;width:100%!important;max-width:none!important}
+  .rl-gal__track{max-height:calc(100vh - 220px);aspect-ratio:4/5}
+}
+/* measurements */
+.rl-meas{margin:20px 0;border:1px solid var(--rl-line,#e5e5e5);padding:16px}
+.rl-meas__h{font-size:18px;font-weight:800;margin:0 0 4px}
+.rl-meas__note{margin:0 0 12px;font-size:13px;color:var(--rl-mute)}
+.rl-meas__part{font-size:14px;font-weight:800;margin:12px 0 6px}
+.rl-meas table{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+.rl-meas th,.rl-meas td{padding:8px 6px;border-bottom:1px solid #eee}
+.rl-meas thead th{font-weight:800;background:var(--rl-bg2)}
+.rl-meas tr.is-model td{background:#fff1f1;font-weight:800}
+.rl-pd__fit{margin:8px 0;font-weight:700;color:var(--rl-ink)}
+
+/* Round 3: collection page container (max width + gutters) */
+main.collection_container>div{max-width:var(--rl-max);margin-inline:auto;padding-inline:var(--rl-gut);box-sizing:border-box}
+main.collection_container .w-full{margin-inline-start:0!important}
+main.collection_container .category_section_header{padding-top:8px}
+
+/* Old Header Code script (sharp theme add-ons) still loads while the store's Header Code links it:
+   hide the parts this theme already builds itself. Remove the Header Code links when this theme goes live. */
+div.rl-trust:has(> .rl-trust-row),.rl-sticky-bar{display:none!important}

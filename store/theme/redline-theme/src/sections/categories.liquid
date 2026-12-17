@@ -1,17 +1,17 @@
 <section class="rl-sec rl-cats">
   <div class="rl-wrap">
     {% if section_title %}<h2 class="rl-h2">{{ section_title }}</h2>{% endif %}
-    <div class="rl-cats__grid">
+    <div class="rl-cats__grid rl-cats__grid--{{ categories.size }}">
       {% for c in categories %}
       {% case c.slug %}
-        {% when 'melton-tracksuits' %}{% assign still = '{{u:stills/hoodie-tracksuit-light-grey-front.webp}}' %}
-        {% when 'melton-hoodies' %}{% assign still = '{{u:stills/hoodie-black-front.webp}}' %}
-        {% when 'melton-sweatpants' %}{% assign still = '{{u:stills/pants-light-grey-outdoor-detail.webp}}' %}
-        {% when 'winter-collection' %}{% assign still = '{{u:stills/crewneck-off-white-outdoor-trucks.webp}}' %}
+        {% when 'melton-tracksuits' %}{% assign still = '{{u:category_tiles/tracksuits}}' %}
+        {% when 'melton-hoodies' %}{% assign still = '{{u:category_tiles/hoodies}}' %}
+        {% when 'melton-sweatpants' %}{% assign still = '{{u:category_tiles/sweatpants}}' %}
+        {% when 'winter-collection' %}{% assign still = '{{u:category_tiles/winter-collection}}' %}
         {% else %}{% assign still = c.thumb %}
       {% endcase %}
       <a class="rl-tile" href="/collections/{{ c.slug }}" data-fade>
-        <img src="{{ still }}" alt="" loading="lazy" decoding="async" width="1080" height="1350">
+        <img src="{{ still }}" alt="" loading="lazy" decoding="async" width="900" height="1200">
         <span class="rl-tile__label"><span class="rl-tile__name" data-cat="{{ c.slug }}">{{ c.name }}</span><span class="rl-tile__shop">{{t:home.shop}} <i aria-hidden="true">&rarr;</i></span></span>
       </a>
       {% endfor %}

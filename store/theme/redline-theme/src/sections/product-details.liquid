@@ -14,6 +14,7 @@
   <ul class="rl-chips">
     <li>{{t:product.chips.0}}</li><li>{{t:product.chips.1}}</li><li>{{t:product.chips.2}}</li>
   </ul>
-  <p class="rl-pd__fit" data-fit hidden>{% if theme_data.fit_height != blank and theme_data.fit_weight != blank and theme_data.fit_size != blank %}<span data-l="ar">{{ar:product.fit_line}}</span><span data-l="en">{{en:product.fit_line}}</span>{% endif %}</p>
+  {%- capture fit_ar -%}{{ar:product.fit_line}}{%- endcapture -%}{%- capture fit_en -%}{{en:product.fit_line}}{%- endcapture -%}
+  <p class="rl-pd__fit" data-fit data-size="{{ theme_data.fit_size }}" hidden>{% if theme_data.fit_height != blank and theme_data.fit_weight != blank and theme_data.fit_size != blank %}<span data-l="ar">{{ fit_ar | replace: '{height}', theme_data.fit_height | replace: '{weight}', theme_data.fit_weight | replace: '{size}', theme_data.fit_size }}</span><span data-l="en">{{ fit_en | replace: '{height}', theme_data.fit_height | replace: '{weight}', theme_data.fit_weight | replace: '{size}', theme_data.fit_size }}</span>{% endif %}</p>
   <div class="rl-pd__desc-en" data-desc-en hidden></div>
 </div>
