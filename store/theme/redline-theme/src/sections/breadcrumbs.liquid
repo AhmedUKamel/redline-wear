@@ -1,5 +1,6 @@
 <nav class="rl-crumbs rl-wrap" aria-label="breadcrumb">
   <a href="/">{{ home_text | default: 'Home' }}</a>
-  {% if categories.size > 0 %}{% assign lc = categories | last %}<span class="rl-crumbs__sep" aria-hidden="true"></span><a href="/collections/{{ lc.slug }}" data-cat="{{ lc.slug }}">{{ lc.name }}</a>{% endif %}
+  {% assign found = false %}{% for c in categories %}{% if found == false and c.slug != 'winter-collection' and c.hidden != true %}{% assign lc = c %}{% assign found = true %}{% endif %}{% endfor %}
+  {% if found %}<span class="rl-crumbs__sep" aria-hidden="true"></span><a href="/collections/{{ lc.slug }}" data-cat="{{ lc.slug }}">{{ lc.name }}</a>{% endif %}
   {% if product_name %}<span class="rl-crumbs__sep" aria-hidden="true"></span><span class="rl-crumbs__cur" data-pname-crumb>{{ product_name }}</span>{% endif %}
 </nav>

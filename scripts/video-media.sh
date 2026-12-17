@@ -2,6 +2,7 @@
 # Rebuilds the web video set from store/brand/assets/video/videos.yaml (WI-36).
 # Needs: ffmpeg, ffprobe, ImageMagick (magick), python3 + PyYAML. Local only: no network, no API.
 # Reads  store/brand/assets/video/source/redline-NN.mov (gitignored, never modified)
+# kind loop-desktop = 1920-wide landscape hero crop (crop, hqdn3d, lanczos upscale, unsharp; see videos.yaml)
 # kind loop-hd = 1080x1920 desktop copies (web/loops-hd/), posters may set max_kb/quality (HD posters: q85).
 # Writes store/brand/assets/video/web/{loops,gallery,posters,stills}/ and stills-master/ (png masters, gitignored).
 # Usage: scripts/video-media.sh [id-or-name ...]   (no args = everything)
@@ -25,7 +26,7 @@ d = yaml.safe_load(open(sys.argv[1])); df = d["defaults"]
 for v in d["videos"]:
     k = v["kind"]; c = df[k]
     print("\t".join(map(str, ["video", v["id"], k, v["source"], v["in"], v["out"], v["output"],
-          v.get("crf", c["crf"]), v.get("max_mb", c["max_mb"]), v.get("xfade", c["xfade"]), c.get("scale", "720:1280")])))
+          v.get("crf", c["crf"]), v.get("max_mb", c["max_mb"]), v.get("xfade", c["xfade"]), c.get("scale", "720:1280"), v.get("crop", "") or "-", c.get("pre", "") or "-", c.get("post", "") or "-"])))
 for p in d["posters"]:
     print("\t".join(map(str, ["poster", p["of"], p["output"], p.get("max_kb", df["poster"]["max_kb"]), p.get("quality", 80)])))
 for s in d["stills"]:
@@ -37,7 +38,7 @@ size_bytes() { stat -c %s "$1"; }
 declare -A VOUT   # video id -> output file
 REPORT=()
 
-while IFS=$'\t' read -r kind a b c d e f g h i j; do
+while IFS=$'\t' read -r kind a b c d e f g h i j kcrop kpre kpost; do
   case "$kind" in
   video)
     id=$a k=$b src=$c tin=$d tout=$e out="$V/$f" crf=$g maxmb=$h xf=$i scl=$j
@@ -53,6 +54,11 @@ while IFS=$'\t' read -r kind a b c d e f g h i j; do
     else
       FC="[0:v]trim=start=0:end=$dur,setpts=PTS-STARTPTS,scale=$scl:flags=lanczos,fps=30,format=yuv420p[v]"
     fi
+    # optional crop + light denoise before the scale, sharpen after it (kind loop-desktop)
+    PRE=""; [ "$kcrop" = "-" ] || PRE="crop=$kcrop,"; [ "$kpre" = "-" ] || PRE="$PRE$kpre,"
+    POST=""; [ "$kpost" = "-" ] || POST=",$kpost"
+    FC="${FC//\[0:v\]trim/[0:v]${PRE}trim}"
+    FC="${FC//flags=lanczos,fps=30/flags=lanczos${POST},fps=30}"
     limit=$(python3 -c "print(int($maxmb*1024*1024))")
     while :; do
       "${FF[@]}" -ss "$tin" -t "$dur" -i "$SRC/$src" -filter_complex "$FC" -map "[v]" "${ENC[@]}" -crf "$crf" "$out"

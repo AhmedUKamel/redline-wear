@@ -287,16 +287,10 @@ html[lang=en] .home_banner{display:none}
 /* footer social: one horizontal row (beats .rl-footer__col ul grid) */
 .rl-footer__col ul.rl-social{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center}
 .rl-footer__col ul.rl-social li{display:block;flex:0 0 auto}
-/* split hero (desktop): text panel + two portrait loops at 360x640 or less, sharp */
-.rl-hero__duo{display:none}
-@media(min-width:900px){
-  .rl-hero--video{--dw:clamp(200px,calc((min(100vw,1384px) - 476px)/2),360px);display:flex;align-items:center;gap:56px;min-height:0;padding:calc(var(--rl-hdr) + 36px + 48px) max(var(--rl-gut),calc((100% - var(--rl-max))/2 + var(--rl-gut))) 72px}
-  .rl-hero--video .rl-hero__bg,.rl-hero--video .rl-hero__video,.rl-hero--video .rl-hero__shade{display:none}
-  .rl-hero--video .rl-hero__copy{flex:1 1 0;min-width:0;width:auto;max-width:none;margin:0;padding:0}
-  .rl-hero--video .rl-hero__h{font-size:clamp(38px,4vw,56px);max-width:12em}
-  .rl-hero__duo{display:flex;flex:none;gap:16px;align-items:flex-start}
-  .rl-hero__duo video,.rl-hero__duo video.is-still{display:block;width:var(--dw);aspect-ratio:9/16;height:auto;object-fit:cover;background:#111;border-radius:2px}
-  .rl-hero__duo video+video{margin-top:56px}
+/* desktop hero: one full-width video; the box follows the 1920x1024 encode so it is never stretched */
+@media(min-width:769px){
+  .rl-hero--video{min-height:520px;max-height:860px;width:100%;aspect-ratio:1920/1024}
+  .rl-hero--video .rl-hero__copy{padding-block-end:72px}
 }
 /* platform home banner (baked image): keep it inside the content width on wide screens */
 .home_banner{max-width:var(--rl-max)!important;margin-inline:auto!important;padding-inline:var(--rl-gut)}
@@ -328,3 +322,10 @@ main.collection_container .category_section_header{padding-top:8px}
 /* Old Header Code script (sharp theme add-ons) still loads while the store's Header Code links it:
    hide the parts this theme already builds itself. Remove the Header Code links when this theme goes live. */
 div.rl-trust:has(> .rl-trust-row),.rl-sticky-bar{display:none!important}
+
+/* Round 4: one-colour cards (no hover swap), five-product home grid */
+.rl-card__img--hover{display:none!important}
+.rl-grid--five{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 12px}
+.rl-grid--five>.rl-card{flex:0 0 calc((100% - 12px)/2);min-width:0}
+@media(min-width:768px){.rl-grid--five{gap:40px 24px}.rl-grid--five>.rl-card{flex-basis:calc((100% - 48px)/3)}}
+@media(min-width:1200px){.rl-grid--five>.rl-card{flex-basis:calc((100% - 96px)/5)}}

@@ -2,38 +2,20 @@
   {
     "name": "hero_video_url",
     "type": "string",
-    "default": "{{u:loops/hero-outdoor-trucks.mp4}}",
-    "description": "Hero video for mobile/tablet (mp4 720x1280, loop, no sound)"
+    "default": "{{u:loops-desktop/hero-outdoor-trucks.mp4}}",
+    "description": "Hero video, desktop (mp4 1920x1024 landscape, loop, no sound)"
   },
   {
     "name": "hero_video_mobile_url",
     "type": "string",
-    "default": "",
-    "description": "Hero video, mobile (mp4, 9:16). Empty = use the main hero video"
-  },
-  {
-    "name": "hero_video_hd_url",
-    "type": "string",
-    "default": "{{u:loops-hd/hero-outdoor-trucks.mp4}}",
-    "description": "Desktop split hero, video 1 (mp4 1080x1920 portrait)"
-  },
-  {
-    "name": "hero_video_hd2_url",
-    "type": "string",
-    "default": "{{u:loops-hd/outdoor-mosque-walk.mp4}}",
-    "description": "Desktop split hero, video 2 (mp4 1080x1920 portrait)"
-  },
-  {
-    "name": "hero_poster_hd2_url",
-    "type": "string",
-    "default": "{{u:posters-hd/outdoor-mosque-walk.webp}}",
-    "description": "Poster of desktop hero video 2"
+    "default": "{{u:loops/hero-outdoor-trucks.mp4}}",
+    "description": "Hero video, mobile (mp4 720x1280 portrait, loop, no sound)"
   },
   {
     "name": "hero_poster_url",
     "type": "string",
-    "default": "{{u:posters-hd/hero-outdoor-trucks.webp}}",
-    "description": "Hero poster / fallback image, desktop"
+    "default": "{{u:posters-desktop/hero-outdoor-trucks.webp}}",
+    "description": "Hero poster / fallback image, desktop (1920x1024)"
   },
   {
     "name": "hero_poster_mobile_url",

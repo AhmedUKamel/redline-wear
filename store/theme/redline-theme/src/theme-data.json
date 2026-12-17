@@ -1,15 +1,12 @@
 {
-  "hero_video_url": "{{u:loops/hero-outdoor-trucks.mp4}}",
-  "hero_video_mobile_url": "",
-  "hero_poster_url": "{{u:posters-hd/hero-outdoor-trucks.webp}}",
+  "hero_video_url": "{{u:loops-desktop/hero-outdoor-trucks.mp4}}",
+  "hero_video_mobile_url": "{{u:loops/hero-outdoor-trucks.mp4}}",
+  "hero_poster_url": "{{u:posters-desktop/hero-outdoor-trucks.webp}}",
   "unboxing_video_url": "{{u:gallery/unboxing-package-opened.mp4}}",
   "hero_poster_mobile_url": "{{u:posters-hd/hero-outdoor-trucks.webp}}",
   "whatsapp_number": "201129236728",
   "show_payment_icons": false,
   "fit_height": "180",
   "fit_weight": "78",
-  "fit_size": "L",
-  "hero_video_hd_url": "{{u:loops-hd/hero-outdoor-trucks.mp4}}",
-  "hero_video_hd2_url": "{{u:loops-hd/outdoor-mosque-walk.mp4}}",
-  "hero_poster_hd2_url": "{{u:posters-hd/outdoor-mosque-walk.webp}}"
+  "fit_size": "L"
 }

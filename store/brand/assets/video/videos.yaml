@@ -13,12 +13,15 @@
 defaults:
   loop:    { crf: 27, max_mb: 2.5, xfade: 0.6 }
   loop-hd: { crf: 21, max_mb: 6.0, xfade: 0.6, scale: "1080:1920" }   # desktop split hero, full-res portrait
+  loop-desktop: { crf: 19, max_mb: 8.0, xfade: 0.6, scale: "1920:-2", pre: "hqdn3d=1.5:1.5:3:3", post: "unsharp=5:5:0.8:5:5:0.0" }   # desktop hero, landscape crop upscaled
   gallery: { crf: 27, max_mb: 4.0, xfade: 0 }
   poster:  { max_kb: 100 }
   still:   { y: 150, quality: 82 }
 remote_url: {}   # filled by WI-37 (hosting)
 
 videos:
+  # ---- Desktop single hero (landscape crop 1080x576 from the portrait frame, upscaled to 1920 wide) ----
+  - { id: desktop-hero-outdoor-trucks, source: redline-11.mov, in: 3.0, out: 11.0, kind: loop-desktop, crop: "1080:576:0:540", output: web/loops-desktop/hero-outdoor-trucks.mp4, use: "Desktop hero, single full-width video" }
   # ---- Desktop split hero (HD, 1080x1920, same cuts as the 720p loops) ----
   - { id: hd-hero-outdoor-trucks, source: redline-11.mov, in: 3.0,  out: 11.0, kind: loop-hd, output: web/loops-hd/hero-outdoor-trucks.mp4, use: "Desktop hero, panel 1" }
   - { id: hd-outdoor-mosque,      source: redline-11.mov, in: 27.0, out: 35.0, kind: loop-hd, output: web/loops-hd/outdoor-mosque-walk.mp4, use: "Desktop hero, panel 2" }
@@ -150,6 +153,7 @@ videos:
     use: "Fabric section: inside-fleece close-up of the off-white hoodie, hood close-ups (no sound)"
 
 posters:
+  - { of: desktop-hero-outdoor-trucks, output: web/posters-desktop/hero-outdoor-trucks.webp, max_kb: 400, quality: 85 }
   - { of: hd-hero-outdoor-trucks, output: web/posters-hd/hero-outdoor-trucks.webp, max_kb: 400, quality: 85 }
   - { of: hd-outdoor-mosque,      output: web/posters-hd/outdoor-mosque-walk.webp, max_kb: 400, quality: 85 }
   - { of: hd-hoodies-lookbook,    output: web/posters-hd/hoodies-lookbook.webp, max_kb: 400, quality: 85 }

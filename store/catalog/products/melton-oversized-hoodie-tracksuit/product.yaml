@@ -1,5 +1,5 @@
 # Product -> POST /products, PATCH /products/:id (API). Some fields are dashboard-only (marked).
-_sync: { method: api, route: "/products", remote_id: "dd8bc03d-7cbb-42d3-a587-345bbf2f6460", status: synced, last_synced: "2026-12-14" }
+_sync: { method: api, route: "/products", remote_id: "dd8bc03d-7cbb-42d3-a587-345bbf2f6460", status: synced, last_synced: "2026-12-17" }
 # 2026-12-09: audit found the dashboard photo save had merged the size-table <thead> row into one cell. Fixed: header is now a bold first <td> row; sent via full-object PATCH, verified via API and live (variant ids, prices, photos unchanged).
 # 2026-12-09: created via API (24 variants verified live). Photos uploaded in dashboard 2026-12-09, verified pixel-identical to local.
 # 2026-12-10: WI-11/WI-19 full-object PATCH: 3XL added (24 -> 30 variants, old variant ids kept), English subtitle, fabric line, size table with height + 3XL, buy_now_text with dash. Verified via API and live.
@@ -16,7 +16,7 @@ _assumptions:   # local_only: what is live now is based on these; confirm or cor
 name: "طقم هودي ميلتون أوفر سايز وبنطلون وايد ليج"
 slug: "melton-oversized-hoodie-tracksuit"
 sku: ""
-categories: [melton-tracksuits]
+categories: [melton-tracksuits, winter-collection]
 description_file: description.html
 fabric: "خامة ميلتون تقيلة، مبطنة من جوه، ضد الوبر"   # WI-19/D33 (composition % open, I-2)
 tags_local_only: [hoodie-set, oversized, wide-leg, winter]

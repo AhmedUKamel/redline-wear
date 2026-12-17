@@ -8,7 +8,6 @@
 <article class="rl-card{% if oos %} is-oos{% endif %}" data-slug="{{ product.slug }}">
   <a class="rl-card__media" href="/products/{{ product.slug }}" aria-label="{{ product.name }}">
     <img class="rl-card__img" src="{{ product.thumb }}" alt="{{ product.name }}" loading="lazy" decoding="async" width="800" height="1000">
-    {% if product.images and product.images[0] and product.images[0] != product.thumb %}<img class="rl-card__img rl-card__img--hover" src="{{ product.images[0] }}" alt="" loading="lazy" decoding="async" width="800" height="1000" aria-hidden="true">{% endif %}
     {% if badge != '' %}<span class="rl-card__badge">{{ badge }}</span>{% endif %}
     {% if oos %}<span class="rl-card__badge rl-card__badge--oos">{{t:product.out_of_stock}}</span>{% endif %}
   </a>

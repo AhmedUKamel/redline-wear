@@ -622,3 +622,9 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   posters, stills) uploaded via dashboard `POST upload` (new files only, nothing on the live store uses them yet); URLs in
   `store/brand/assets/video/remote-urls.yaml`. Theme «redline» built (step G5, round 2) and shown through an `eo theme dev`
   preview link; the live store still runs `sharp`. Not activated.
+- 2026-12-17: Owner request: both tracksuits added to the hidden `winter-collection` category via full-object `PATCH /products/:id`
+  (snapshots first; variant ids, prices, images and every other field unchanged apart from the recreated option ids). The live `sharp`
+  breadcrumb on the tracksuit pages now reads «تشكيلة الشتاء» (known: it shows the last category by id); the «redline» theme skips
+  hidden categories. Theme round 4 (preview only): single desktop hero from a 1920-wide landscape encode, light-grey photos on all tiles
+  and cards, home shows only the winter grid with 5 products. Removing the full-sets list from the live Home Builder is still open.
+

@@ -272,7 +272,7 @@
   }
   function cardHtml(p) {
     var sale = p.sale_price && p.sale_price < p.price, now = sale ? p.sale_price : p.price;
-    var img = p.thumb || (p.images && p.images[0]) || '', hov = p.images && p.images[0] && p.images[0] !== img ? p.images[0] : '';
+    var img = p.thumb || (p.images && p.images[0]) || '', hov = '';
     var c = '<span class="rl-cur">' + esc(W.__rlCur || 'ج.م') + '</span>';
     return '<article class="rl-card" data-slug="' + esc(p.slug) + '">' +
       '<a class="rl-card__media" href="/products/' + esc(p.slug) + '" aria-label="' + esc(p.name) + '">' +
