@@ -632,3 +632,6 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   `scripts/fabric-media.sh` take `BANNER_LANG=en` (LTR layout, `*-en` outputs). The 4 images were uploaded via dashboard `POST upload`
   (new files only; URLs as `*_en` in `home-builder.yaml`). The «redline» theme no longer hides the banners in English: `script.js`
   swaps each banner's desktop and mobile image for its English copy and back on a language switch. Preview only; the live store is unchanged.
+- 2026-12-17: «redline» theme `src/config.json`: the header links, footer categories and pages still held the CLI placeholders
+  (`ADD_CATEGORY_ID_HERE`), so the preview's mobile menu and desktop nav had no categories. Now the 3 category ids, the 2 policy
+  page ids and the WhatsApp link, matching `theme.yaml`. After install the dashboard theme settings supply these lists.

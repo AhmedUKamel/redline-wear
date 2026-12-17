@@ -3,7 +3,10 @@
     "logo": "",
     "pages": [
       {
-        "id": "ADD_PAGE_ID_HERE"
+        "id": "29cbbc46-f1e7-4e91-b978-5a3777c1c859"
+      },
+      {
+        "id": "b0000a97-e666-4107-a81e-db5f1276e1c8"
       }
     ],
     "social": [
@@ -18,11 +21,21 @@
       {
         "url": "https://www.tiktok.com/@redline7168",
         "type": "tiktok"
+      },
+      {
+        "url": "https://wa.me/201129236728",
+        "type": "whatsapp"
       }
     ],
     "categories": [
       {
-        "id": "ADD_CATEGORY_ID_HERE"
+        "id": "58d455cf-2195-40fe-973e-27cc1ddeec02"
+      },
+      {
+        "id": "da4cf8fe-49fc-4391-bd8b-85a1499663c4"
+      },
+      {
+        "id": "83901987-9172-4fab-9665-c84bfd9c2597"
       }
     ],
     "payment_img": "https://easyorders.fra1.digitaloceanspaces.com/1773958283329740254payment_icons.svg",
@@ -32,12 +45,16 @@
     "logo": "",
     "links": [
       {
-        "id": "ADD_CATEGORY_ID_HERE",
+        "id": "58d455cf-2195-40fe-973e-27cc1ddeec02",
         "type": "category"
       },
       {
-        "id": "ADD_PAGE_ID_HERE",
-        "type": "page"
+        "id": "da4cf8fe-49fc-4391-bd8b-85a1499663c4",
+        "type": "category"
+      },
+      {
+        "id": "83901987-9172-4fab-9665-c84bfd9c2597",
+        "type": "category"
       }
     ],
     "is_use_config": true
