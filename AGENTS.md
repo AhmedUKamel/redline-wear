@@ -47,6 +47,7 @@ shipping) is done from here.
 - `docs/github-publishing-spec.md`: the publishing audit and steps (2026-12-10).
 - `docs/easyorders-guide.md`: catalog of everything configurable in EasyOrders (dashboard route, sync method, local file).
 - `docs/reference/`: source documents from the team, read-only (e.g. `2026-11-30_store-blueprint-developer-checklist.pdf`, the CRO blueprint).
+- `docs/theme-go-live.md`: steps and the support message for installing the «redline» theme.
 - `docs/blueprint-plan.md`, `docs/spec-decisions.md`, `docs/implementation-specs.md`: blueprint vs. store differences, the owner's
   decisions (D1-D40), and the phased implementation spec (phases A/B/C, work items WI-01..WI-19). Work from the spec.
 - `store/`: the local source of truth for the store's configuration and content (see below).
