@@ -77,6 +77,29 @@ def catalog_js():
     return cats, prods, colors
 
 
+def plat_js():
+    cat_root = ROOT.parent.parent / 'catalog'
+    strings = dict(yaml.safe_load(open(I18N / 'platform.en.yaml', encoding='utf-8'))['strings'])
+    for slug, p in CAT.get('products', {}).items():
+        f = cat_root / 'products' / slug / 'product.yaml'
+        if f.exists() and p.get('name_en'):
+            strings[yaml.safe_load(open(f, encoding='utf-8'))['name'].strip()] = p['name_en']
+    intro = {}
+    for slug, c in CAT.get('categories', {}).items():
+        f = cat_root / 'categories' / (slug + '.yaml')
+        if f.exists() and c.get('name_en'):
+            strings[yaml.safe_load(open(f, encoding='utf-8'))['name'].strip()] = c['name_en']
+        intro[slug] = (c.get('intro_en') or '').strip()
+    pages = {}
+    for slug, pg in CAT.get('pages', {}).items():
+        f = ROOT.parent.parent / 'pages' / (slug + '.yaml')
+        if f.exists():
+            strings[yaml.safe_load(open(f, encoding='utf-8'))['title'].strip()] = pg.get('title_en', '')
+        pages[slug] = (pg.get('body_en') or '').strip()
+    strings['RED Line | هوديز وسويت بانتس وسوتس ميلتون في مصر'] = CAT['seo']['site']['title_en']
+    return {'s': strings, 'intro': intro, 'pages': pages}
+
+
 def build():
     # build into a temp dir, then sync into theme/ in place so the live dev preview never sees a missing dir
     final, OUT_ = OUT, ROOT / '.build-tmp'
@@ -96,8 +119,8 @@ def build():
         if rel.as_posix() == 'script.js':
             cats, prods, colors = catalog_js()
             data = {'ar': FA, 'en': FE}
-            txt = txt.replace('/*RL_DATA*/', 'window.RL_I18N=%s;window.RL_CAT=%s;window.RL_PROD=%s;window.RL_COLORS=%s;window.RL_SIZES=%s;' % tuple(
-                json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in (data, cats, prods, colors, SIZES)))
+            txt = txt.replace('/*RL_DATA*/', 'window.RL_I18N=%s;window.RL_CAT=%s;window.RL_PROD=%s;window.RL_COLORS=%s;window.RL_SIZES=%s;window.RL_PLAT=%s;' % tuple(
+                json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in (data, cats, prods, colors, SIZES, plat_js())))
         if f.suffix == '.json':
             json.loads(txt)
         dst.write_text(txt, encoding='utf-8')

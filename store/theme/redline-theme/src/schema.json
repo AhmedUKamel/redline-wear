@@ -58,5 +58,23 @@
     "type": "string",
     "default": "L",
     "description": "Size the model wears. ASSUMED value (G-8)"
+  },
+  {
+    "name": "facebook_url",
+    "type": "string",
+    "default": "https://www.facebook.com/profile.php?id=61596120346991",
+    "description": "Facebook page URL"
+  },
+  {
+    "name": "instagram_url",
+    "type": "string",
+    "default": "https://www.instagram.com/red996863",
+    "description": "Instagram URL"
+  },
+  {
+    "name": "tiktok_url",
+    "type": "string",
+    "default": "https://www.tiktok.com/@redline7168",
+    "description": "TikTok URL"
   }
 ]

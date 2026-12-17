@@ -53,26 +53,79 @@
       e.textContent = lang === 'en' ? 'EGP' : e.getAttribute('data-ar-txt');
     });
     if (root === D || root.contains && root.contains(D.body)) productTexts();
-    colorLabels(); swapText();
+    swapText();
     $$('[data-rl-lang-btn] span').forEach(function (s) { s.textContent = lang === 'en' ? 'العربية' : 'EN'; });
   }
-  var SW = null, ORIG = new WeakMap();
+  /* ---------- platform text layer: Arabic platform strings -> English (restorable, observer-safe) ---------- */
+  var PLAT = W.RL_PLAT || { s: {}, intro: {}, pages: {} }, DICT = null, ORIG = new WeakMap(), AORIG = new WeakMap();
+  var AR_RE = /[؀-ۿ]/, ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  function dict() {
+    if (DICT) return DICT;
+    DICT = {};
+    Object.keys(PLAT.s || {}).forEach(function (k) { DICT[k] = PLAT.s[k]; });
+    Object.keys(COLORS).forEach(function (k) { DICT[k] = COLORS[k]; });
+    ['trust.fabric_title','trust.fabric_text','trust.inspect_title','trust.inspect_text','trust.exchange_title','trust.exchange_text','trust.delivery_title','trust.delivery_text','home.categories_title','home.suits_title','home.grid_title','nav.view_all'].forEach(function (k) {
+      var a = (I18N.ar || {})[k], e = (I18N.en || {})[k];
+      if (a && e) DICT[a.trim()] = e;
+    });
+    return DICT;
+  }
+  function trCore(c) {
+    var d = dict(), m;
+    if (d[c]) return d[c];
+    if ((m = c.match(/^(:\s*)([\s\S]+)$/))) return m[1] + trCore(m[2]);
+    if ((m = c.match(/^([^:]+?)\s*:\s*([\s\S]+)$/)) && d[m[1].trim()]) return d[m[1].trim()] + ': ' + trCore(m[2].trim());
+    if ((m = c.match(/^من\s*(\d+)\s*إلى\s*(\d+)\s*كجم$/))) return m[1] + ' to ' + m[2] + ' kg';
+    if ((m = c.match(/^(\d+)\s*سم$/))) return m[1] + ' cm';
+    return c.replace(/ج\.م/g, 'EGP');
+  }
+  function tr(s) {
+    var m = String(s).match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[2] ? m[1] + trCore(m[2]) + m[3] : s;
+  }
+  function arText(e) {
+    var w = D.createTreeWalker(e, NodeFilter.SHOW_TEXT), n, out = '';
+    while ((n = w.nextNode())) { var r = ORIG.get(n); out += (r && r.t && n.nodeValue === r.t) ? r.o : n.nodeValue; }
+    return out;
+  }
+  function swapVal(store, key, cur, set) {
+    var r = store.get(key);
+    if (r && (cur === r.t || cur === r.o)) { var want = lang === 'en' ? r.t : r.o; if (cur !== want) set(want); return; }
+    if (!AR_RE.test(cur)) { if (r) store.set(key, null); return; }
+    var tv = tr(cur);
+    if (tv === cur) { if (r) store.set(key, null); return; }
+    store.set(key, { o: cur, t: tv });
+    if (lang === 'en') set(tv);
+  }
+  function htmlSwap(e, en) {
+    if (!e) return;
+    if (e.__o === undefined || (e.innerHTML !== e.__s && e.innerHTML !== e.__o)) { e.__o = e.innerHTML; e.__s = e.__o; }
+    if (lang === 'en' && en != null) { if (e.innerHTML === e.__o) { e.innerHTML = en; e.__s = e.innerHTML; } }
+    else if (e.innerHTML !== e.__o) e.innerHTML = e.__o;
+  }
   function swapText() {
-    if (!SW) {
-      SW = {};
-      ['trust.fabric_title','trust.fabric_text','trust.inspect_title','trust.inspect_text','trust.exchange_title','trust.exchange_text','trust.delivery_title','trust.delivery_text','home.categories_title','home.suits_title','home.grid_title','nav.view_all'].forEach(function (k) {
-        var a = (I18N.ar || {})[k], e = (I18N.en || {})[k];
-        if (a && e) SW[a.trim()] = e;
+    var MANAGED = /\/(collections|pages)\//.test(location.pathname);
+    var w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (n) {
+      var p = n.parentElement; if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.tagName) || p.closest('[data-l]')) return;
+      if (MANAGED && p.closest('.ql-editor')) return;
+      swapVal(ORIG, n, n.nodeValue, function (v) { n.nodeValue = v; });
+    });
+    $$('[placeholder],[aria-label],[title],[alt]').forEach(function (e) {
+      if (e.closest('[data-l]')) return;
+      var rec = AORIG.get(e); if (!rec) { rec = {}; AORIG.set(e, rec); }
+      ATTRS.forEach(function (a) {
+        if (!e.hasAttribute(a) || e.hasAttribute('data-t-' + (a === 'placeholder' ? 'ph' : a === 'aria-label' ? 'aria' : a))) return;
+        var st = rec[a] || (rec[a] = new WeakMap());
+        swapVal(st, e, e.getAttribute(a), function (v) { e.setAttribute(a, v); });
       });
-    }
-    var main = D.querySelector('main'); if (!main) return;
-    var w = D.createTreeWalker(main, NodeFilter.SHOW_TEXT), n;
-    while ((n = w.nextNode())) {
-      var cur = n.nodeValue.trim(); if (!cur) continue;
-      var o = ORIG.get(n);
-      if (o === undefined) { if (!SW[cur]) continue; o = cur; ORIG.set(n, o); }
-      var tgt = lang === 'en' ? (SW[o] || o) : o;
-      if (cur !== tgt) n.nodeValue = tgt;
+    });
+    var sl = slug(), path = location.pathname;
+    if (/\/collections\//.test(path)) {
+      var q = $('main.collection_container > .ql-editor'); if (q && PLAT.intro && sl in PLAT.intro) htmlSwap(q, PLAT.intro[sl]);
+    } else if (/\/pages\//.test(path)) {
+      var pg = $('.page_content .ql-editor'); if (pg && PLAT.pages && PLAT.pages[sl]) htmlSwap(pg, PLAT.pages[sl]);
     }
   }
   function setName(e, s) {
@@ -100,13 +153,6 @@
     }
     var sv = $('[data-save-wrap]'); if (sv) sv.hidden = false;
     var fit = $('[data-fit]'); if (fit) fit.hidden = !fit.children.length;
-  }
-  function colorLabels() {
-    $$('.p_details_container [id^="headlessui-radiogroup"] *, .p_details_container .button_variations_container *').forEach(function (e) {
-      if (e.children.length) return;
-      var tx = e.hasAttribute('data-ar-txt') ? e.getAttribute('data-ar-txt') : e.textContent.trim();
-      if (COLORS[tx]) { e.setAttribute('data-ar-txt', tx); e.textContent = lang === 'en' ? COLORS[tx] : tx; }
-    });
   }
   D.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-rl-lang-btn]');
@@ -342,7 +388,9 @@
   }
   function sizeTables() { var d = details(); return d ? $$('.product_description table', d) : []; }
   function ensureSizeBtn() {
-    var d = details(); if (!d || $('.rl-size-btn', d)) return;
+    var d = details(); if (!d) return;
+    var ex = $('.rl-size-btn', d);
+    if (ex) { if (!ex.querySelector('[data-l]')) ex.innerHTML = '<span data-l="ar">' + esc(I18N.ar['product.size_button']) + '</span><span data-l="en">' + esc(I18N.en['product.size_button']) + '</span>'; return; }
     var sizes = $('.button_variations_container', d); if (!sizes || !sizeTables().length) return;
     var wrap = sizes.closest('[id^="headlessui-radiogroup"]') || sizes;
     var b = el('button', 'rl-size-btn'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
@@ -448,7 +496,7 @@
   function chosen(name) {
     var all = details().querySelectorAll('*'), best = '';
     for (var i = 0; i < all.length; i++) {
-      var tx = all[i].textContent.trim();
+      var tx = arText(all[i]).trim();
       if (tx.indexOf(name + ':') === 0 && tx.length > name.length + 1 && (!best || tx.length < best.length) && all[i].offsetHeight) best = tx;
     }
     return best.slice(name.length + 1).trim();
@@ -469,7 +517,7 @@
       if (variant) body.variant_id = variant.id;
       var headers = { 'Content-Type': 'application/json' };
       if (data.currencyId) { headers['Currency-Id'] = data.currencyId; headers.currencyId = data.currencyId; }
-      summary = [p.name].concat(Object.keys(picks).map(function (k) { return k + ': ' + picks[k]; })).join(' • ');
+      summary = [lang === 'en' ? tr(p.name) : p.name].concat(Object.keys(picks).map(function (k) { return lang === 'en' ? tr(k) + ': ' + tr(picks[k]) : k + ': ' + picks[k]; })).join(' • ');
       return fetch(CART_URL, { method: 'POST', headers: headers, body: JSON.stringify(body) });
     }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); cartSheet(true, summary); })
       .catch(function () { cartSheet(false, t('cart.failed')); })
