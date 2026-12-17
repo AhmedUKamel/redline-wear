@@ -23,7 +23,7 @@ photo() {
 render() {
   local out=$1 w=$2 h=$3 max=$4
   cat > "$T/page.html" <<HTML
-<!doctype html><html lang=ar dir=rtl><head><meta charset=utf-8><style>
+<!doctype html><html lang=${HL:-ar} dir=${HD:-rtl}><head><meta charset=utf-8><style>
 @font-face{font-family:C;src:url(file://$F/cairo-400.ttf);font-weight:400}
 @font-face{font-family:C;src:url(file://$F/cairo-700.ttf);font-weight:700}
 @font-face{font-family:C;src:url(file://$F/cairo-800.ttf);font-weight:800}
@@ -55,7 +55,8 @@ photo inside pants-waist-inside       1105x1105+240+0   594x594
 photo thick  pants-thickness-hand     1105x1105+100+0   594x594
 photo folded pants-folded-full        1200x1200+0+230   594x594
 
-# ---- detail images 1200x1200 ----
+# ---- detail images 1200x1200 (skipped with BANNER_LANG=en: that run builds only the English banner copies) ----
+if [ "${BANNER_LANG:-ar}" != en ]; then
 PILL='.p{position:absolute;right:28px;bottom:28px;background:rgba(17,17,17,.72);font-weight:700;border-radius:999px;line-height:1.5}'
 single() { # FILE PHOTO LABEL
   render "$OUT/$1" 1200 1200 500 "<img src=\"$2.png\"><div class=p>$3</div>" "$PILL .p{font-size:46px;padding:12px 40px 14px}"
@@ -72,6 +73,7 @@ single fabric-hoodie-fleece-illustrative hem "صورة توضيحية للخام
 grid details-hoodie pocket "الجيب مبطّن" cuff "أساور رِب" ribhem "ديل رِب" hood "الكابيشون"
 grid details-sweatpants waist "وسط أستك ورباط" inside "الوسط مبطّن" thick "خامة تقيلة" folded "قَصّة وايد ليج"
 
+fi
 # ---- homepage banner ----
 photo bd  pants-inside-fleece      1600x1000+0+0 960x600
 photo bm  pants-inside-fleece      1600x930+0+0  900x516
@@ -83,13 +85,13 @@ banner() { # NAME W H PHOTO PW PH C_SIZE C1_X C1_Y C2_X C2_Y AIM_X AIM_Y CSS
   local half=$((s/2))
   render "$BAN/$name" "$w" "$h" 300 "
 <div class=w>
- <div class=txt><h2>خامة ميلتون تقيلة<br>مبطّنة من جوه</h2><p>دافية ومش بتوبّر — شوف التفاصيل بنفسك</p><div class=btn>تسوّق الهوديز ←</div></div>
+ <div class=txt><h2>$B_H2</h2><p>$B_P</p><div class=btn>$B_BTN</div></div>
  <div class=ph><img src=\"$img.png\">
   <svg width=$pw height=$ph><g stroke=#DC2626 stroke-width=3 fill=none>
    <path d=\"M$((x1+half)),$((y1+half)) L${12},${13}\"/></g>
    <circle cx=${12} cy=${13} r=8 fill=#DC2626 /></svg>
-  <div class=c style=\"left:${x1}px;top:${y1}px\"><img src=c1.png><span>مبطّن من جوه</span></div>
-  <div class=c style=\"left:${x2}px;top:${y2}px\"><img src=c2.png><span>أساور رِب</span></div>
+  <div class=c style=\"left:${x1}px;top:${y1}px\"><img src=c1.png><span>$B_C1</span></div>
+  <div class=c style=\"left:${x2}px;top:${y2}px\"><img src=c2.png><span>$B_C2</span></div>
  </div>
 </div>" "
 body{background:#111}
@@ -103,8 +105,15 @@ h2{font-weight:800;line-height:1.3}p{color:#e5e5e5;font-weight:700}
 .btn{background:#DC2626;font-weight:700;border-radius:999px;text-align:center}
 ${14}"
 }
-# RTL: the first child (text) sits on the right, the photo on the left.
-banner fabric-desktop 1920 600 bd 960 600 230 24 24 706 346 290 300 \
+if [ "${BANNER_LANG:-ar}" = en ]; then
+  HL=en HD=ltr SFX=-en ALIGN=left B_H2="Heavy melton<br>fleece-lined inside" B_P="Warm and pilling-free — see the details yourself"
+  B_BTN="Shop hoodies →" B_C1="Lined inside" B_C2="Rib cuffs"
+else
+  HL=ar HD=rtl SFX= ALIGN=right B_H2="خامة ميلتون تقيلة<br>مبطّنة من جوه" B_P="دافية ومش بتوبّر — شوف التفاصيل بنفسك"
+  B_BTN="تسوّق الهوديز ←" B_C1="مبطّن من جوه" B_C2="أساور رِب"
+fi
+# RTL: the first child (text) sits on the right, the photo on the left (mirrored in the English copy).
+banner fabric-desktop$SFX 1920 600 bd 960 600 230 24 24 706 346 290 300 \
   ".txt{width:960px;padding:0 90px;align-items:flex-start}h2{font-size:64px;margin-bottom:14px}p{font-size:31px;margin-bottom:34px}.btn{font-size:28px;padding:12px 52px}.c span{font-size:23px}"
-banner fabric-mobile 900 850 bm 900 516 240 18 18 642 258 280 290 \
-  ".w{flex-direction:column}.ph{order:-1}.txt{flex:1;padding:0 46px;align-items:stretch;text-align:right}h2{font-size:52px;margin-bottom:6px}p{font-size:32px;margin-bottom:20px}.btn{font-size:32px;padding:10px 40px 12px}.c span{font-size:28px}"
+banner fabric-mobile$SFX 900 850 bm 900 516 240 18 18 642 258 280 290 \
+  ".w{flex-direction:column}.ph{order:-1}.txt{flex:1;padding:0 46px;align-items:stretch;text-align:$ALIGN}h2{font-size:52px;margin-bottom:6px}p{font-size:32px;margin-bottom:20px}.btn{font-size:32px;padding:10px 40px 12px}.c span{font-size:28px}"

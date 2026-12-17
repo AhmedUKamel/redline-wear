@@ -628,3 +628,7 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   hidden categories. Theme round 4 (preview only): single desktop hero from a 1920-wide landscape encode, light-grey photos on all tiles
   and cards, home shows only the winter grid with 5 products. Removing the full-sets list from the live Home Builder is still open.
 
+- 2026-12-17: English copies of the 2 homepage image banners (suits saving, fabric): `scripts/home-banners.sh` and
+  `scripts/fabric-media.sh` take `BANNER_LANG=en` (LTR layout, `*-en` outputs). The 4 images were uploaded via dashboard `POST upload`
+  (new files only; URLs as `*_en` in `home-builder.yaml`). The «redline» theme no longer hides the banners in English: `script.js`
+  swaps each banner's desktop and mobile image for its English copy and back on a language switch. Preview only; the live store is unchanged.

@@ -7,7 +7,7 @@
 # checked 2026-12-10): one <img> at full container width, height from the image ratio (no crop),
 # mobile_image via <picture> at <= 425px, alt is always "banner", link = category page.
 # So any ratio works; desktop follows media-specs banner 1920x600, mobile is 900x850.
-# Banners: suits-saving (section 4a).
+# Banners: suits-saving (section 4a). BANNER_LANG=en builds the English copies (*-en.*, LTR) for the «redline» theme.
 # Saving math must stay true (spec WI-08): 849 + 790 = 1,639 -> 1,299 (340); 790 + 790 = 1,580 -> 1,249 (331).
 # If a price changes, update the texts below and rebuild.
 set -euo pipefail
@@ -25,7 +25,7 @@ render() {
   local imgs="" i
   for i in 1 2 3; do imgs+="<div class=ph><img src=\"file://$1\" style=\"object-position:$2\"></div>"; shift 2; done
   cat > "$T/$name.html" <<EOF
-<!doctype html><html lang=ar dir=rtl><head><meta charset=utf-8><style>
+<!doctype html><html lang=$HL dir=$HD><head><meta charset=utf-8><style>
 @font-face{font-family:C;src:url(file://$F/cairo-400.ttf);font-weight:400}
 @font-face{font-family:C;src:url(file://$F/cairo-700.ttf);font-weight:700}
 @font-face{font-family:C;src:url(file://$F/cairo-800.ttf);font-weight:800}
@@ -45,7 +45,7 @@ p{color:#e5e5e5;font-weight:700;line-height:1.5;text-wrap:balance}
 .desktop .s{flex-direction:row}
 .desktop .txt{width:900px;padding:0 120px 0 60px}
 .desktop .photos{flex:1}
-.desktop .photos:after{content:"";position:absolute;top:0;bottom:0;right:0;width:110px;background:linear-gradient(to left,#111111,#11111100)}
+.desktop .photos:after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:0;width:110px;background:linear-gradient(to $GRAD,#111111,#11111100)}
 .desktop .tag{font-size:24px;padding:4px 18px;margin-bottom:14px}
 .desktop h2{font-size:58px;margin-bottom:10px}
 .desktop p{font-size:30px;margin-bottom:10px}
@@ -62,7 +62,7 @@ p{color:#e5e5e5;font-weight:700;line-height:1.5;text-wrap:balance}
 .mobile .note{font-size:31px;margin-bottom:22px;color:#c4c4c4}
 .mobile .btn{font-size:32px;padding:12px 40px;align-self:stretch;text-align:center}
 </style></head><body class=$mode><div class=s>
-<div class=txt><div class=tag>الأكثر توفيرًا</div><h2>$head</h2><p>$sub</p><div class=note>$note</div><div class=btn>$btn</div></div>
+<div class=txt><div class=tag>$TAG</div><h2>$head</h2><p>$sub</p><div class=note>$note</div><div class=btn>$btn</div></div>
 <div class=photos>$imgs</div></div></body></html>
 EOF
   chromium --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files \
@@ -75,13 +75,22 @@ EOF
   echo "$OUT/$name.webp $(magick identify -format '%wx%h' "$OUT/$name.webp") $(( $(stat -c%s "$OUT/$name.webp")/1024 ))KB q$q"
 }
 
-HEAD="الطقم الكامل <b>أوفر</b>"
-SUB="وفّر لحد 340 ج.م عن شراء القطع منفصلة"
-NOTE="طقم الهودي 1,299 ج.م بدل 1,639 للقطعتين منفصلين<br>طقم السويت شيرت 1,249 ج.م بدل 1,580 للقطعتين منفصلين"
-BTN="تسوّق الأطقم الكاملة"
+if [ "${BANNER_LANG:-ar}" = en ]; then
+  HL=en HD=ltr GRAD=right SFX=-en TAG="Best value"
+  HEAD="The full set, <b>for less</b>"
+  SUB="Save up to EGP 340 vs. buying the pieces separately"
+  NOTE="Hoodie set EGP 1,299 instead of 1,639 for both pieces<br>Sweatshirt set EGP 1,249 instead of 1,580 for both pieces"
+  BTN="Shop full sets"
+else
+  HL=ar HD=rtl GRAD=left SFX= TAG="الأكثر توفيرًا"
+  HEAD="الطقم الكامل <b>أوفر</b>"
+  SUB="وفّر لحد 340 ج.م عن شراء القطع منفصلة"
+  NOTE="طقم الهودي 1,299 ج.م بدل 1,639 للقطعتين منفصلين<br>طقم السويت شيرت 1,249 ج.م بدل 1,580 للقطعتين منفصلين"
+  BTN="تسوّق الأطقم الكاملة"
+fi
 
 for m in desktop mobile; do
   if [ $m = desktop ]; then W=1920 H=600; else W=900 H=850; fi
-  render suits-saving-$m $W $H $m "$HEAD" "$SUB" "$NOTE" "$BTN" \
+  render suits-saving-$m$SFX $W $H $m "$HEAD" "$SUB" "$NOTE" "$BTN" \
     "$HT-cafe-master.jpeg" "50% 15%" "$CT-light-grey-master.jpeg" "50% 15%" "$HT-olive-master.jpeg" "50% 15%"
 done

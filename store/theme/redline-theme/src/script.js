@@ -54,7 +54,23 @@
     });
     if (root === D || root.contains && root.contains(D.body)) productTexts();
     swapText();
+    banners(root);
     $$('[data-rl-lang-btn] span').forEach(function (s) { s.textContent = lang === 'en' ? 'العربية' : 'EN'; });
+  }
+  /* ---------- dashboard image banners: Arabic image -> English copy (store/home/home-builder.yaml *_en) ---------- */
+  var BAN_EN = {
+    'https://files.easy-orders.net/1796861760810090443.webp': 'https://files.easy-orders.net/1797503747948526738.webp',
+    'https://files.easy-orders.net/1796861766032482591.webp': 'https://files.easy-orders.net/1797503749898867137.webp',
+    'https://files.easy-orders.net/1797213592020085884.webp': 'https://files.easy-orders.net/1797503751942880659.webp',
+    'https://files.easy-orders.net/1797213598365056824.webp': 'https://files.easy-orders.net/1797503753939964729.webp'
+  };
+  function banners() {
+    $$('.home_banner source, .home_banner img', D).forEach(function (e) {
+      var a = e.tagName === 'IMG' ? 'src' : 'srcset', v = e.getAttribute(a) || '', o = e.getAttribute('data-ar-src');
+      if (o === null || (v !== o && v !== BAN_EN[o])) { e.setAttribute('data-ar-src', v); o = v; }
+      var want = lang === 'en' && BAN_EN[o] ? BAN_EN[o] : o;
+      if (v !== want) e.setAttribute(a, want);
+    });
   }
   /* ---------- platform text layer: Arabic platform strings -> English (restorable, observer-safe) ---------- */
   var PLAT = W.RL_PLAT || { s: {}, intro: {}, pages: {} }, DICT = null, ORIG = new WeakMap(), AORIG = new WeakMap();

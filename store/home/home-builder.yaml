@@ -54,6 +54,11 @@ sections:
     link: "/collections/melton-tracksuits"   # dest: category melton-tracksuits
     remote_url: "https://files.easy-orders.net/1796861760810090443.webp"          # byte-identical to local (2026-12-10)
     mobile_remote_url: "https://files.easy-orders.net/1796861766032482591.webp"   # byte-identical to local
+    # English copy (2026-12-17, scripts/home-banners.sh BANNER_LANG=en). Uploaded only; the «redline» theme swaps it in for English.
+    image_en: media/banners/suits-saving-desktop-en.webp
+    mobile_image_en: media/banners/suits-saving-mobile-en.webp
+    remote_url_en: "https://files.easy-orders.net/1797503747948526738.webp"
+    mobile_remote_url_en: "https://files.easy-orders.net/1797503749898867137.webp"
     # The banner has no <a>; the platform navigates on click (checked: click -> /collections/melton-tracksuits).
   # 4b. Suits list (WI-08). Product List, carousel format (theme `list_template`, .ps-plist).
   - type: product_list
@@ -81,6 +86,11 @@ sections:
     link: "/collections/melton-hoodies"   # dest: category melton-hoodies
     remote_url: "https://files.easy-orders.net/1797213592020085884.webp"
     mobile_remote_url: "https://files.easy-orders.net/1797213598365056824.webp"
+    # English copy (2026-12-17, scripts/fabric-media.sh BANNER_LANG=en). Uploaded only; the «redline» theme swaps it in for English.
+    image_en: media/banners/fabric-desktop-en.webp
+    mobile_image_en: media/banners/fabric-mobile-en.webp
+    remote_url_en: "https://files.easy-orders.net/1797503751942880659.webp"
+    mobile_remote_url_en: "https://files.easy-orders.net/1797503753939964729.webp"
 # Section types (copy and fill):
 # - type: slider
 #   slides:

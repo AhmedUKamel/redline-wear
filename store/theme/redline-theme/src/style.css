@@ -281,8 +281,7 @@ main.container_class{max-width:none!important;width:100%!important;padding-block
 h1,h2,h3,h4,h5,h6,button,input,select,textarea{font-family:'Cairo',sans-serif}
 .rl-footer__col ul{gap:2px}
 
-/* Dashboard image banners carry baked Arabic text: hide them in English */
-html[lang=en] .home_banner{display:none}
+/* Dashboard image banners: script.js swaps in the English copies (BAN_EN) */
 
 /* footer social: one horizontal row (beats .rl-footer__col ul grid) */
 .rl-footer__col ul.rl-social{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center}
