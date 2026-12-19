@@ -636,3 +636,9 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
 - 2026-12-17: «redline» theme `src/config.json`: the header links, footer categories and pages still held the CLI placeholders
   (`ADD_CATEGORY_ID_HERE`), so the preview's mobile menu and desktop nav had no categories. Now the 3 category ids, the 2 policy
   page ids and the WhatsApp link, matching `theme.yaml`. After install the dashboard theme settings supply these lists.
+- 2026-12-19: Owner request: inline order form removed from all 5 product pages (it made the page long). Full-object Public API
+  `PATCH /products/:id` with `is_one_page_checkout`, `is_checkout_before_description`, `is_skip_cart` = false; `buy_now_text` kept.
+  Snapshots in `.dashboard-cache/products-before-form-off-2026-12-19/`; variant ids and all other fields unchanged apart from the
+  recreated option ids. Verified at 390 px on both domains: no form, «اطلب الآن» + native «أضف للسلة», buy goes to `/checkout`
+  (cart POST faked in the browser, nothing written). Side effect: the WI-31 trust row and delivery line are anchored to the form
+  button in `redline-custom.js`, so they no longer show (chips, size popup, stock badge still do).

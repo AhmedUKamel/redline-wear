@@ -118,6 +118,10 @@ the storefront JS bundle, the theme docs (`developers-docs.easyorders.ai/themes/
   Tested on `melton-oversized-hoodie`: under `sharp`, the form renders right after the size buttons on both domains at 390 px,
   with the 4 required and 3 optional checkout fields, «شحن مجاني», and only Cairo loading.
 - Known styling gaps (fixed by CSS in WI-10): the button above the form has no background, the form button text is black
+- **Turned off on all 5 products, 2026-12-19** (owner request, shorter page): Public API full-object `PATCH /products/:id`
+  (base `/api/v1/external-apps`, `Api-Key`) with `is_one_page_checkout`, `is_checkout_before_description` and `is_skip_cart`
+  set to `false` works; no dashboard step is needed (`GET /products/:id` returns all three now, and may return `null` for the
+  off ones). The page then shows «اطلب الآن» (goes to `/checkout`) and the native «أضف للسلة».
   instead of white, and the quantity counter appears twice (once outside the form, once inside as «عدد القطع»). Fixed 2026-12-10 in `redline-custom.css` (WI-10); the theme's own `!important` rules need `!important` + longer selectors to beat.
 
 - **Tested 2026-12-10:** with the same-page form on, turning «Skip Cart» off does **not** bring «أضف للسلة» back (hoodie, both
