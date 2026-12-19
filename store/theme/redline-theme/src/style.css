@@ -332,3 +332,13 @@ div.rl-trust:has(> .rl-trust-row),.rl-sticky-bar{display:none!important}
 /* The platform prints `body, html{direction:rtl}` from the language it saw at page load: follow the live switch instead. */
 html[dir=ltr],html[dir=ltr] body{direction:ltr!important;text-align:left!important}
 html[dir=rtl],html[dir=rtl] body{direction:rtl!important;text-align:right!important}
+
+/* category tile: second photo on hover */
+.rl-tile img.rl-tile__alt{position:absolute;inset:0;opacity:0;transition:opacity .2s ease}
+@media(hover:hover){.rl-tile:hover img.rl-tile__alt{opacity:1}}
+/* product and lookbook videos */
+.rl-pvid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;margin:16px 0}
+.rl-pvid.is-single{grid-template-columns:1fr;justify-items:center}
+.rl-pvid video{display:block;width:100%;height:auto;background:var(--rl-bg2)}
+.rl-pvid.is-single video{max-width:320px}
+.rl-look__video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;object-fit:cover;margin:0 auto 24px;background:var(--rl-bg2)}

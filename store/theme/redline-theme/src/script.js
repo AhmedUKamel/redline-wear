@@ -480,6 +480,27 @@
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
     applyLang(lang, false);
   }
+  /* product videos: muted loops under the order block, per product slug */
+  var PVIDEOS = {
+    'melton-oversized-hoodie': [['{{u:gallery/hoodies-three-colours-split.mp4}}', '{{u:posters/hoodies-three-colours-split.webp}}'], ['{{u:loops/hoodies-lookbook.mp4}}', '{{u:posters/hoodies-lookbook.webp}}']],
+    'melton-oversized-hoodie-tracksuit': [['{{u:gallery/hoodie-tracksuit-light-grey-seated.mp4}}', '{{u:posters/hoodie-tracksuit-light-grey-seated.webp}}'], ['{{u:gallery/hoodie-tracksuit-light-grey-turn.mp4}}', '{{u:posters/hoodie-tracksuit-light-grey-turn.webp}}']],
+    'melton-crewneck-sweatshirt': [['{{u:gallery/crewneck-three-colours-split.mp4}}', '{{u:posters/crewneck-three-colours-split.webp}}'], ['{{u:gallery/crewneck-lookbook-black-light-grey.mp4}}', '{{u:posters/crewneck-lookbook-black-light-grey.webp}}']],
+    'melton-crewneck-sweatshirt-tracksuit': [['{{u:gallery/crewneck-lookbook-black-light-grey.mp4}}', '{{u:posters/crewneck-lookbook-black-light-grey.webp}}']],
+    'melton-wide-leg-sweatpants': [['{{u:loops/fabric-fleece-inside.mp4}}', '{{u:posters/fabric-fleece-inside.webp}}']]
+  };
+  function ensureVideos() {
+    var d = details(); if (!d || $('.rl-pvid', d)) return;
+    var list = PVIDEOS[slug()]; if (!list) return;
+    var box = el('div', 'rl-pvid' + (list.length === 1 ? ' is-single' : ''));
+    list.forEach(function (x) {
+      var v = el('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('data-rl-video', '');
+      v.setAttribute('data-src', x[0]); v.poster = x[1];
+      box.appendChild(v);
+    });
+    d.appendChild(box); videos();
+  }
+
   function ensureTrust() {
     var d = details(); if (!d || $('.rl-trustrow', d)) return;
     var btn = $('.product_form_checkout .form_checkout_btn', d) || $('.checkout_btn', d); if (!btn) return;
@@ -628,7 +649,7 @@
     safe(ann); safe(heroSlider); safe(carousels); safe(accordions); safe(gallery); safe(videos); safe(hydrate); safe(fades);
     safe(function () { translate(D); });
     safe(headerState);
-    if (isProduct()) { safe(buyBar); safe(ensureSizeBtn); safe(ensureBadge); safe(ensureTrust); safe(ensureMeas); safe(ensureCartBtn); }
+    if (isProduct()) { safe(buyBar); safe(ensureSizeBtn); safe(ensureBadge); safe(ensureTrust); safe(ensureMeas); safe(ensureVideos); safe(ensureCartBtn); }
     else { if (bar) bar.classList.remove('is-on'); closePop(); }
   }
   function queue() { if (!queued) { queued = true; setTimeout(run, 150); } }

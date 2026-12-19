@@ -4,6 +4,7 @@
 _sync: { method: dashboard, route: "#/themes + #/home-builder (Theme settings)", status: ready, last_synced: "2026-12-14" }
 # 2026-12-08: synced. All 50 theme_data keys, palette, announcement bar, header (logo + links) and footer match the
 # live store; scripts/rendered-fonts.sh shows only Cairo loaded and used.
+# 2026-12-19: look changes live through custom-assets (Header Code); see docs/theme-sync-state.md.
 theme: "sharp"   # from remote 2026-12-08: custom theme (is_custom_theme: true). Built-in options: free Luxify | Trend |
                  # Default | Brutal | Sphinx | Fastly ; paid ($49) Shine | Clear
 theme_files:     # from remote 2026-12-08: the custom theme's code, served by EasyOrders (not edited here)

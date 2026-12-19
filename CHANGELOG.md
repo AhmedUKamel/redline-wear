@@ -5,6 +5,22 @@ All notable changes to the RED Line store and this repository. The format follow
 `0.x` covers setup and catalog work, and each `1.x` minor version is one blueprint phase. The per-change detail,
 with dates and verification notes, is in the change log at the end of [`AGENTS.md`](AGENTS.md).
 
+## [1.7.0] - 2026-12-19
+
+Product page and homepage redesign on the live `sharp` theme ([sync state](docs/theme-sync-state.md)).
+
+### Added
+- Fit line, sizes and fabric accordions, and muted videos on product pages.
+- Homepage hero video, fabric callouts, hoodies lookbook video and unboxing section.
+- Second photo on hover for the category tiles; one rotating announcement line on phones.
+- In the `redline` theme (not live): product videos, lookbook video and tile hover photo.
+
+### Changed
+- Footer columns, tile shape, and one winter grid on the homepage.
+
+### Removed
+- The inline order form on the 5 product pages.
+
 ## [1.6.0] - 2026-12-14
 
 Phase F: social links, fabric photos and storefront additions (WI-27 to WI-33).

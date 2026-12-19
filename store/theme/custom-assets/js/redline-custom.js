@@ -251,7 +251,7 @@
   }
   function ensureTrust() {
     var d = details(); if (!d || $('.rl-trust', d)) return;
-    var btn = $('.product_form_checkout .form_checkout_btn', d); if (!btn) return;
+    var btn = $('.product_form_checkout .form_checkout_btn', d) || $('.checkout_btn', d); if (!btn) return;
     var box = el('div', 'rl-trust'), row = el('ul', 'rl-trust-row');
     TRUST.forEach(function (t) {
       var li = el('li', 'rl-trust-item'), img = el('img', 'rl-trust-icon');
@@ -265,6 +265,190 @@
   }
 
   /* F7: homepage FAQ (WI-32). The store is a single-page app, so it is removed again on other pages. */
+  /* F8: fit line and the sizes/fabric accordions. FIT is assumed until the owner confirms the model. */
+  var FIT = 'الموديل طوله 180 سم ووزنه 78 كجم ولابس مقاس L';
+  var SIZES = {
+    hoodie: [['M', 58, 68], ['L', 60, 70], ['XL', 62, 72], ['2XL', 64, 74], ['3XL', 66, 76]],
+    crewneck: [['M', 58, 64], ['L', 60, 66], ['XL', 62, 68], ['2XL', 64, 70]],
+    sweatpants: [['M', 58, 102], ['L', 60, 104], ['XL', 62, 106], ['2XL', 64, 108]]
+  };
+  function measTable(rows, width, length, part) {
+    var h = (part ? '<p class="rl-meas-part">' + part + '</p>' : '') +
+      '<table><thead><tr><th>المقاس</th><th>' + width + '</th><th>' + length + '</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr' + (r[0] === 'L' ? ' class="is-model"' : '') + '><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>';
+    });
+    return h + '</tbody></table>';
+  }
+  function ensureInfo() {
+    var d = details(); if (!d || !isProduct()) return;
+    var key = slug(), old = $('.rl-info', d);
+    if (old && old.getAttribute('data-slug') === key) return;
+    if (old) old.parentNode.removeChild(old);
+    var trust = $('.rl-trust', d); if (!trust) return;
+    var pants = /sweatpants|tracksuit/.test(key);
+    var top = /sweatpants/.test(key) ? '' : /crewneck/.test(key) ? 'crewneck' : /hoodie/.test(key) ? 'hoodie' : '';
+    if (!top && !pants) return;
+    var meas = '';
+    if (top) meas += measTable(top === 'hoodie' && pants ? SIZES.hoodie.slice(0, 4) : SIZES[top], 'العرض', 'الطول', pants ? 'الجاكيت' : '');
+    if (pants) meas += measTable(SIZES.sweatpants, 'عرض الوسط', 'طول البنطلون', top ? 'البنطلون' : '');
+    var box = el('div', 'rl-info');
+    box.setAttribute('data-slug', key);
+    box.innerHTML = '<p class="rl-fit">' + FIT + '</p>' +
+      '<details><summary>المقاسات</summary><div class="rl-info-body">' + meas +
+      '<p>العرض بيتقاس من تحت الإبط للإبط. القياسات بتختلف ±1 سم.</p></div></details>' +
+      '<details><summary>الخامة</summary><div class="rl-info-body"><p>ميلتون تقيلة، مبطّنة من جوه، ضد الوبر.</p></div></details>';
+    trust.parentNode.insertBefore(box, trust.nextSibling);
+  }
+
+  /* F9: videos (hero, lookbook, unboxing, product gallery). Muted loops, loaded only when on screen;
+     poster only with prefers-reduced-motion or Save-Data. */
+  var CDN = 'https://files.easy-orders.net/';
+  var STILL = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+    !!(navigator.connection && navigator.connection.saveData);
+  var io = null;
+  function video(cls, src, poster, label) {
+    var v = document.createElement('video');
+    v.className = cls; v.muted = true; v.loop = true; v.preload = 'none';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.poster = CDN + poster; v.setAttribute('data-src', CDN + src);
+    if (label) v.setAttribute('aria-label', label); else v.setAttribute('aria-hidden', 'true');
+    if (STILL) { if (label) v.controls = true; if (label) v.src = CDN + src; return v; }
+    if (!('IntersectionObserver' in window)) { v.src = CDN + src; v.controls = true; return v; }
+    io = io || new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var t = en.target;
+        if (en.isIntersecting) {
+          if (!t.getAttribute('src')) t.src = t.getAttribute('data-src');
+          t.muted = true; var p = t.play(); if (p && p.catch) p.catch(function () {});
+        } else if (!t.paused) t.pause();
+      });
+    }, { threshold: 0.25 });
+    io.observe(v);
+    return v;
+  }
+  function add(parent, tag, cls, text) { var e = el(tag, cls, text); parent.appendChild(e); return e; }
+
+  /* F10: homepage hero video, fabric callouts, hoodies lookbook, unboxing */
+  var CALLOUTS = [
+    ['ميلتون تقيل', 'خامة ميلتون تقيلة تدفّيك في الشتا.'],
+    ['مبطّن من جوه', 'تبطين من جوه للدفا.'],
+    ['ضد الوبر', 'ضد الوبر، فبيحافظ على شكله.']
+  ];
+  var UNBOXING = [
+    ['القطعة', 'قطعة ميلتون تقيلة بالمقاس واللون اللي اخترتهم.'],
+    ['التيكت الأصلي', 'بالتيكت، زي ما هي من RED Line.'],
+    ['عاين قبل ما تدفع', 'افتح الأوردر مع المندوب وعاينه، وادفع كاش بعدها.']
+  ];
+  function points(parent, cls, list) {
+    var ul = add(parent, 'ul', cls);
+    list.forEach(function (c) { var li = add(ul, 'li', ''); add(li, 'h3', '', c[0]); add(li, 'p', '', c[1]); });
+  }
+  function ensureHome() {
+    var home = $('.rl-home'), hero = $('.rl-hero');
+    if (!/^\/(?:[a-z]{2}\/?)?$/.test(location.pathname)) {
+      if (home) home.remove();
+      if (hero) hero.remove();
+      return;
+    }
+    var main = $('main.container_class');
+    if (!main || !$('.ab-categories', main)) return;
+    var slider = $('section.ps-slider', main);
+    if (slider && !$('.rl-hero', slider)) {
+      var small = window.matchMedia && matchMedia('(max-width: 768px)').matches;
+      hero = el('div', 'rl-hero');
+      hero.appendChild(video('rl-hero-video',
+        small ? '1797462679000176976.mp4' : '1797497770770102466.mp4',
+        small ? '1797495249489027645.webp' : '1797497773315039559.webp'));
+      var copy = add(hero, 'div', 'rl-hero-copy');
+      add(copy, 'h2', 'rl-hero-h', 'ميلتون تقيل. مبطّن من جوه. معمول للشتا.');
+      add(copy, 'p', 'rl-hero-p', 'هوديز وسويت بانتس وأطقم ميلتون، ضد الوبر ومبطّنة من جوه.');
+      add(copy, 'a', 'rl-home-btn', 'تسوّق الآن').href = '/collections/melton-hoodies';
+      slider.appendChild(hero);
+    }
+    var faq = $('.rl-faq', main);
+    if (home) {
+      /* sections the store renders late would otherwise end up below ours */
+      if (home.nextElementSibling !== faq) main.insertBefore(home, faq);
+      return;
+    }
+    home = el('div', 'rl-home');
+    var fabric = add(home, 'section', 'rl-sec rl-fabric');
+    add(fabric, 'h2', 'rl-sec-title', 'الخامة');
+    points(fabric, 'rl-calls', CALLOUTS);
+    var look = add(home, 'section', 'rl-sec rl-look');
+    add(look, 'h2', 'rl-sec-title', 'هوديز ميلتون');
+    look.appendChild(video('rl-vid', '1797495301759970847.mp4', '1797462704660984035.webp', 'هوديز ميلتون من RED Line'));
+    add(look, 'a', 'rl-home-btn', 'تسوّق الهوديز').href = '/collections/melton-hoodies';
+    var box = add(home, 'section', 'rl-sec rl-unbox');
+    add(box, 'h2', 'rl-sec-title', 'اللي هيوصلك');
+    var row = add(box, 'div', 'rl-unbox-row');
+    row.appendChild(video('rl-vid', '1797462646398494078.mp4', '1797462714453965049.webp', 'فتح الأوردر'));
+    points(row, 'rl-steps', UNBOXING);
+    main.insertBefore(home, faq);
+  }
+
+  /* F11: product page videos, per product (store/brand/assets/video/videos.yaml) */
+  var PVIDEOS = {
+    'melton-oversized-hoodie': [['1797462631287761768.mp4', '1797462706569637686.webp'], ['1797462682811801278.mp4', '1797462704660984035.webp']],
+    'melton-oversized-hoodie-tracksuit': [['1797462636364087362.mp4', '1797462708506496452.webp'], ['1797462640354473253.mp4', '1797462710566344263.webp']],
+    'melton-crewneck-sweatshirt': [['1797462626344167992.mp4', '1797462693185329824.webp'], ['1797462621357221431.mp4', '1797462689398210663.webp']],
+    'melton-crewneck-sweatshirt-tracksuit': [['1797462621357221431.mp4', '1797462689398210663.webp']],
+    'melton-wide-leg-sweatpants': [['1797462672161501185.mp4', '1797462702805293177.webp']]
+  };
+  function ensureVideos() {
+    var d = details(); if (!d || !isProduct()) return;
+    var key = slug(), old = $('.rl-pvid', d);
+    if (old && old.getAttribute('data-slug') === key) return;
+    if (old) old.parentNode.removeChild(old);
+    var list = PVIDEOS[key], info = $('.rl-info', d);
+    if (!list || !info) return;
+    var box = el('div', 'rl-pvid' + (list.length === 1 ? ' is-single' : ''));
+    box.setAttribute('data-slug', key);
+    list.forEach(function (x, i) { box.appendChild(video('rl-vid', x[0], x[1], 'فيديو المنتج ' + (i + 1))); });
+    info.parentNode.insertBefore(box, info.nextSibling);
+  }
+
+  /* F12: category tiles with the real photos, second photo on hover */
+  var TILES = {
+    'melton-tracksuits': ['1797497838120510009.webp', '1797462780702869697.webp'],
+    'melton-hoodies': ['1797497840132335714.webp', '1797462761275975877.webp'],
+    'melton-sweatpants': ['1797497842115616058.webp', '1797462755512000733.webp']
+  };
+  function ensureTiles() {
+    var tiles = document.querySelectorAll('.ab-categories .ab-cat-tile');
+    for (var i = 0; i < tiles.length; i++) {
+      var t = tiles[i], set = TILES[(t.getAttribute('href') || '').replace(/\/+$/, '').split('/').pop()];
+      var media = $('.ab-cat-tile__media', t), img = $('.ab-cat-tile__img', t);
+      if (!set || !media || !img || $('.rl-tile-alt', media)) continue;
+      img.src = CDN + set[0];
+      var alt = el('img', 'rl-tile-alt');
+      alt.alt = ''; alt.loading = 'lazy'; alt.src = CDN + set[1];
+      media.insertBefore(alt, img.nextSibling);
+    }
+  }
+
+  /* F13: one rotating announcement line on mobile (the desktop marquee stays) */
+  var annTimer = null, annAt = 0;
+  function ensureAnnounce() {
+    var bar = $('.ps-announce');
+    if (!bar || $('.rl-announce', bar)) return;
+    var texts = [], items = bar.querySelectorAll('.ps-announce-marquee-item');
+    for (var i = 0; i < items.length; i++) {
+      var t = items[i].textContent.trim();
+      if (t && texts.indexOf(t) < 0) texts.push(t);
+    }
+    if (!texts.length) return;
+    var line = el('p', 'rl-announce', texts[annAt % texts.length]);
+    bar.appendChild(line);
+    bar.classList.add('rl-has-line');
+    if (annTimer) clearInterval(annTimer);
+    annTimer = setInterval(function () {
+      var cur = $('.rl-announce');
+      if (cur) cur.textContent = texts[++annAt % texts.length];
+    }, 4000);
+  }
+
   function ensureFaq() {
     var faq = $('.rl-faq');
     if (!/^\/(?:[a-z]{2}\/?)?$/.test(location.pathname)) { if (faq) faq.remove(); return; }
@@ -349,6 +533,9 @@
     queued = false;
     try { menuLabels(); } catch (e) {}
     try { ensureFaq(); } catch (e) {}
+    try { ensureHome(); } catch (e) {}
+    try { ensureTiles(); } catch (e) {}
+    try { ensureAnnounce(); } catch (e) {}
     if (!isProduct()) { if (bar) bar.classList.remove('is-visible'); closePop(); return; }
     try { ensureBar(); } catch (e) {}
     try { ensureSizeBtn(); } catch (e) {}
@@ -356,6 +543,8 @@
     try { ensureCartBtn(); } catch (e) {}
     try { ensureChips(); } catch (e) {}
     try { ensureTrust(); } catch (e) {}
+    try { ensureInfo(); } catch (e) {}
+    try { ensureVideos(); } catch (e) {}
     updateBar();
   }
   function queue() { if (!queued) { queued = true; setTimeout(run, 150); } }

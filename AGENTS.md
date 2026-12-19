@@ -642,3 +642,9 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   recreated option ids. Verified at 390 px on both domains: no form, «اطلب الآن» + native «أضف للسلة», buy goes to `/checkout`
   (cart POST faked in the browser, nothing written). Side effect: the WI-31 trust row and delivery line are anchored to the form
   button in `redline-custom.js`, so they no longer show (chips, size popup, stock badge still do).
+- 2026-12-19: Owner request: 10 design points applied to the live `sharp` theme. Uploaded new `redline-custom.css` / `.js`
+  (dashboard `POST upload`, new files each time) and changed only `header_code` in `stores/settings`, in 3 batches, each
+  verified at 390 and 1440 px on both domains. Previous URLs and the rollback table: `docs/theme-sync-state.md`; snapshot in
+  `.dashboard-cache/ten-points-2026-12-19/`. API note: `PATCH stores/settings` with `header_code` alone returns 400 and saves
+  nothing; send the whole GET object with only `header_code` changed. The fit line values (180 cm / 78 kg / L) are assumed.
+  The `redline` theme got product videos, the lookbook video and the tile hover photo (local only, not previewed).
