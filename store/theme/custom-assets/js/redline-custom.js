@@ -545,8 +545,39 @@
     try { ensureTrust(); } catch (e) {}
     try { ensureInfo(); } catch (e) {}
     try { ensureVideos(); } catch (e) {}
+    try { ensureGalleryDup(); } catch (e) {}
     updateBar();
   }
+  // G1: the share-link image (first og:image = last og:image = the grey photo) is added as the LAST gallery image too.
+  // When the last slide shows the same image as the first, hide it (slide, dot, counter total) so shoppers see one copy.
+  // Only when both srcs match: size charts and other products are untouched.
+  function ensureGalleryDup() {
+    var gs = document.querySelectorAll('.ab-gallery');
+    for (var i = 0; i < gs.length; i++) {
+      var g = gs[i];
+      var slides = g.querySelectorAll('.ab-gallery-slide');
+      var n = slides.length;
+      var last = n > 1 ? slides[n - 1] : null;
+      var a = n > 1 ? slides[0].querySelector('img') : null;
+      var b = last ? last.querySelector('img') : null;
+      var dup = !!(a && b && (a.getAttribute('src') || '') && a.getAttribute('src') === b.getAttribute('src') && n > 2);
+      if (!dup) {
+        if (g.hasAttribute('data-rl-dup')) {
+          g.removeAttribute('data-rl-dup');
+          var old = g.querySelectorAll('.rl-dup-last');
+          for (var k = 0; k < old.length; k++) old[k].classList.remove('rl-dup-last');
+        }
+        continue;
+      }
+      g.setAttribute('data-rl-dup', '1');
+      last.classList.add('rl-dup-last');
+      var dots = g.querySelectorAll('.ab-gallery-dot');
+      if (dots.length === n) dots[n - 1].classList.add('rl-dup-last');
+      var tot = g.querySelector('[data-ab-gallery-counter-total]');
+      if (tot && tot.textContent !== String(n - 1)) tot.textContent = String(n - 1);
+    }
+  }
+
   function queue() { if (!queued) { queued = true; setTimeout(run, 150); } }
   var ticking = false;
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; updateBar(); }); } }

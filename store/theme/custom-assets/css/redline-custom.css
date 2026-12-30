@@ -166,6 +166,13 @@ main.collection_container > .ql-editor strong { color: #111111 !important; font-
   .ab-gallery:has(.ab-gallery-slide.is-active img[src*="1796937404363519269"]) .ab-gallery-counter { display: none !important; }
 }
 
+/* Share-link image: the grey photo is also appended as the LAST gallery image (so og:image first = last = grey).
+   JS (ensureGalleryDup) tags it .rl-dup-last only when the last image equals the first; hide it, its dot and its
+   thumbnail. Counter total is corrected in JS. */
+.ab-gallery[data-rl-dup] .ab-gallery-slide.rl-dup-last,
+.ab-gallery[data-rl-dup] .ab-gallery-dot.rl-dup-last,
+.ab-gallery[data-rl-dup] .ab-gallery-thumb.rl-dup-last { display: none !important; }
+
 /* ---- Phase F ---- */
 
 /* WI-31 product page: fabric chips under the price; trust row and delivery line under the form's order button. */
