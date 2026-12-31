@@ -661,3 +661,10 @@ curl -s  -o /dev/null -w '%{http_code} %{redirect_url}\n' http://redline-wear.co
   `gallery.liquid` drops the last image under the same condition (built, not previewed: no liquid engine locally). Local preview (LOCAL=1, writes
   blocked) at 390 and 1440 px on all 5 products: one slide fewer, counter N-1. The CSS/JS are NOT uploaded yet: upload both in the dashboard
   (`#/upload-assets`), then put the new URLs in `assets.yaml` and `header-code.html` and update Header Code. Until then shoppers see the grey photo twice.
+- 2026-12-31: Duplicate-image hiding live (owner approved; token refreshed). Uploaded `redline-custom.css` and `redline-custom.js` through the dashboard
+  `POST /upload` (multipart `file`; works, returns `{"path": url}`), byte-identical to the local files. New URLs in `assets.yaml` and `header-code.html`.
+  Header Code updated with `PATCH /stores/settings`: a partial body `{header_code}` fails (HTTP 400, fk_stores_currency), so send the whole GET object
+  (minus `created_at`/`updated_at`) with only `header_code` changed; before/after GETs differ only in `header_code`. The previous Header Code is
+  backed up in `.dashboard-cache/header-code.backup-2026-12-31.html` (restore = PATCH it back the same way). Verified on both domains: all 5 products
+  at 390 and 1440 px show one slide fewer, counter N-1, size charts still visible; `scripts/mobile-menu-check.sh` passes all views.
+
