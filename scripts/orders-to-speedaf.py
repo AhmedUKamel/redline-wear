@@ -17,7 +17,8 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONF = os.path.join(ROOT, "store/operations/speedaf/speedaf.yaml")
-TEMPLATE = os.path.join(ROOT, "store/operations/speedaf/template.xlsx")
+TEMPLATE = os.path.join(ROOT, "store/operations/speedaf/template.xlsx")  # Speedaf «Order import template 1 Fixed Sender» (English)
+TEMPLATE_AR = os.path.join(ROOT, "store/operations/speedaf/template_ar.xlsx")  # older Arabic template: only its Arabic area names are used for matching
 PRODUCTS = os.path.join(ROOT, "store/catalog/products")
 EXPORTS = os.path.join(ROOT, "exports")
 OUTDIR = os.path.join(EXPORTS, "speedaf")
@@ -226,7 +227,13 @@ def main():
     done = set(state["exported"])
 
     with zipfile.ZipFile(TEMPLATE) as z:
-        areas = read_areas(z)
+        en = read_areas(z)
+    with zipfile.ZipFile(TEMPLATE_AR) as z:
+        ar = read_areas(z)
+    if len(en) != len(ar):
+        sys.exit(f"Area lists differ in length ({len(en)} English, {len(ar)} Arabic): update template_ar.xlsx")
+    # both lists are in the same order: match on the Arabic name, write the English dropdown value
+    areas = [(a[0], a[1], e[2]) for a, e in zip(ar, en)]
     prods = products_by_id()
     key = api_key()
 
